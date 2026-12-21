@@ -1,0 +1,2337 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Xfce
+# This file is distributed under the same license as the xfce4-panel.master package.
+# 
+# Translators:
+# beriain, 2018
+# beriain, 2018
+# beriain, 2018-2019
+# beriain, 2019-2020,2022-2024
+# Dabid Martinez <dabid@laborategia.eus>, 2020
+# Egoitz Rodriguez <egoitzro@gmail.com>, 2015
+# Egoitz Rodriguez <egoitzro@gmail.com>, 2015
+# Jon Latorre Martinez <patataman@airtel.net>, 2003
+# Piarres Beobide <pi@beobide.net>, 2004-2009,2011
+# Piarres Beobide <pi@beobide.net>, 2013
+# Piarres Beobide <pi+debian@beobide.net>, 2009-2011
+# Sr Aldeano <sraldeano@gmail.com>, 2017
+msgid ""
+msgstr ""
+"Project-Id-Version: Xfce4-panel\n"
+"Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
+"POT-Creation-Date: 2026-10-10 00:55+0200\n"
+"PO-Revision-Date: 2013-07-02 20:26+0000\n"
+"Last-Translator: Sr Aldeano <sraldeano@gmail.com>, 2017\n"
+"Language-Team: Basque (http://app.transifex.com/xfce/xfce4-panel/language/eu/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: panel-desktop-handler.desktop.in:4
+msgid "Create Launcher on the panel"
+msgstr "Sortu abiarazle bat panelean"
+
+#: panel-desktop-handler.desktop.in:5
+msgid ""
+"Add a new launcher to the panel based on the information of this desktop "
+"file"
+msgstr "Gehitu abiarazle berri bat panelera mahaigain-fitxategi honen informazioan oinarrituta"
+
+#: panel-preferences.desktop.in:8
+msgid ""
+"panels;settings;preferences;taskbar;autohide;application "
+"menu;start;buttons;launcher;notification area;status;icons;plugins;"
+msgstr "panels;settings;preferences;taskbar;autohide;application menu;start;buttons;launcher;notification area;status;icons;plugins;panelak;ezarpenak;hobespenak;ataza-barra;ezkutatze automatikoa;aplikazioen menua;hasi;botoiak;abiarazlea;jakinarazpen-eremua;egoera;ikonoak;pluginak;"
+
+#: panel-preferences.desktop.in:15 panel/panel-window.c:3922
+msgid "Panel"
+msgstr "Panela"
+
+#: panel-preferences.desktop.in:16
+msgid "Customize the panel"
+msgstr "Pertsonalizatu panela"
+
+#: xfce4-panel.desktop.in:8
+msgid ""
+"panels;taskbar;autohide;application menu;start;buttons;launcher;notification"
+" area;status;icons;plugins;"
+msgstr "panels;taskbar;autohide;application menu;start;buttons;launcher;notification area;status;icons;plugins;panelak;ataza-barra;ezkutatze automatikoa;aplikazioen menua;hasi;botoiak;abiarazlea;jakinarazpen-eremua;egoera;ikonoak;pluginak;"
+
+#: xfce4-panel.desktop.in:12
+msgid "Xfce Panel"
+msgstr "Xfce panela"
+
+#: xfce4-panel.desktop.in:13
+msgid ""
+"Panel/dock that can display application launchers, open windows, a clock, "
+"and much more"
+msgstr "Aplikazio-abiarazleak, leiho irekiak, ordularia eta askoz gehiago bistara ditzakeen panela/kaia"
+
+#: common/resources/panel-preferences-dialog.glade:13
+msgid "Never"
+msgstr "Inoiz ez"
+
+#: common/resources/panel-preferences-dialog.glade:16
+msgid "Intelligently"
+msgstr "Modu adimentsuan"
+
+#: common/resources/panel-preferences-dialog.glade:19
+msgid "Always"
+msgstr "Beti"
+
+#: common/resources/panel-preferences-dialog.glade:71
+msgid "Horizontal"
+msgstr "Horizontala"
+
+#: common/resources/panel-preferences-dialog.glade:74
+msgid "Vertical"
+msgstr "Bertikala"
+
+#: common/resources/panel-preferences-dialog.glade:77
+msgid "Deskbar"
+msgstr "Mahaigain-barra"
+
+#: common/resources/panel-preferences-dialog.glade:124
+msgid "None (use system style)"
+msgstr "Bat ere ez (erabili sistemaren estiloa)"
+
+#: common/resources/panel-preferences-dialog.glade:127
+msgid "Solid color"
+msgstr "Kolore solidoa"
+
+#: common/resources/panel-preferences-dialog.glade:130
+msgid "Background image"
+msgstr "Atzeko planoko irudia"
+
+#: common/resources/panel-preferences-dialog.glade:136
+msgid "Panel Preferences"
+msgstr "Panelaren hobespenak"
+
+#: common/resources/panel-preferences-dialog.glade:153
+#: common/resources/actions-dialog.glade:82
+#: common/resources/applicationsmenu-dialog.glade:55
+#: common/resources/clock-dialog.glade:105
+#: common/resources/directorymenu-dialog.glade:48
+#: common/resources/launcher-dialog.glade:103
+#: common/resources/launcher-dialog.glade:270
+#: common/resources/pager-dialog.glade:97
+#: common/resources/separator-dialog.glade:58
+#: common/resources/showdesktop-dialog.glade:34
+#: common/resources/sn-dialog.glade:65
+#: common/resources/tasklist-dialog.glade:86
+#: common/resources/windowmenu-dialog.glade:51 panel/panel-item-dialog.c:205
+#: panel/panel-tic-tac-toe.c:110
+msgid "_Close"
+msgstr "_Itxi"
+
+#. help item
+#: common/resources/panel-preferences-dialog.glade:168
+#: common/resources/actions-dialog.glade:97
+#: common/resources/applicationsmenu-dialog.glade:39
+#: common/resources/clock-dialog.glade:120
+#: common/resources/directorymenu-dialog.glade:63
+#: common/resources/launcher-dialog.glade:254
+#: common/resources/pager-dialog.glade:81
+#: common/resources/separator-dialog.glade:73
+#: common/resources/showdesktop-dialog.glade:49
+#: common/resources/tasklist-dialog.glade:102
+#: common/resources/windowmenu-dialog.glade:66
+#: libxfce4panel/xfce-panel-plugin.c:1354 panel/panel-item-dialog.c:201
+#: panel/panel-window.c:3988
+msgid "_Help"
+msgstr "_Laguntza"
+
+#: common/resources/panel-preferences-dialog.glade:213
+msgid "Profiles:"
+msgstr "Profilak:"
+
+#: common/resources/panel-preferences-dialog.glade:241
+msgid "_Backup and restore"
+msgstr "_Babeskopia eta leheneratzea"
+
+#: common/resources/panel-preferences-dialog.glade:245
+msgid "Switch between panel presets"
+msgstr "Aldatu panelaren aurrezarpenen artean"
+
+#: common/resources/panel-preferences-dialog.glade:289
+msgid "Add a new panel"
+msgstr "Gehitu panel berri bat"
+
+#: common/resources/panel-preferences-dialog.glade:314
+msgid "Remove the currently selected panel"
+msgstr "Ezabatu hautaturik dagoen panela"
+
+#: common/resources/panel-preferences-dialog.glade:365
+#: common/resources/panel-preferences-dialog.glade:745
+msgid "<b>General</b>"
+msgstr "<b>Orokorra</b>"
+
+#: common/resources/panel-preferences-dialog.glade:380
+msgid "M_ode:"
+msgstr "M_odua:"
+
+#: common/resources/panel-preferences-dialog.glade:409
+msgid "Span mo_nitors"
+msgstr "Hedatu mo_nitoreetan zehar"
+
+#: common/resources/panel-preferences-dialog.glade:413
+msgid "Select this option to extend the panel over multiple monitors."
+msgstr "Hautatu aukera hau panela monitore anitzetan hedatzeko."
+
+#: common/resources/panel-preferences-dialog.glade:426
+msgid "_Lock panel"
+msgstr "B_lokeatu panela"
+
+#: common/resources/panel-preferences-dialog.glade:430
+msgid ""
+"Select this option to hide the handles of the panel and lock its position."
+msgstr "Hautatu aukera hau panelaren heldulekuak ezkutatzeko eta bere kokapena blokeatzeko."
+
+#: common/resources/panel-preferences-dialog.glade:443
+msgid "_Reserve space on screen edges for the panel"
+msgstr "_Gorde lekua pantailaren ertzetan panelarentzat"
+
+#: common/resources/panel-preferences-dialog.glade:447
+msgid ""
+"Select this option if you don't want maximized windows to overlap the panel "
+"area. This only works when the panel is attached to a screen edge and "
+"autohide is disabled."
+msgstr "Hautatu aukera hau leiho maximizatuek panelaren eremua estaltzea nahi ez baduzu. Panela pantailaren ertz bati itsatsita dagoenean eta ezkutatze automatikoa desgaituta dagoenean bakarrik funtzionatzen du."
+
+#: common/resources/panel-preferences-dialog.glade:460
+msgid "_Keep panel below windows"
+msgstr "_Mantendu panela leihoen azpian"
+
+#: common/resources/panel-preferences-dialog.glade:464
+msgid ""
+"Select this option if you want windows to cover the panel. When autohide is "
+"enabled, panel is always on top."
+msgstr "Hautatu aukera hau leihoek panela estaltzea nahi baduzu. Ezkutatze automatikoa gaituta dagoenean, panela beti dago gainean."
+
+#: common/resources/panel-preferences-dialog.glade:485
+msgid "Au_tomatically hide the panel:"
+msgstr "_Ezkutatu panela automatikoki:"
+
+#: common/resources/panel-preferences-dialog.glade:526
+msgid "O_utput:"
+msgstr "I_rteera:"
+
+#. I18N: name of the section (frame) in the panel preferences where the user
+#. can define the length and size of the panel
+#: common/resources/panel-preferences-dialog.glade:570
+msgid "<b>Measurements</b>"
+msgstr "<b>Neurriak</b>"
+
+#: common/resources/panel-preferences-dialog.glade:585
+msgid "Row _size (pixels):"
+msgstr "Lerro-_tamaina (pixeletan):"
+
+#: common/resources/panel-preferences-dialog.glade:599
+msgid "Num_ber of rows:"
+msgstr "Lerro-_kopurua:"
+
+#: common/resources/panel-preferences-dialog.glade:613
+msgid "L_ength (pixels):"
+msgstr "Lu_zera (pixeletan):"
+
+#: common/resources/panel-preferences-dialog.glade:642
+msgid "Border width (pixels):"
+msgstr "Ertzaren zabalera (pixeletan):"
+
+#: common/resources/panel-preferences-dialog.glade:665
+msgid "A_utomatically increase the length"
+msgstr "Handitu luzera _automatikoki"
+
+#: common/resources/panel-preferences-dialog.glade:669
+msgid ""
+"Select this option to automatically increase the length of the panel if the "
+"plugins request more space."
+msgstr "Hautatu aukera hau panelaren luzera automatikoki handitzeko pluginek leku gehiago eskatzen badute."
+
+#: common/resources/panel-preferences-dialog.glade:719
+msgid "D_isplay"
+msgstr "Panta_ila"
+
+#: common/resources/panel-preferences-dialog.glade:760
+msgid "Dark mode"
+msgstr "Modu iluna"
+
+#: common/resources/panel-preferences-dialog.glade:800
+msgid "<b>Background</b>"
+msgstr "<b>Atzeko planoa</b>"
+
+#: common/resources/panel-preferences-dialog.glade:815
+#: common/resources/separator-dialog.glade:123
+msgid "_Style:"
+msgstr "_Estiloa:"
+
+#: common/resources/panel-preferences-dialog.glade:847
+msgid "C_olor:"
+msgstr "K_olorea:"
+
+#: common/resources/panel-preferences-dialog.glade:862
+msgid "Pick a Panel Color"
+msgstr "Hautatu panelaren kolorea"
+
+#: common/resources/panel-preferences-dialog.glade:875
+msgid "_File:"
+msgstr "_Fitxategia:"
+
+#: common/resources/panel-preferences-dialog.glade:888
+msgid "Select A Background Image"
+msgstr "Hautatu atzeko planoko irudi bat"
+
+#: common/resources/panel-preferences-dialog.glade:915
+msgid "<b>Icons</b>"
+msgstr "<b>Ikonoak</b>"
+
+#: common/resources/panel-preferences-dialog.glade:929
+msgid "Adjust size au_tomatically"
+msgstr "Doitu tamaina au_tomatikoki"
+
+#: common/resources/panel-preferences-dialog.glade:966
+msgid "Fixed icon _size (pixels):"
+msgstr "Ikono-tamaina fi_nkoa (pixeletan):"
+
+#: common/resources/panel-preferences-dialog.glade:1009
+msgid "<b>Opacity</b>"
+msgstr "<b>Opakutasuna</b>"
+
+#: common/resources/panel-preferences-dialog.glade:1035
+msgid "Configure..."
+msgstr "Konfiguratu..."
+
+#: common/resources/panel-preferences-dialog.glade:1073
+msgid ""
+"<b>Compositing is currently disabled</b>\n"
+"Enable compositing in the window manager for opacity settings in the panel."
+msgstr "<b>Konposizioa desgaituta dago une honetan</b>\nGaitu konposizioa leiho-kudeatzailean panelaren opakutasun-ezarpenak erabiltzeko."
+
+#. I18N: label for the enter transparency slider
+#: common/resources/panel-preferences-dialog.glade:1113
+msgid "_Enter:"
+msgstr "_Sartzean:"
+
+#. I18N: label for the leave transparency slider
+#: common/resources/panel-preferences-dialog.glade:1140
+msgid "_Leave:"
+msgstr "_Irtetean:"
+
+#: common/resources/panel-preferences-dialog.glade:1153
+msgid ""
+"Transparency when the pointer is not hovering over the panel, with 0 being "
+"fully transparent and 100 fully opaque."
+msgstr "Gardentasuna erakuslea panelaren gainean ez dagoenean; 0 guztiz gardena da eta 100 guztiz opakoa."
+
+#: common/resources/panel-preferences-dialog.glade:1180
+msgid "Appeara_nce"
+msgstr "Itxu_ra"
+
+#: common/resources/panel-preferences-dialog.glade:1208
+msgid "Ite_ms"
+msgstr "Ele_mentuak"
+
+#: common/resources/actions-dialog.glade:35
+#: common/resources/actions-dialog.glade:64
+#: plugins/actions/actions.desktop.in.in:4
+msgid "Action Buttons"
+msgstr "Ekintza-botoiak"
+
+#: common/resources/actions-dialog.glade:38 plugins/actions/actions.c:32
+msgid "Session Menu"
+msgstr "Saio-menua"
+
+#: common/resources/actions-dialog.glade:49
+msgid "Full Name"
+msgstr "Izen osoa"
+
+#: common/resources/actions-dialog.glade:52
+msgid "Username"
+msgstr "Erabiltzaile-izena"
+
+#: common/resources/actions-dialog.glade:55
+msgid "User ID"
+msgstr "Erabiltzaile-IDa"
+
+#: common/resources/actions-dialog.glade:58
+msgid "Custom"
+msgstr "Pertsonalizatua"
+
+#: common/resources/actions-dialog.glade:162
+msgid "Appeara_nce:"
+msgstr "Itxu_ra:"
+
+#: common/resources/actions-dialog.glade:188
+msgid "Title:"
+msgstr "Izenburua:"
+
+#: common/resources/actions-dialog.glade:201
+msgid "Custo_m title:"
+msgstr "Izenburu _pertsonalizatua:"
+
+#: common/resources/actions-dialog.glade:255
+#: common/resources/launcher-dialog.glade:306
+msgid "General"
+msgstr "Orokorra"
+
+#: common/resources/actions-dialog.glade:303
+msgid "Visible"
+msgstr "Ikusgai"
+
+#: common/resources/actions-dialog.glade:314
+msgid "Action"
+msgstr "Ekintza"
+
+#: common/resources/actions-dialog.glade:334
+msgid "_Show confirmation dialog"
+msgstr "_Erakutsi berrespen-elkarrizketa"
+
+#: common/resources/actions-dialog.glade:338
+msgid ""
+"Show a confirmation dialog with a 30 second timeout for some of the actions."
+msgstr "Erakutsi 30 segundoko denbora-muga duen berrespen-elkarrizketa ekintza batzuetan."
+
+#: common/resources/actions-dialog.glade:354
+msgid "_Actions"
+msgstr "_Ekintzak"
+
+#: common/resources/applicationsmenu-dialog.glade:23
+#: plugins/applicationsmenu/applicationsmenu.desktop.in.in:4
+msgid "Applications Menu"
+msgstr "Aplikazioen menua"
+
+#: common/resources/applicationsmenu-dialog.glade:101
+#: common/resources/directorymenu-dialog.glade:136
+msgid "_Icon:"
+msgstr "_Ikonoa:"
+
+#: common/resources/applicationsmenu-dialog.glade:125
+msgid "Button _title:"
+msgstr "Botoiaren izen_burua:"
+
+#: common/resources/applicationsmenu-dialog.glade:136
+msgid "Show button on one _line"
+msgstr "Erakutsi botoia _lerro bakarrean"
+
+#: common/resources/applicationsmenu-dialog.glade:151
+msgid "_Show button title"
+msgstr "_Erakutsi botoiaren izenburua"
+
+#: common/resources/applicationsmenu-dialog.glade:166
+msgid "Show application d_escription in tooltip"
+msgstr "Erakutsi aplikazioaren _deskribapena argibidean"
+
+#: common/resources/applicationsmenu-dialog.glade:182
+msgid "Show ic_ons in menu"
+msgstr "Erakutsi ik_onoak menuan"
+
+#: common/resources/applicationsmenu-dialog.glade:197
+msgid "Show generic application n_ames"
+msgstr "Erakutsi aplikazioen izen _generikoak"
+
+#: common/resources/applicationsmenu-dialog.glade:201
+msgid ""
+"Select this option to show the generic application name in the menu, for "
+"example \"File Manager\" instead of \"Thunar\""
+msgstr "Hautatu aukera hau menuan aplikazioaren izen generikoa erakusteko, adibidez \"Fitxategi-kudeatzailea\" \"Thunar\"-en ordez"
+
+#: common/resources/applicationsmenu-dialog.glade:229
+#: common/resources/clock-dialog.glade:418
+#: common/resources/directorymenu-dialog.glade:164
+#: common/resources/separator-dialog.glade:222
+#: common/resources/tasklist-dialog.glade:266
+#: common/resources/windowmenu-dialog.glade:209
+msgid "Appearance"
+msgstr "Itxura"
+
+#: common/resources/applicationsmenu-dialog.glade:267
+msgid "Use the _default menu"
+msgstr "Erabili menu _lehenetsia"
+
+#: common/resources/applicationsmenu-dialog.glade:282
+msgid "Ed_it Menu"
+msgstr "Ed_itatu menua"
+
+#: common/resources/applicationsmenu-dialog.glade:304
+msgid "Use c_ustom menu file:"
+msgstr "Erabili menu-fitxategi _pertsonalizatua:"
+
+#: common/resources/applicationsmenu-dialog.glade:333
+msgid "Menu _file:"
+msgstr "Menu-_fitxategia:"
+
+#: common/resources/applicationsmenu-dialog.glade:346
+msgid "Select A Menu File"
+msgstr "Hautatu menu-fitxategi bat"
+
+#: common/resources/applicationsmenu-dialog.glade:371
+msgid "Menu File"
+msgstr "Menu-fitxategia"
+
+#: common/resources/clock-dialog.glade:13
+msgid "Decimal"
+msgstr "Hamartarra"
+
+#: common/resources/clock-dialog.glade:16
+msgid "Sexagesimal"
+msgstr "Hirurogeitarra"
+
+#: common/resources/clock-dialog.glade:19
+msgid "Binary time"
+msgstr "Ordu bitarra"
+
+#: common/resources/clock-dialog.glade:30
+msgid "Date, then time"
+msgstr "Data, ondoren ordua"
+
+#: common/resources/clock-dialog.glade:33
+msgid "Time, then date"
+msgstr "Ordua, ondoren data"
+
+#: common/resources/clock-dialog.glade:36
+msgid "Date Only"
+msgstr "Data soilik"
+
+#: common/resources/clock-dialog.glade:39
+msgid "Time Only"
+msgstr "Ordua soilik"
+
+#: common/resources/clock-dialog.glade:71
+msgid "Analog"
+msgstr "Analogikoa"
+
+#: common/resources/clock-dialog.glade:74
+msgid "Binary"
+msgstr "Bitarra"
+
+#: common/resources/clock-dialog.glade:77
+msgid "Digital"
+msgstr "Digitala"
+
+#: common/resources/clock-dialog.glade:80
+msgid "Fuzzy"
+msgstr "Lausoa"
+
+#: common/resources/clock-dialog.glade:83
+msgid "LCD"
+msgstr "LCD"
+
+#: common/resources/clock-dialog.glade:89 plugins/clock/clock.desktop.in.in:4
+msgid "Clock"
+msgstr "Ordularia"
+
+#: common/resources/clock-dialog.glade:172
+msgid ""
+"Name of a timezone corresponding a file in the zoneinfo database, for "
+"example \"America/New_York\". Leave empty to use the localtime."
+msgstr "\"zoneinfo\" datu-baseko fitxategi bati dagokion ordu-zonaren izena, adibidez \"America/New_York\". Utzi hutsik tokiko ordua erabiltzeko."
+
+#: common/resources/clock-dialog.glade:183
+msgid "Time_zone:"
+msgstr "Ordu-_zona:"
+
+#: common/resources/clock-dialog.glade:200
+msgid ""
+"Command to start on right-click \"Time settings\" menu item. Default is "
+"\"time-admin\"."
+msgstr "Eskuineko klikeko \"Ordu-ezarpenak\" menu-elementuak abiaraziko duen komandoa. Lehenetsia \"time-admin\" da."
+
+#: common/resources/clock-dialog.glade:211
+msgid "Configuration tool:"
+msgstr "Konfigurazio-tresna:"
+
+#: common/resources/clock-dialog.glade:227
+msgid "Time Settings"
+msgstr "Ordu-ezarpenak"
+
+#: common/resources/clock-dialog.glade:263
+msgid ""
+"If set, this command is run when the plugin is left-clicked, instead of "
+"displaying the default calendar."
+msgstr "Ezarrita badago, komando hau exekutatuko da pluginean ezkerreko klik egitean, egutegi lehenetsia erakutsi ordez."
+
+#: common/resources/clock-dialog.glade:274
+msgid "Co_mmand:"
+msgstr "Ko_mandoa:"
+
+#: common/resources/clock-dialog.glade:286
+msgid "_Show week numbers"
+msgstr "_Erakutsi asteen zenbakiak"
+
+#: common/resources/clock-dialog.glade:307
+msgid "Calendar"
+msgstr "Egutegia"
+
+#: common/resources/clock-dialog.glade:342
+#: common/resources/clock-dialog.glade:682
+#: common/resources/clock-dialog.glade:804
+msgid ""
+"The format describes the date and time parts to insert into the panel. For "
+"example, %Y will be substituted with the year, %m with the month and %d with"
+" the day. Similarly, <b></b> tags will make the text bold. See the \"Help\" "
+"page for additional information."
+msgstr "Formatuak panelean txertatuko diren data- eta ordu-zatiak zehazten ditu. Adibidez, %Y urtearekin ordeztuko da, %m hilabetearekin eta %d egunarekin. Era berean, <b></b> etiketek testua lodi jarriko dute. Ikusi \"Laguntza\" orria informazio gehiagorako."
+
+#: common/resources/clock-dialog.glade:371
+msgid "_Tooltip format:"
+msgstr "_Argibidearen formatua:"
+
+#: common/resources/clock-dialog.glade:384
+#: common/resources/clock-dialog.glade:632
+msgid "_Layout:"
+msgstr "_Diseinua:"
+
+#: common/resources/clock-dialog.glade:448
+msgid "Sho_w AM/PM"
+msgstr "Erakutsi AM/_PM"
+
+#: common/resources/clock-dialog.glade:463
+msgid "Fl_ash time separators"
+msgstr "Ordu-bereizleak _keinuka"
+
+#: common/resources/clock-dialog.glade:478
+msgid "24-_hour clock"
+msgstr "24 _orduko erlojua"
+
+#: common/resources/clock-dialog.glade:521
+msgid "Binary mode:"
+msgstr "Modu bitarra:"
+
+#: common/resources/clock-dialog.glade:537
+msgid "Display _seconds"
+msgstr "Erakutsi _segundoak"
+
+#. I18N: the fuzziness the *precision* of the fuzzy clock. Time steps of 5, 15
+#. or parts of the day.
+#: common/resources/clock-dialog.glade:558
+msgid "F_uzziness:"
+msgstr "La_usotasuna:"
+
+#: common/resources/clock-dialog.glade:592
+msgid "Show _inactive segments"
+msgstr "Erakutsi segmentu _inaktiboak"
+
+#: common/resources/clock-dialog.glade:607
+msgid "Show gri_d"
+msgstr "Erakutsi _sareta"
+
+#: common/resources/clock-dialog.glade:653
+#: common/resources/clock-dialog.glade:775
+msgid "Font:"
+msgstr "Letra-tipoa:"
+
+#: common/resources/clock-dialog.glade:666
+#: common/resources/clock-dialog.glade:788
+msgid "Format:"
+msgstr "Formatua:"
+
+#: common/resources/clock-dialog.glade:683
+#: common/resources/clock-dialog.glade:805
+msgid ""
+"The format describes the date and time parts to insert into the panel. For "
+"example, %Y will be substituted with the year, %m with the month and %d with"
+" the day. Similarly, &lt;b&gt;&lt;/b&gt; tags will make the text bold. See "
+"the &quot;Help&quot; page for additional information."
+msgstr "Formatuak panelean txertatuko diren data- eta ordu-zatiak zehazten ditu. Adibidez, %Y urtearekin ordeztuko da, %m hilabetearekin eta %d egunarekin. Era berean, &lt;b&gt;&lt;/b&gt; etiketek testua lodi jarriko dute. Ikusi &quot;Laguntza&quot; orria informazio gehiagorako."
+
+#: common/resources/clock-dialog.glade:712
+msgid "Date"
+msgstr "Data"
+
+#: common/resources/clock-dialog.glade:757
+msgid "Time"
+msgstr "Ordua"
+
+#: common/resources/clock-dialog.glade:884
+msgid "Clock Options"
+msgstr "Ordulariaren aukerak"
+
+#: common/resources/directorymenu-dialog.glade:23
+msgid "Name"
+msgstr "Izena"
+
+#: common/resources/directorymenu-dialog.glade:26
+msgid "Modification Date"
+msgstr "Aldatze-data"
+
+#: common/resources/directorymenu-dialog.glade:32
+#: plugins/directorymenu/directorymenu.c:326
+#: plugins/directorymenu/directorymenu.desktop.in.in:4
+msgid "Directory Menu"
+msgstr "Direktorio-menua"
+
+#: common/resources/directorymenu-dialog.glade:113
+msgid "Select A Directory"
+msgstr "Hautatu direktorio bat"
+
+#: common/resources/directorymenu-dialog.glade:149
+msgid "_Base Directory:"
+msgstr "_Oinarrizko direktorioa:"
+
+#: common/resources/directorymenu-dialog.glade:193
+msgid "Show 'New Text _Document'"
+msgstr "Erakutsi 'Testu-_dokumentu berria'"
+
+#: common/resources/directorymenu-dialog.glade:208
+msgid "Show '_New Folder'"
+msgstr "Erakutsi 'Karpeta _berria'"
+
+#: common/resources/directorymenu-dialog.glade:223
+msgid "Show 'Open in _Terminal'"
+msgstr "Erakutsi 'Ireki _terminalean'"
+
+#: common/resources/directorymenu-dialog.glade:238
+msgid "Show '_Open _Folder'"
+msgstr "Erakutsi 'Ireki _karpeta'"
+
+#: common/resources/directorymenu-dialog.glade:257
+msgid "Menu"
+msgstr "Menua"
+
+#: common/resources/directorymenu-dialog.glade:288
+msgid "Sort _by:"
+msgstr "Ordenatzeko _irizpidea:"
+
+#: common/resources/directorymenu-dialog.glade:318
+msgid "Reverse sort _order"
+msgstr "Alde_rantzikatu ordena"
+
+#: common/resources/directorymenu-dialog.glade:337
+msgid "Sorting"
+msgstr "Ordenatzea"
+
+#: common/resources/directorymenu-dialog.glade:366
+msgid "Show _hidden files"
+msgstr "Erakutsi fitxategi _ezkutuak"
+
+#: common/resources/directorymenu-dialog.glade:383
+msgid ""
+"Enter a list of patterns that will be used to determine which files are "
+"visible in a directory. If you specify more than one pattern here, the list "
+"items must be separated with semicolons (e.g. *.txt;*.doc)."
+msgstr "Idatzi direktorio batean zein fitxategi ikusiko diren zehazteko erabiliko den eredu-zerrenda. Eredu bat baino gehiago zehazten baduzu, zerrendako elementuak puntu eta komaz bereizi behar dira (adib. *.txt;*.doc)."
+
+#: common/resources/directorymenu-dialog.glade:395
+msgid "_File Pattern:"
+msgstr "_Fitxategi-eredua:"
+
+#: common/resources/directorymenu-dialog.glade:410
+#: common/resources/tasklist-dialog.glade:529
+#: common/resources/windowmenu-dialog.glade:263
+msgid "Filtering"
+msgstr "Iragazketa"
+
+#: common/resources/launcher-dialog.glade:30
+msgid "Default"
+msgstr "Lehenetsia"
+
+#: common/resources/launcher-dialog.glade:33
+msgid "North"
+msgstr "Iparraldea"
+
+#: common/resources/launcher-dialog.glade:36
+msgid "West"
+msgstr "Mendebaldea"
+
+#: common/resources/launcher-dialog.glade:39
+msgid "East"
+msgstr "Ekialdea"
+
+#: common/resources/launcher-dialog.glade:42
+msgid "South"
+msgstr "Hegoaldea"
+
+#: common/resources/launcher-dialog.glade:45
+msgid "Inside Button"
+msgstr "Botoiaren barruan"
+
+#: common/resources/launcher-dialog.glade:66 panel/panel-item-dialog.c:192
+msgid "Add New Items"
+msgstr "Gehitu elementu berriak"
+
+#: common/resources/launcher-dialog.glade:73
+msgid "Add one or more existing items to the launcher"
+msgstr "Gehitu lehendik dauden elementu bat edo gehiago abiarazleari"
+
+#: common/resources/launcher-dialog.glade:87 panel/panel-dialogs.c:156
+#: panel/panel-item-dialog.c:197
+msgid "_Add"
+msgstr "_Gehitu"
+
+#: common/resources/launcher-dialog.glade:140 panel/panel-item-dialog.c:221
+msgid "_Search:"
+msgstr "_Bilatu:"
+
+#: common/resources/launcher-dialog.glade:235
+#: plugins/launcher/launcher.desktop.in.in:4
+msgid "Launcher"
+msgstr "Abiarazlea"
+
+#: common/resources/launcher-dialog.glade:321
+msgid "Disable t_ooltips"
+msgstr "Desgaitu _argibideak"
+
+#: common/resources/launcher-dialog.glade:325
+msgid ""
+"Select this option to disable the tooltips when moving over the panel button"
+" or menu items."
+msgstr "Hautatu aukera hau panel-botoiaren edo menu-elementuen gainetik pasatzean argibideak desgaitzeko."
+
+#: common/resources/launcher-dialog.glade:337
+msgid "Show _label instead of icon"
+msgstr "Erakutsi e_tiketa ikonoaren ordez"
+
+#: common/resources/launcher-dialog.glade:352
+msgid "Show last _used item in panel"
+msgstr "Erakutsi azken _erabilitako elementua panelean"
+
+#: common/resources/launcher-dialog.glade:356
+msgid "Select this option to move the clicked menu item to the panel."
+msgstr "Hautatu aukera hau klik egindako menu-elementua panelera eramateko."
+
+#: common/resources/launcher-dialog.glade:375
+msgid "_Arrow button position:"
+msgstr "Gezi-_botoiaren kokapena:"
+
+#: common/resources/launcher-dialog.glade:418
+msgid "Advanced"
+msgstr "Aurreratua"
+
+#: common/resources/pager-dialog.glade:15
+msgid "Buttons"
+msgstr "Botoiak"
+
+#: common/resources/pager-dialog.glade:19
+msgid "Miniature View"
+msgstr "Miniaturen ikuspegia"
+
+#: common/resources/pager-dialog.glade:48 plugins/pager/pager.desktop.in.in:4
+msgid "Workspace Switcher"
+msgstr "Laneko areen aldatzailea"
+
+#: common/resources/pager-dialog.glade:64 plugins/pager/pager.c:772
+msgid "Workspace _Settings..."
+msgstr "Laneko areen _ezarpenak..."
+
+#: common/resources/pager-dialog.glade:131
+msgid "Number of _rows:"
+msgstr "Errenkada-_kopurua:"
+
+#: common/resources/pager-dialog.glade:197
+msgid "Show workspace number"
+msgstr "Erakutsi laneko arearen zenbakia"
+
+#: common/resources/pager-dialog.glade:210
+msgid "Switch workspaces using the mouse wheel"
+msgstr "Aldatu laneko areaz saguaren gurpilarekin"
+
+#: common/resources/pager-dialog.glade:224
+msgid "Wrap around workspaces"
+msgstr "Jarraitu hasieratik laneko areetan"
+
+#: common/resources/pager-dialog.glade:241
+msgid "<b>Appearance</b>"
+msgstr "<b>Itxura</b>"
+
+#: common/resources/separator-dialog.glade:27
+msgid "Transparent"
+msgstr "Gardena"
+
+#: common/resources/separator-dialog.glade:30
+#: common/resources/separator-dialog.glade:42 plugins/actions/actions.c:729
+#: plugins/separator/separator.desktop.in.in:4
+msgid "Separator"
+msgstr "Bereizlea"
+
+#: common/resources/separator-dialog.glade:33
+msgid "Handle"
+msgstr "Heldulekua"
+
+#: common/resources/separator-dialog.glade:36
+msgid "Dots"
+msgstr "Puntuak"
+
+#: common/resources/separator-dialog.glade:161
+msgid "_Expand"
+msgstr "_Zabaldu"
+
+#: common/resources/separator-dialog.glade:183
+msgid "Si_ze:"
+msgstr "Tama_ina:"
+
+#: common/resources/showdesktop-dialog.glade:18
+#: plugins/showdesktop/showdesktop.c:345
+#: plugins/showdesktop/showdesktop.desktop.in.in:4
+msgid "Show Desktop"
+msgstr "Ikusi mahaigaina"
+
+#: common/resources/showdesktop-dialog.glade:92
+msgid "_Show on mouse hover"
+msgstr "_Erakutsi sagua gainetik pasatzean"
+
+#: common/resources/showdesktop-dialog.glade:107
+msgid "Show _tooltip"
+msgstr "Erakutsi _argibidea"
+
+#: common/resources/showdesktop-dialog.glade:128
+#: common/resources/sn-dialog.glade:300
+msgid "Behavior"
+msgstr "Portaera"
+
+#: common/resources/sn-dialog.glade:48
+msgid "Status Tray Items"
+msgstr "Egoera-erretiluko elementuak"
+
+#: common/resources/sn-dialog.glade:80
+msgid "C_lear Known Items"
+msgstr "G_arbitu elementu ezagunak"
+
+#: common/resources/sn-dialog.glade:84
+msgid "Resets the list of items and their visibility settings"
+msgstr "Berrezarri elementuen zerrenda eta haien ikusgaitasun-ezarpenak"
+
+#: common/resources/sn-dialog.glade:144
+msgid "_Fixed icon size (pixels):"
+msgstr "_Ikono-tamaina finkoa (pixeletan):"
+
+#: common/resources/sn-dialog.glade:185
+msgid "Adjust size _automatically"
+msgstr "Doitu tamaina _automatikoki"
+
+#: common/resources/sn-dialog.glade:213
+msgid "Icons"
+msgstr "Ikonoak"
+
+#: common/resources/sn-dialog.glade:246
+msgid "Arrange _items in a single row"
+msgstr "Antolatu _elementuak errenkada bakarrean"
+
+#: common/resources/sn-dialog.glade:250
+msgid "If enabled, ensure that the items are laid out in a single row"
+msgstr "Gaituta badago, ziurtatu elementuak errenkada bakarrean ezartzen direla"
+
+#: common/resources/sn-dialog.glade:262
+msgid "_Hide items by default"
+msgstr "_Ezkutatu elementuak modu lehenetsian"
+
+#: common/resources/sn-dialog.glade:266
+msgid "When enabled, all new items will be marked as \"Hidden\""
+msgstr "Gaituta dagoenean, elementu berri guztiak \"Ezkutuan\" gisa markatuko dira"
+
+#: common/resources/sn-dialog.glade:278
+msgid "_Square items"
+msgstr "Elementu _karratuak"
+
+#: common/resources/sn-dialog.glade:282
+msgid "Item buttons will take a square when it's possible"
+msgstr "Elementuen botoiak karratuak izango dira ahal denean"
+
+#: common/resources/sn-dialog.glade:386 common/resources/sn-dialog.glade:618
+msgid "Item"
+msgstr "Elementua"
+
+#: common/resources/sn-dialog.glade:398 common/resources/sn-dialog.glade:630
+msgid "Hidden"
+msgstr "Ezkutuan"
+
+#: common/resources/sn-dialog.glade:426 common/resources/sn-dialog.glade:658
+msgid "Move the selected item one row up"
+msgstr "Mugitu hautatutako elementua errenkada bat gorantz"
+
+#: common/resources/sn-dialog.glade:446 common/resources/sn-dialog.glade:678
+msgid "Move the selected item one row down"
+msgstr "Mugitu hautatutako elementua errenkada bat behera"
+
+#: common/resources/sn-dialog.glade:479 common/resources/sn-dialog.glade:711
+msgid "Known Items"
+msgstr "Elementu ezagunak"
+
+#: common/resources/sn-dialog.glade:512
+msgid "_Menu is primary action"
+msgstr "_Menua da ekintza nagusia"
+
+#: common/resources/sn-dialog.glade:516
+msgid "Left click will always display the menu for item"
+msgstr "Ezkerreko klikak elementuaren menua erakutsiko du beti"
+
+#: common/resources/sn-dialog.glade:528
+msgid "_Request symbolic icons"
+msgstr "_Eskatu ikono sinbolikoak"
+
+#: common/resources/sn-dialog.glade:532
+msgid "Load symbolic icons if available"
+msgstr "Kargatu ikono sinbolikoak erabilgarri badaude"
+
+#: common/resources/sn-dialog.glade:550
+msgid "Features"
+msgstr "Ezaugarriak"
+
+#: common/resources/sn-dialog.glade:566
+msgid "Status Notifiers"
+msgstr "Egoera-jakinarazleak"
+
+#: common/resources/sn-dialog.glade:720
+msgid "Systray Icons"
+msgstr "Systray ikonoak"
+
+#: common/resources/tasklist-dialog.glade:23
+msgid "Nothing"
+msgstr "Ezer ez"
+
+#: common/resources/tasklist-dialog.glade:26
+msgid "Close Window"
+msgstr "Itxi leihoa"
+
+#: common/resources/tasklist-dialog.glade:29
+msgid "Minimize Window"
+msgstr "Minimizatu leihoa"
+
+#: common/resources/tasklist-dialog.glade:32
+msgid "New Instance"
+msgstr "Instantzia berria"
+
+#: common/resources/tasklist-dialog.glade:43
+msgid "Timestamp"
+msgstr "Denbora-zigilua"
+
+#: common/resources/tasklist-dialog.glade:46
+msgid "Group title and timestamp"
+msgstr "Taldearen izenburua eta denbora-zigilua"
+
+#: common/resources/tasklist-dialog.glade:49
+msgid "Window title"
+msgstr "Leihoaren izenburua"
+
+#: common/resources/tasklist-dialog.glade:52
+msgid "Group title and window title"
+msgstr "Taldearen izenburua eta leihoaren izenburua"
+
+#: common/resources/tasklist-dialog.glade:55
+msgid "None, allow drag-and-drop"
+msgstr "Bat ere ez, baimendu arrastatu eta jaregin"
+
+#: common/resources/tasklist-dialog.glade:70
+#: plugins/tasklist/tasklist.desktop.in.in:4
+msgid "Window Buttons"
+msgstr "Leiho botoiak"
+
+#: common/resources/tasklist-dialog.glade:152
+msgid "Show button _labels"
+msgstr "Erakutsi botoien _etiketak"
+
+#: common/resources/tasklist-dialog.glade:168
+msgid "Show _flat buttons"
+msgstr "Erakutsi botoi _lauak"
+
+#: common/resources/tasklist-dialog.glade:184
+msgid "Show _handle"
+msgstr "Erakutsi _heldulekua"
+
+#: common/resources/tasklist-dialog.glade:200
+msgid "Show _tooltips"
+msgstr "Erakutsi _argibideak"
+
+#: common/resources/tasklist-dialog.glade:223
+msgid "Sorting _order:"
+msgstr "Ordenatzeko _irizpidea:"
+
+#: common/resources/tasklist-dialog.glade:306
+msgid "Mi_ddle click action:"
+msgstr "Er_diko klikaren ekintza:"
+
+#: common/resources/tasklist-dialog.glade:344
+msgid "_Group windows by application"
+msgstr "_Taldekatu leihoak aplikazioaren arabera"
+
+#: common/resources/tasklist-dialog.glade:360
+msgid "Restore minimized windows to current _workspace"
+msgstr "Leheneratu minimizatutako leihoak _uneko laneko areara"
+
+#: common/resources/tasklist-dialog.glade:376
+msgid "D_raw window frame when hovering a button"
+msgstr "Ma_rraztu leiho-markoa botoiaren gainetik pasatzean"
+
+#: common/resources/tasklist-dialog.glade:392
+msgid "_Switch windows using the mouse wheel"
+msgstr "Aldatu leihoz saguaren _gurpilarekin"
+
+#: common/resources/tasklist-dialog.glade:414
+msgid "Behaviour"
+msgstr "Portaera"
+
+#: common/resources/tasklist-dialog.glade:447
+#: common/resources/windowmenu-dialog.glade:242
+msgid "Show windows from _all workspaces"
+msgstr "Erakutsi la_neko area guztietako leihoak"
+
+#: common/resources/tasklist-dialog.glade:470
+msgid "Show windows _from:"
+msgstr "Erakutsi leihoak he_mendik:"
+
+#: common/resources/tasklist-dialog.glade:507
+msgid "Show only _minimized windows"
+msgstr "Erakutsi minimizatutako leihoak _soilik"
+
+#: common/resources/windowmenu-dialog.glade:23
+msgid "Icon"
+msgstr "Ikonoa"
+
+#: common/resources/windowmenu-dialog.glade:26
+msgid "Arrow"
+msgstr "Gezia"
+
+#: common/resources/windowmenu-dialog.glade:29
+msgid "Text"
+msgstr "Testua"
+
+#: common/resources/windowmenu-dialog.glade:35
+#: plugins/windowmenu/windowmenu.desktop.in.in:4
+msgid "Window Menu"
+msgstr "Leiho menua"
+
+#: common/resources/windowmenu-dialog.glade:122
+msgid "Button layout:"
+msgstr "Botoien diseinua:"
+
+#: common/resources/windowmenu-dialog.glade:158
+msgid "Show workspace a_ctions"
+msgstr "Erakutsi laneko areen e_kintzak"
+
+#: common/resources/windowmenu-dialog.glade:173
+msgid "Show workspace _names"
+msgstr "Erakutsi laneko areen ize_nak"
+
+#: common/resources/windowmenu-dialog.glade:188
+msgid "Enable _urgency notification"
+msgstr "Gait_u premia-jakinarazpena"
+
+#. I18N: monitor name in the output selector
+#: common/panel-utils.c:432
+#, c-format
+msgid "Monitor %d"
+msgstr "%d monitorea"
+
+#: libxfce4panel/xfce-panel-plugin.c:1119
+#: panel/panel-preferences-dialog.c:1483
+msgid "Remove"
+msgstr "Kendu"
+
+#: libxfce4panel/xfce-panel-plugin.c:1120
+msgid ""
+"Removing the item from the panel also means its configuration will be lost."
+msgstr "Elementua paneletik kentzeak bere konfigurazioa galtzea ere badakar."
+
+#: libxfce4panel/xfce-panel-plugin.c:1124
+#: panel/panel-preferences-dialog.c:1490
+#, c-format
+msgid "Are you sure that you want to remove \"%s\"?"
+msgstr "Ziur zaude \"%s\" kendu nahi duzula?"
+
+#. properties item
+#: libxfce4panel/xfce-panel-plugin.c:1246
+msgid "_Properties"
+msgstr "_Propietateak"
+
+#. about item
+#: libxfce4panel/xfce-panel-plugin.c:1257 panel/panel-window.c:3997
+msgid "_About"
+msgstr "_Honi buruz"
+
+#. move item
+#: libxfce4panel/xfce-panel-plugin.c:1268
+msgid "_Move"
+msgstr "_Mugitu"
+
+#. remove
+#: libxfce4panel/xfce-panel-plugin.c:1284 panel/panel-application.c:358
+#: panel/panel-plugin-external.c:427 panel/panel-preferences-dialog.c:1060
+#: plugins/launcher/launcher-dialog.c:934
+msgid "_Remove"
+msgstr "_Kendu"
+
+#: libxfce4panel/xfce-panel-plugin.c:1302
+msgid "Pane_l"
+msgstr "Pane_la"
+
+#. add new items
+#: libxfce4panel/xfce-panel-plugin.c:1310 panel/panel-window.c:3934
+msgid "Add _New Items..."
+msgstr "Gehitu elementu _berriak..."
+
+#. customize panel
+#: libxfce4panel/xfce-panel-plugin.c:1321 panel/panel-window.c:3945
+msgid "Panel Pr_eferences..."
+msgstr "Panelaren hob_espenak..."
+
+#. logout item
+#: libxfce4panel/xfce-panel-plugin.c:1338 panel/panel-window.c:3972
+msgid "Log _Out"
+msgstr "Itxi _saioa"
+
+#. about item
+#: libxfce4panel/xfce-panel-plugin.c:1365
+msgid "About"
+msgstr "Honi buruz"
+
+#: panel/main.c:67
+msgid "Show the 'Panel Preferences' dialog"
+msgstr "Erakutsi 'Panelaren hobespenak' elkarrizketa"
+
+#: panel/main.c:67 panel/main.c:68
+msgid "PANEL-NUMBER"
+msgstr "PANEL-ZENBAKIA"
+
+#: panel/main.c:68
+msgid "Show the 'Add New Items' dialog"
+msgstr "Erakutsi 'Gehitu elementu berriak' elkarrizketa"
+
+#: panel/main.c:69
+msgid "Save the panel configuration"
+msgstr "Gorde panelaren konfigurazioa"
+
+#: panel/main.c:70
+msgid "Add a new plugin to the panel"
+msgstr "Gehitu plugin berri bat panelera"
+
+#: panel/main.c:70
+msgid "PLUGIN-NAME"
+msgstr "PLUGIN-IZENA"
+
+#: panel/main.c:71
+msgid "Restart the running panel instance"
+msgstr "Berrabiarazi exekutatzen ari den panel-instantzia"
+
+#: panel/main.c:72
+msgid "Quit the running panel instance"
+msgstr "Irten exekutatzen ari den panel-instantziatik"
+
+#: panel/main.c:73
+msgid "Do not wait for a window manager on startup"
+msgstr "Ez itxaron leiho-kudeatzaileari abioan"
+
+#: panel/main.c:74 plugins/applicationsmenu/xfce4-popup-applicationsmenu.sh:33
+#: plugins/directorymenu/xfce4-popup-directorymenu.sh:33
+#: plugins/windowmenu/xfce4-popup-windowmenu.sh:33
+msgid "Print version information and exit"
+msgstr "Inprimatu bertsioaren informazioa eta irten"
+
+#. parse context options
+#: panel/main.c:267
+msgid "[ARGUMENTS...]"
+msgstr "[ARGUMENTUAK...]"
+
+#: panel/main.c:274
+#, c-format
+msgid "Type \"%s --help\" for usage."
+msgstr "Idatzi \"%s --help\" erabilera ikusteko."
+
+#: panel/main.c:291
+msgid "The Xfce development team. All rights reserved."
+msgstr "Xfce garapen taldea. Eskubide guztiak erreserbatuta."
+
+#: panel/main.c:292
+#, c-format
+msgid "Please report bugs to <%s>."
+msgstr "Jakinarazi programa-erroreak hona: <%s>."
+
+#. quit without error if an instance is running
+#: panel/main.c:397
+msgid "There is already a running instance"
+msgstr "Badago exekutatzen ari den instantzia bat"
+
+#. spawn ourselfs again
+#: panel/main.c:405
+msgid "Restarting..."
+msgstr "Berrabiarazten..."
+
+#: panel/main.c:422
+msgid "Failed to show the preferences dialog"
+msgstr "Huts egin du hobespenen elkarrizketa erakustean"
+
+#: panel/main.c:424
+msgid "Failed to show the add new items dialog"
+msgstr "Huts egin du elementu berriak gehitzeko elkarrizketa erakustean"
+
+#: panel/main.c:426
+msgid "Failed to save the panel configuration"
+msgstr "Huts egin du panelaren konfigurazioa gordetzean"
+
+#: panel/main.c:428
+msgid "Failed to add a plugin to the panel"
+msgstr "Huts egin du plugin bat panelera gehitzean"
+
+#: panel/main.c:430
+msgid "Failed to restart the panel"
+msgstr "Huts egin du panela berrabiaraztean"
+
+#: panel/main.c:432
+msgid "Failed to quit the panel"
+msgstr "Huts egin du paneletik irtetean"
+
+#: panel/main.c:434
+msgid "Failed to send D-Bus message"
+msgstr "Huts egin du D-Bus mezua bidaltzean"
+
+#: panel/main.c:442 panel/main.c:462
+#, c-format
+msgid "No running instance of %s was found"
+msgstr "Ez da %s(r)en instantziarik aurkitu exekutatzen"
+
+#: panel/main.c:443
+msgid ""
+"Do you want to start the panel? If you do, make sure you save the session on"
+" logout, so the panel is automatically started the next time you login."
+msgstr "Panela abiarazi nahi duzu? Hala bada, ziurtatu saioa gordetzen duzula saioa ixtean, panela automatikoki abia dadin saioa hasten duzun hurrengoan."
+
+#: panel/main.c:448
+msgid "Execute"
+msgstr "Exekutatu"
+
+#: panel/panel-application.c:214
+msgid "Failed to launch the migration application"
+msgstr "Huts egin du migrazio-aplikazioa abiaraztean"
+
+#: panel/panel-application.c:348
+#, c-format
+msgid ""
+"Plugin \"%s\" could not be loaded, do you want to remove it from xfce4-panel"
+" configuration?"
+msgstr "\"%s\" plugina ezin izan da kargatu, xfce4-panel-en konfiguraziotik kendu nahi duzu?"
+
+#: panel/panel-application.c:350
+#, c-format
+msgid ""
+"This plugin is in the current xfce4-panel configuration but could not be "
+"loaded, probably due to an installation issue. If you know what you're "
+"doing, you can remove it permanently, otherwise you'd better quit and make a"
+" backup of the current configuration using %s, before checking your "
+"installation and trying to start xfce4-panel again."
+msgstr "Plugin hau xfce4-panel-en uneko konfigurazioan dago baina ezin izan da kargatu, ziurrenik instalazio arazo bategatik. Zer egiten ari zaren baldin badakizu, betiko kendu dezakezu, bestela hobe duzu atera eta uneko konfigurazioaren babeskopia bat egin %s erabiliz, zure instalazioa egiaztatu eta xfce4-panela berriro hasi baino lehenago."
+
+#: panel/panel-application.c:357
+msgid "Plugin loading failure"
+msgstr "Huts egin du plugina kargatzean"
+
+#: panel/panel-application.c:358
+msgid "_Quit"
+msgstr "_Irten"
+
+#: panel/panel-application.c:1038
+msgid ""
+"This will create a new launcher plugin on the panel and inserts the dropped "
+"files as menu items."
+msgstr "Honek abiarazle-plugin berri bat sortuko du panelean, eta jaregindako fitxategiak menu-elementu gisa txertatuko ditu."
+
+#: panel/panel-application.c:1041
+msgid "Create _Launcher"
+msgstr "Sortu _abiarazlea"
+
+#: panel/panel-application.c:1042
+#, c-format
+msgid "Create new launcher from %d desktop file"
+msgid_plural "Create new launcher from %d desktop files"
+msgstr[0] "Sortu abiarazle berria mahaigain-fitxategi %d-etik"
+msgstr[1] "Sortu abiarazle berria %d mahaigain-fitxategitatik"
+
+#: panel/panel-application.c:1804
+msgid ""
+"You have started X without session manager. Clicking Quit will close the X "
+"server."
+msgstr "X saio-kudeatzailerik gabe abiarazi duzu. Irten sakatzean X zerbitzaria itxiko da."
+
+#: panel/panel-application.c:1807
+msgid "Quit"
+msgstr "Irten"
+
+#: panel/panel-application.c:1807
+msgid "Are you sure you want to quit the panel?"
+msgstr "Ziur zaude paneletik irten nahi duzula?"
+
+#: panel/panel-application.c:1815
+#, c-format
+msgid "Failed to execute command \"%s\""
+msgstr "Huts egin du \"%s\" komandoa exekutatzean"
+
+#: panel/panel-dbus-client.c:209
+msgid ""
+"Invalid plugin event syntax specified. Use PLUGIN-NAME:NAME[:TYPE:VALUE]."
+msgstr "Plugin-gertaeraren sintaxi baliogabea. Erabili PLUGIN-IZENA:IZENA[:MOTA:BALIOA]."
+
+#: panel/panel-dbus-client.c:239
+#, c-format
+msgid ""
+"Invalid hint type \"%s\". Valid types are bool, double, int, string and "
+"uint."
+msgstr "\"%s\" gomendio-mota baliogabea. Mota baliozkoak: bool, double, int, string eta uint."
+
+#: panel/panel-dialogs.c:53
+msgid "Unable to open the e-mail address"
+msgstr "Ezin izan da posta elektronikoko helbidea ireki"
+
+#: panel/panel-dialogs.c:78
+msgid "The panel of the Xfce Desktop Environment"
+msgstr "Xfce mahaigain inguruneko panela"
+
+#: panel/panel-dialogs.c:82
+msgid "translator-credits"
+msgstr "Piarres Beobide <pi@beobide.net>\nEder Etxebarria Rojo"
+
+#: panel/panel-dialogs.c:156
+msgid "Add New Item"
+msgstr "Gehitu elementu berri bat"
+
+#: panel/panel-dialogs.c:156 plugins/actions/actions.c:867
+#: plugins/applicationsmenu/applicationsmenu.c:587
+#: plugins/directorymenu/directorymenu.c:488
+#: plugins/directorymenu/directorymenu.c:988
+msgid "_Cancel"
+msgstr "_Utzi"
+
+#: panel/panel-dialogs.c:167
+msgid "Please choose a panel for the new plugin:"
+msgstr "Hautatu panel bat plugin berriarentzat:"
+
+#: panel/panel-dialogs.c:187 panel/panel-preferences-dialog.c:1007
+#, c-format
+msgid "Panel %d"
+msgstr "%d. panela"
+
+#: panel/panel-dialogs.c:226
+msgid ""
+"Because the panel is running in kiosk mode, you are not allowed to make "
+"changes to the panel configuration as a regular user"
+msgstr "Panela kiosko moduan exekutatzen ari denez, ezin diozu panelaren konfigurazioari aldaketarik egin erabiltzaile arrunt gisa"
+
+#: panel/panel-dialogs.c:228
+msgid "Modifying the panel is not allowed"
+msgstr "Ez da baimentzen panela aldatzea"
+
+#: panel/panel-item-dialog.c:229
+msgid "Enter search phrase here"
+msgstr "Idatzi bilaketa-esaldia hemen"
+
+#: panel/panel-item-dialog.c:618
+#, c-format
+msgid "Internal name: %s"
+msgstr "Barne-izena: %s"
+
+#: panel/panel-plugin-external.c:420
+#, c-format
+msgid "Plugin \"%s\" unexpectedly left the panel, do you want to restart it?"
+msgstr "\"%s\" pluginak ustekabean utzi du panela; berrabiarazi nahi duzu?"
+
+#: panel/panel-plugin-external.c:421
+#, c-format
+msgid ""
+"The plugin restarted more than once in the last %d seconds. If you press "
+"Execute the panel will try to restart the plugin otherwise it will be "
+"permanently removed from the panel."
+msgstr "Plugina behin baino gehiagotan berrabiarazi da azken %d segundoetan. Exekutatu sakatzen baduzu, panela plugina berrabiarazten saiatuko da; bestela, betiko kenduko da paneletik."
+
+#: panel/panel-plugin-external.c:426
+msgid "Plugin Restart"
+msgstr "Pluginaren berrabiaraztea"
+
+#: panel/panel-plugin-external.c:427
+msgid "_Execute"
+msgstr "_Exekutatu"
+
+#: panel/panel-preferences-dialog.c:337
+msgctxt "plugin context menu"
+msgid "_About"
+msgstr "_Honi buruz"
+
+#: panel/panel-preferences-dialog.c:341
+msgid "Show about information of the currently selected item"
+msgstr "Erakutsi hautatutako elementuari buruzko informazioa"
+
+#: panel/panel-preferences-dialog.c:565
+msgid "Automatic"
+msgstr "Automatikoa"
+
+#: panel/panel-preferences-dialog.c:574
+msgid "Primary"
+msgstr "Nagusia"
+
+#: panel/panel-preferences-dialog.c:1059
+msgid "The panel and plugin configurations will be permanently removed"
+msgstr "Panelaren eta pluginen konfigurazioak betiko kenduko dira"
+
+#: panel/panel-preferences-dialog.c:1068
+#, c-format
+msgid "Are you sure you want to remove panel %d?"
+msgstr "Ziur zaude %d. panela kendu nahi duzula?"
+
+#. I18N: append (external) in the preferences dialog if the plugin
+#. * runs external
+#: panel/panel-preferences-dialog.c:1360
+#, c-format
+msgid "%s <span color=\"grey\" size=\"small\">(external)</span>"
+msgstr "%s <span color=\"grey\" size=\"small\">(kanpokoa)</span>"
+
+#. I18N: tooltip in preferences dialog when hovering an item in the list
+#. * for external plugins
+#: panel/panel-preferences-dialog.c:1365
+#, c-format
+msgid ""
+"Internal name: %s-%d\n"
+"PID: %d"
+msgstr "Barne-izena: %s-%d\nPID: %d"
+
+#. I18N: tooltip in preferences dialog when hovering an item in the list
+#. * for internal plugins
+#: panel/panel-preferences-dialog.c:1377
+#, c-format
+msgid "Internal name: %s-%d"
+msgstr "Barne-izena: %s-%d"
+
+#: panel/panel-preferences-dialog.c:1492
+msgid "If you remove the item from the panel, it is permanently lost."
+msgstr "Elementua paneletik kentzen baduzu, betiko galduko da."
+
+#: panel/panel-preferences-dialog.c:1496
+#: plugins/launcher/launcher-dialog.c:929
+#, c-format
+msgid "Are you sure that you want to remove these %d items?"
+msgstr "Ziur zaude %d elementu hauek kendu nahi dituzula?"
+
+#: panel/panel-preferences-dialog.c:1498
+msgid "If you remove them from the panel, they are permanently lost."
+msgstr "Paneletik kentzen badituzu, betiko galduko dira."
+
+#: panel/panel-tic-tac-toe.c:108
+msgid "_New Game"
+msgstr "Joko _berria"
+
+#: panel/panel-tic-tac-toe.c:119
+msgid "_Level:"
+msgstr "Mai_la:"
+
+#: panel/panel-tic-tac-toe.c:125
+msgid "Novice"
+msgstr "Hasiberria"
+
+#: panel/panel-tic-tac-toe.c:126
+msgid "Intermediate"
+msgstr "Ertaina"
+
+#: panel/panel-tic-tac-toe.c:127
+msgid "Experienced"
+msgstr "Esperientziaduna"
+
+#: panel/panel-tic-tac-toe.c:128
+msgid "Expert"
+msgstr "Aditua"
+
+#: panel/panel-window.c:3959
+msgid "_Lock Panel"
+msgstr "B_lokeatu panela"
+
+#: migrate/main.c:91
+msgid "Failed to load the default configuration"
+msgstr "Huts egin du konfigurazio lehenetsia kargatzean"
+
+#: migrate/main.c:103
+msgid "Panel config needs migration..."
+msgstr "Panel konfigurazioak migrazioa behar du..."
+
+#: migrate/main.c:107
+msgid "Failed to migrate the existing configuration"
+msgstr "Huts egin du lehendik dagoen konfigurazioa migratzean"
+
+#: migrate/main.c:113
+msgid "Panel configuration has been updated."
+msgstr "Panelaren konfigurazioa eguneratu da."
+
+#: plugins/actions/actions.c:163
+msgid "Log Out"
+msgstr "Itxi saioa"
+
+#: plugins/actions/actions.c:164
+msgid "_Log Out"
+msgstr "Itxi _saioa"
+
+#: plugins/actions/actions.c:165
+msgid "Are you sure you want to log out?"
+msgstr "Ziur al zaude saioa itxi nahi duzula?"
+
+#: plugins/actions/actions.c:166
+#, c-format
+msgid "Logging out in %d seconds."
+msgstr "Saioa %d segundotan itxiko da."
+
+#: plugins/actions/actions.c:171
+msgid "Log Out..."
+msgstr "Itxi saioa..."
+
+#: plugins/actions/actions.c:172
+msgid "Log _Out..."
+msgstr "Itxi _saioa..."
+
+#: plugins/actions/actions.c:178
+msgid "Switch User"
+msgstr "Aldatu erabiltzailea"
+
+#: plugins/actions/actions.c:179
+msgid "_Switch User"
+msgstr "_Aldatu erabiltzailea"
+
+#: plugins/actions/actions.c:185
+msgid "Lock Screen"
+msgstr "Blokeatu pantaila"
+
+#: plugins/actions/actions.c:186
+msgid "Loc_k Screen"
+msgstr "Bl_okeatu pantaila"
+
+#: plugins/actions/actions.c:192
+msgid "Hibernate"
+msgstr "Hibernatu"
+
+#: plugins/actions/actions.c:193
+msgid "_Hibernate"
+msgstr "_Hibernatu"
+
+#: plugins/actions/actions.c:194
+msgid "Do you want to suspend to disk?"
+msgstr "Diskora eten nahi duzu?"
+
+#: plugins/actions/actions.c:195
+#, c-format
+msgid "Hibernating computer in %d seconds."
+msgstr "Ordenagailua %d segundotan hibernatuko da."
+
+#: plugins/actions/actions.c:200
+msgid "Hybrid Sleep"
+msgstr "Lo hibridoa"
+
+#: plugins/actions/actions.c:201
+msgid "_Hybrid Sleep"
+msgstr "_Lo hibridoa"
+
+#: plugins/actions/actions.c:202
+msgid "Do you want to hibernate and suspend the system?"
+msgstr "Sistema hibernatu eta eten nahi duzu?"
+
+#: plugins/actions/actions.c:203
+#, c-format
+msgid "Hibernating and Suspending computer in %d seconds."
+msgstr "Ordenagailua %d segundotan hibernatu eta etengo da."
+
+#: plugins/actions/actions.c:208
+msgid "Suspend"
+msgstr "Eten"
+
+#: plugins/actions/actions.c:209
+msgid "Sus_pend"
+msgstr "E_ten"
+
+#: plugins/actions/actions.c:210
+msgid "Do you want to suspend to RAM?"
+msgstr "RAMera eten nahi duzu?"
+
+#: plugins/actions/actions.c:211
+#, c-format
+msgid "Suspending computer in %d seconds."
+msgstr "Ordenagailua %d segundotan etengo da."
+
+#: plugins/actions/actions.c:216
+msgid "Restart"
+msgstr "Berrabiarazi"
+
+#: plugins/actions/actions.c:217
+msgid "_Restart"
+msgstr "_Berrabiarazi"
+
+#: plugins/actions/actions.c:218
+msgid "Are you sure you want to restart?"
+msgstr "Ziur al zaude berrabiarazi nahi duzula?"
+
+#: plugins/actions/actions.c:219
+#, c-format
+msgid "Restarting computer in %d seconds."
+msgstr "Ordenagailua %d segundotan berrabiaraziko da."
+
+#: plugins/actions/actions.c:224
+msgid "Shut Down"
+msgstr "Itzali"
+
+#: plugins/actions/actions.c:225
+msgid "Shut _Down"
+msgstr "It_zali"
+
+#: plugins/actions/actions.c:226
+msgid "Are you sure you want to shut down?"
+msgstr "Ziur zaude itzali nahi duzula?"
+
+#: plugins/actions/actions.c:227
+#, c-format
+msgid "Turning off computer in %d seconds."
+msgstr "Ordenagailua %d segundotan itzaliko da."
+
+#: plugins/actions/actions.c:1163
+#, c-format
+msgid "Failed to run action \"%s\""
+msgstr "Huts egin du \"%s\" ekintza exekutatzean"
+
+#: plugins/actions/actions.c:1370
+msgid "Little Mouse"
+msgstr "Sagu txikia"
+
+#: plugins/actions/actions.desktop.in.in:5
+msgid "Log out, lock or other system actions"
+msgstr "Itxi saioa, blokeatu edo beste sistema-ekintza batzuk"
+
+#. I18N: default tooltip of the application menu
+#: plugins/applicationsmenu/applicationsmenu.c:32
+msgid "Applications"
+msgstr "Aplikazioak"
+
+#: plugins/applicationsmenu/applicationsmenu.c:587
+#: plugins/directorymenu/directorymenu.c:488
+msgid "Select An Icon"
+msgstr "Hautatu ikono bat"
+
+#: plugins/applicationsmenu/applicationsmenu.c:587
+#: plugins/directorymenu/directorymenu.c:488
+msgid "_OK"
+msgstr "_Ados"
+
+#. show an error dialog
+#: plugins/applicationsmenu/applicationsmenu.c:624 plugins/clock/clock.c:1082
+#: plugins/launcher/launcher.c:2494
+#, c-format
+msgid "Failed to execute command \"%s\"."
+msgstr "Huts egin du \"%s\" komandoa exekutatzean."
+
+#: plugins/applicationsmenu/applicationsmenu.desktop.in.in:5
+msgid "Show a menu containing categories of installed applications"
+msgstr "Erakutsi instalatutako aplikazioen kategoriak dituen menua"
+
+#: plugins/applicationsmenu/xfce4-popup-applicationsmenu.sh:27
+#: plugins/directorymenu/xfce4-popup-directorymenu.sh:27
+#: plugins/windowmenu/xfce4-popup-windowmenu.sh:27
+msgid "Usage:"
+msgstr "Erabilera:"
+
+#: plugins/applicationsmenu/xfce4-popup-applicationsmenu.sh:28
+#: plugins/directorymenu/xfce4-popup-directorymenu.sh:28
+#: plugins/windowmenu/xfce4-popup-windowmenu.sh:28
+msgid "OPTION"
+msgstr "AUKERA"
+
+#: plugins/applicationsmenu/xfce4-popup-applicationsmenu.sh:30
+#: plugins/directorymenu/xfce4-popup-directorymenu.sh:30
+#: plugins/windowmenu/xfce4-popup-windowmenu.sh:30
+msgid "Options:"
+msgstr "Aukerak:"
+
+#: plugins/applicationsmenu/xfce4-popup-applicationsmenu.sh:31
+#: plugins/directorymenu/xfce4-popup-directorymenu.sh:31
+#: plugins/windowmenu/xfce4-popup-windowmenu.sh:31
+msgid "Popup menu at current mouse position"
+msgstr "Bistaratu menua saguaren uneko kokalekuan"
+
+#: plugins/applicationsmenu/xfce4-popup-applicationsmenu.sh:32
+#: plugins/directorymenu/xfce4-popup-directorymenu.sh:32
+#: plugins/windowmenu/xfce4-popup-windowmenu.sh:32
+msgid "Show help options"
+msgstr "Erakutsi laguntza-aukerak"
+
+#. TRANSLATORS: adjust this accordingly for your locale format
+#: plugins/clock/clock.c:42
+msgctxt "Date"
+msgid "%A %d %B %Y"
+msgstr "%A %d %B %Y"
+
+#: plugins/clock/clock.c:180
+msgid "Week %V"
+msgstr "%V astea"
+
+#: plugins/clock/clock.c:326
+msgid "Time _settings"
+msgstr "Ordu-_ezarpenak"
+
+#: plugins/clock/clock.c:509
+msgid "Failed to execute clock command"
+msgstr "Huts egin du ordulariaren komandoa exekutatzean"
+
+#: plugins/clock/clock.c:1010
+msgid "Custom Format"
+msgstr "Formatu pertsonalizatua"
+
+#: plugins/clock/clock.c:1061
+msgid "Configuration tool not found, please set it in the settings dialog"
+msgstr "Ez da konfigurazio-tresna aurkitu; ezarri ezarpenen elkarrizketan"
+
+#: plugins/clock/clock-digital.h:30
+msgctxt "Time"
+msgid "%R"
+msgstr "%R"
+
+#: plugins/clock/clock-digital.h:31
+msgctxt "Date"
+msgid "%Y-%m-%d"
+msgstr "%Y-%m-%d"
+
+#: plugins/clock/clock-fuzzy.c:75
+msgid "Night"
+msgstr "Gaua"
+
+#: plugins/clock/clock-fuzzy.c:76
+msgid "Early morning"
+msgstr "Goizean goiz"
+
+#: plugins/clock/clock-fuzzy.c:77
+msgid "Morning"
+msgstr "Goiza"
+
+#: plugins/clock/clock-fuzzy.c:78
+msgid "Almost noon"
+msgstr "Eguerdi aldera"
+
+#: plugins/clock/clock-fuzzy.c:79
+msgid "Noon"
+msgstr "Eguerdia"
+
+#: plugins/clock/clock-fuzzy.c:80
+msgid "Afternoon"
+msgstr "Arratsaldea"
+
+#: plugins/clock/clock-fuzzy.c:81
+msgid "Evening"
+msgstr "Iluntzea"
+
+#: plugins/clock/clock-fuzzy.c:82
+msgid "Late evening"
+msgstr "Gauaren hasiera"
+
+#. I18N: %0 will be replaced with the preceding hour, %1 with
+#. * the comming hour
+#: plugins/clock/clock-fuzzy.c:88
+#, no-c-format
+msgid "%0 o'clock"
+msgstr "%0 puntuan"
+
+#: plugins/clock/clock-fuzzy.c:89
+#, no-c-format
+msgid "five past %0"
+msgstr "%0 eta bost"
+
+#: plugins/clock/clock-fuzzy.c:90
+#, no-c-format
+msgid "ten past %0"
+msgstr "%0 eta hamar"
+
+#: plugins/clock/clock-fuzzy.c:91
+#, no-c-format
+msgid "quarter past %0"
+msgstr "%0 eta laurden"
+
+#: plugins/clock/clock-fuzzy.c:92
+#, no-c-format
+msgid "twenty past %0"
+msgstr "%0 eta hogei"
+
+#: plugins/clock/clock-fuzzy.c:93
+#, no-c-format
+msgid "twenty five past %0"
+msgstr "%0 eta hogeita bost"
+
+#: plugins/clock/clock-fuzzy.c:94
+#, no-c-format
+msgid "half past %0"
+msgstr "%0 eta erdi"
+
+#: plugins/clock/clock-fuzzy.c:95
+#, no-c-format
+msgid "twenty five to %1"
+msgstr "%1 hogeita bost gutxi"
+
+#: plugins/clock/clock-fuzzy.c:96
+#, no-c-format
+msgid "twenty to %1"
+msgstr "%1 hogei gutxi"
+
+#: plugins/clock/clock-fuzzy.c:97
+#, no-c-format
+msgid "quarter to %1"
+msgstr "%1 laurden gutxi"
+
+#: plugins/clock/clock-fuzzy.c:98
+#, no-c-format
+msgid "ten to %1"
+msgstr "%1 hamar gutxi"
+
+#: plugins/clock/clock-fuzzy.c:99
+#, no-c-format
+msgid "five to %1"
+msgstr "%1 bost gutxi"
+
+#: plugins/clock/clock-fuzzy.c:100
+#, no-c-format
+msgid "%1 o'clock"
+msgstr "%1 puntuan"
+
+#. I18N: some languages have a singular form for the first hour,
+#. * other languages should just use the same strings as above
+#: plugins/clock/clock-fuzzy.c:106
+#, no-c-format
+msgctxt "one"
+msgid "%0 o'clock"
+msgstr "%0 puntuan"
+
+#: plugins/clock/clock-fuzzy.c:107
+#, no-c-format
+msgctxt "one"
+msgid "five past %0"
+msgstr "%0 eta bost"
+
+#: plugins/clock/clock-fuzzy.c:108
+#, no-c-format
+msgctxt "one"
+msgid "ten past %0"
+msgstr "%0 eta hamar"
+
+#: plugins/clock/clock-fuzzy.c:109
+#, no-c-format
+msgctxt "one"
+msgid "quarter past %0"
+msgstr "%0 eta laurden"
+
+#: plugins/clock/clock-fuzzy.c:110
+#, no-c-format
+msgctxt "one"
+msgid "twenty past %0"
+msgstr "%0 eta hogei"
+
+#: plugins/clock/clock-fuzzy.c:111
+#, no-c-format
+msgctxt "one"
+msgid "twenty five past %0"
+msgstr "%0 eta hogeita bost"
+
+#: plugins/clock/clock-fuzzy.c:112
+#, no-c-format
+msgctxt "one"
+msgid "half past %0"
+msgstr "%0 eta erdi"
+
+#: plugins/clock/clock-fuzzy.c:113
+#, no-c-format
+msgctxt "one"
+msgid "twenty five to %1"
+msgstr "%1 hogeita bost gutxi"
+
+#: plugins/clock/clock-fuzzy.c:114
+#, no-c-format
+msgctxt "one"
+msgid "twenty to %1"
+msgstr "%1 hogei gutxi"
+
+#: plugins/clock/clock-fuzzy.c:115
+#, no-c-format
+msgctxt "one"
+msgid "quarter to %1"
+msgstr "%1 laurden gutxi"
+
+#: plugins/clock/clock-fuzzy.c:116
+#, no-c-format
+msgctxt "one"
+msgid "ten to %1"
+msgstr "%1 hamar gutxi"
+
+#: plugins/clock/clock-fuzzy.c:117
+#, no-c-format
+msgctxt "one"
+msgid "five to %1"
+msgstr "%1 bost gutxi"
+
+#: plugins/clock/clock-fuzzy.c:118
+#, no-c-format
+msgctxt "one"
+msgid "%1 o'clock"
+msgstr "%1 puntuan"
+
+#: plugins/clock/clock-fuzzy.c:122
+msgctxt "am"
+msgid "one"
+msgstr "ordubatak"
+
+#: plugins/clock/clock-fuzzy.c:123
+msgctxt "am"
+msgid "two"
+msgstr "ordubiak"
+
+#: plugins/clock/clock-fuzzy.c:124
+msgctxt "am"
+msgid "three"
+msgstr "hirurak"
+
+#: plugins/clock/clock-fuzzy.c:125
+msgctxt "am"
+msgid "four"
+msgstr "laurak"
+
+#: plugins/clock/clock-fuzzy.c:126
+msgctxt "am"
+msgid "five"
+msgstr "bostak"
+
+#: plugins/clock/clock-fuzzy.c:127
+msgctxt "am"
+msgid "six"
+msgstr "seiak"
+
+#: plugins/clock/clock-fuzzy.c:128
+msgctxt "am"
+msgid "seven"
+msgstr "zazpiak"
+
+#: plugins/clock/clock-fuzzy.c:129
+msgctxt "am"
+msgid "eight"
+msgstr "zortziak"
+
+#: plugins/clock/clock-fuzzy.c:130
+msgctxt "am"
+msgid "nine"
+msgstr "bederatziak"
+
+#: plugins/clock/clock-fuzzy.c:131
+msgctxt "am"
+msgid "ten"
+msgstr "hamarrak"
+
+#: plugins/clock/clock-fuzzy.c:132
+msgctxt "am"
+msgid "eleven"
+msgstr "hamaikak"
+
+#. I18N: 12 AM is midnight
+#: plugins/clock/clock-fuzzy.c:134
+msgctxt "am"
+msgid "twelve"
+msgstr "hamabiak"
+
+#: plugins/clock/clock-fuzzy.c:138
+msgctxt "pm"
+msgid "one"
+msgstr "ordubatak"
+
+#: plugins/clock/clock-fuzzy.c:139
+msgctxt "pm"
+msgid "two"
+msgstr "ordubiak"
+
+#: plugins/clock/clock-fuzzy.c:140
+msgctxt "pm"
+msgid "three"
+msgstr "hirurak"
+
+#: plugins/clock/clock-fuzzy.c:141
+msgctxt "pm"
+msgid "four"
+msgstr "laurak"
+
+#: plugins/clock/clock-fuzzy.c:142
+msgctxt "pm"
+msgid "five"
+msgstr "bostak"
+
+#: plugins/clock/clock-fuzzy.c:143
+msgctxt "pm"
+msgid "six"
+msgstr "seiak"
+
+#: plugins/clock/clock-fuzzy.c:144
+msgctxt "pm"
+msgid "seven"
+msgstr "zazpiak"
+
+#: plugins/clock/clock-fuzzy.c:145
+msgctxt "pm"
+msgid "eight"
+msgstr "zortziak"
+
+#: plugins/clock/clock-fuzzy.c:146
+msgctxt "pm"
+msgid "nine"
+msgstr "bederatziak"
+
+#: plugins/clock/clock-fuzzy.c:147
+msgctxt "pm"
+msgid "ten"
+msgstr "hamarrak"
+
+#: plugins/clock/clock-fuzzy.c:148
+msgctxt "pm"
+msgid "eleven"
+msgstr "hamaikak"
+
+#. I18N: 12 PM is noon
+#: plugins/clock/clock-fuzzy.c:150
+msgctxt "pm"
+msgid "twelve"
+msgstr "hamabiak"
+
+#: plugins/clock/clock.desktop.in.in:5
+msgid "What time is it?"
+msgstr "Zein ordu da?"
+
+#: plugins/directorymenu/directorymenu.c:746
+#, c-format
+msgid "Failed to launch application \"%s\""
+msgstr "Huts egin du \"%s\" aplikazioa abiaraztean"
+
+#: plugins/directorymenu/directorymenu.c:777
+#, c-format
+msgid "Failed to query content type for \"%s\""
+msgstr "Huts egin du \"%s\"(r)en eduki-mota kontsultatzean"
+
+#: plugins/directorymenu/directorymenu.c:786
+#, c-format
+msgid "No default application found for \"%s\""
+msgstr "Ez da \"%s\"(r)entzako aplikazio lehenetsirik aurkitu"
+
+#: plugins/directorymenu/directorymenu.c:802
+#, c-format
+msgid "Failed to launch default application for \"%s\""
+msgstr "Huts egin du \"%s\"(r)en aplikazio lehenetsia abiaraztean"
+
+#: plugins/directorymenu/directorymenu.c:896
+#, c-format
+msgid "Failed to execute the preferred application for category \"%s\""
+msgstr "Huts egin du \"%s\" kategoriako aplikazio hobetsia exekutatzean"
+
+#: plugins/directorymenu/directorymenu.c:977
+msgid "Create New Folder"
+msgstr "Sortu karpeta berria"
+
+#: plugins/directorymenu/directorymenu.c:982
+msgid "Create New Text Document"
+msgstr "Sortu testu-dokumentu berria"
+
+#: plugins/directorymenu/directorymenu.c:988
+msgid "C_reate"
+msgstr "So_rtu"
+
+#: plugins/directorymenu/directorymenu.c:988
+msgid "Create & _Open"
+msgstr "Sortu eta _ireki"
+
+#: plugins/directorymenu/directorymenu.c:1001
+msgid "Enter the new name:"
+msgstr "Sartu izen berria:"
+
+#: plugins/directorymenu/directorymenu.c:1037
+#, c-format
+msgid "Failed to create folder: %s"
+msgstr "Ezin izan da karpeta sortu: %s"
+
+#: plugins/directorymenu/directorymenu.c:1119
+msgid "Open Folder"
+msgstr "Ireki karpeta"
+
+#: plugins/directorymenu/directorymenu.c:1133
+msgid "Open in Terminal"
+msgstr "Ireki terminalean"
+
+#: plugins/directorymenu/directorymenu.c:1147
+msgid "Create Folder..."
+msgstr "Sortu karpeta..."
+
+#: plugins/directorymenu/directorymenu.c:1161
+msgid "Create Text Document..."
+msgstr "Sortu testu-dokumentua..."
+
+#: plugins/directorymenu/directorymenu.desktop.in.in:5
+msgid "Show a directory tree in a menu"
+msgstr "Erakutsi direktorio-zuhaitza menu batean"
+
+#: plugins/launcher/launcher.c:428
+msgid "Open launcher menu"
+msgstr "Ireki abiarazlearen menua"
+
+#: plugins/launcher/launcher.c:1614
+msgid "Unnamed Item"
+msgstr "Izenik gabeko elementua"
+
+#: plugins/launcher/launcher.c:1815
+msgid "No items"
+msgstr "Elementurik ez"
+
+#: plugins/launcher/launcher-dialog.c:611
+msgid "Failed to open desktop item editor"
+msgstr "Huts egin du mahaigain-elementuen editorea irekitzean"
+
+#: plugins/launcher/launcher-dialog.c:921
+msgid "Unnamed item"
+msgstr "Izenik gabeko elementua"
+
+#: plugins/launcher/launcher-dialog.c:922
+#, c-format
+msgid "Are you sure you want to remove \"%s\"?"
+msgstr "Ziur zaude \"%s\" kendu nahi duzula?"
+
+#: plugins/launcher/launcher-dialog.c:935
+msgid "If you delete an item, it will be permanently removed"
+msgstr "Elementu bat ezabatzen baduzu, betiko kenduko da"
+
+#: plugins/launcher/launcher-dialog.c:1032
+#: plugins/launcher/launcher-dialog.c:1033
+msgid "Add a new empty item"
+msgstr "Gehitu elementu berri hutsa"
+
+#: plugins/launcher/launcher-dialog.c:1046
+#: plugins/launcher/launcher-dialog.c:1047
+msgid "Add a new hyperlink"
+msgstr "Gehitu hiperesteka berri bat"
+
+#: plugins/launcher/launcher.desktop.in.in:5
+msgid "Program launcher with optional menu"
+msgstr "Programa-abiarazlea, aukerako menuarekin"
+
+#: plugins/pager/pager.c:872
+msgid "Unable to open the workspace settings"
+msgstr "Ezin dira laneko areen ezarpenak ireki"
+
+#: plugins/pager/pager-buttons.c:645 plugins/windowmenu/windowmenu.c:1011
+#, c-format
+msgid "Workspace %d"
+msgstr "%d. laneko area"
+
+#: plugins/pager/pager.desktop.in.in:5
+msgid "Switch between virtual desktops"
+msgstr "Aldatu laneko area birtualen artean"
+
+#: plugins/separator/separator.desktop.in.in:5
+msgid "Adds a separator or space between panel items"
+msgstr "Gehitu bereizle edo tarte bat panelaren elementuen artean"
+
+#: plugins/showdesktop/showdesktop.c:340
+msgid "Restore the minimized windows"
+msgstr "Leheneratu minimizatutako leihoak"
+
+#: plugins/showdesktop/showdesktop.c:342
+msgid "Minimize all open windows and show the desktop"
+msgstr "Minimizatu irekitako leiho guztiak eta erakutsi mahaigaina"
+
+#: plugins/showdesktop/showdesktop.desktop.in.in:5
+msgid "Hide all windows and show the desktop"
+msgstr "Ezkutatu leiho guztiak eta erakutsi mahaigaina"
+
+#: plugins/systray/sn-dialog.c:427
+msgid "Clear"
+msgstr "Garbitu"
+
+#: plugins/systray/sn-dialog.c:432
+msgid "Are you sure you want to clear the list of known items?"
+msgstr "Ziur zaude elementu ezagunen zerrenda garbitu nahi duzula?"
+
+#: plugins/systray/systray.c:144
+msgid "Unable to start the notification area"
+msgstr "Ezin da jakinarazpen-eremua abiarazi"
+
+#. create fake error and show it
+#: plugins/systray/systray.c:407
+msgid ""
+"Most likely another widget took over the function of a notification area. "
+"This area will be unused."
+msgstr "Ziurrenik beste widget batek hartu du jakinarazpen-eremuaren funtzioa. Eremu hau ez da erabiliko."
+
+#: plugins/systray/systray.c:409
+msgid "The notification area lost selection"
+msgstr "Jakinarazpen-eremuak hautapena galdu du"
+
+#: plugins/systray/systray-manager.c:381
+#, c-format
+msgid "Failed to acquire manager selection for screen %d"
+msgstr "Huts egin du %d pantailarako kudeatzaile-hautapena eskuratzean"
+
+#: plugins/systray/systray.desktop.in.in:5
+msgid "Status Tray Plugin"
+msgstr "Egoera-erretiluaren plugina"
+
+#: plugins/systray/systray.desktop.in.in:6
+msgid ""
+"Provides status notifier items (application indicators) and legacy systray "
+"items"
+msgstr "Egoera-jakinarazleen elementuak (aplikazio-adierazleak) eta systray elementu zaharrak eskaintzen ditu"
+
+#: plugins/tasklist/tasklist-widget.c:3224
+#, c-format
+msgid "Unable to start new instance of '%s'"
+msgstr "Ezin da '%s'(r)en instantzia berria abiarazi"
+
+#: plugins/tasklist/tasklist-widget.c:3251
+msgid "Launch New Instance"
+msgstr "Abiarazi instantzia berria"
+
+#: plugins/tasklist/tasklist-widget.c:4008
+msgid "Mi_nimize All"
+msgstr "Mi_nimizatu denak"
+
+#: plugins/tasklist/tasklist-widget.c:4015
+msgid "Un_minimize All"
+msgstr "Des_minimizatu denak"
+
+#: plugins/tasklist/tasklist-widget.c:4022
+msgid "Ma_ximize All"
+msgstr "Ma_ximizatu denak"
+
+#: plugins/tasklist/tasklist-widget.c:4029
+msgid "_Unmaximize All"
+msgstr "_Desmaximizatu denak"
+
+#: plugins/tasklist/tasklist-widget.c:4040
+msgid "_Close All"
+msgstr "_Itxi denak"
+
+#: plugins/tasklist/tasklist-widget.c:5049
+msgid "all monitors"
+msgstr "monitore guztiak"
+
+#: plugins/tasklist/tasklist-widget.c:5058
+msgid "panel's monitor"
+msgstr "panelaren monitorea"
+
+#: plugins/tasklist/tasklist.desktop.in.in:5
+msgid "Switch between open windows using buttons"
+msgstr "Aldatu irekitako leihoen artean botoien bidez"
+
+#: plugins/windowmenu/windowmenu.c:351
+msgid "Windows"
+msgstr "Leihoak"
+
+#: plugins/windowmenu/windowmenu.c:790
+msgid "Desktop"
+msgstr "Mahaigaina"
+
+#: plugins/windowmenu/windowmenu.c:1406
+msgid "No Windows"
+msgstr "Leihorik ez"
+
+#: plugins/windowmenu/windowmenu.c:1421
+msgid "Urgent Windows"
+msgstr "Premiazko leihoak"
+
+#: plugins/windowmenu/windowmenu.c:1472
+msgid "Add Workspace"
+msgstr "Gehitu laneko area"
+
+#: plugins/windowmenu/windowmenu.c:1494
+#, c-format
+msgid "Remove Workspace \"%s\""
+msgstr "Kendu \"%s\" laneko area"
+
+#: plugins/windowmenu/windowmenu.c:1496
+#, c-format
+msgid "Remove Workspace %d"
+msgstr "Kendu %d. laneko area"
+
+#: plugins/windowmenu/windowmenu.desktop.in.in:5
+msgid "Switch between open windows using a menu"
+msgstr "Aldatu irekitako leihoen artean menu baten bidez"

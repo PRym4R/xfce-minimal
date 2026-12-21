@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Xfce Minimal
+Comment=Independent lightweight X11 desktop based on Xfce
+Exec=/opt/xfce-minimal/start-session
+TryExec=/opt/xfce-minimal/start-session

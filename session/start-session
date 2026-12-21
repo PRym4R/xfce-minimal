@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+prefix=/opt/xfce-minimal
+: "${DISPLAY:?Select Xfce Minimal from an X11 login manager}"
+export XDG_CURRENT_DESKTOP=XFCE XDG_SESSION_TYPE=x11
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/xfce-minimal"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}/xfce-minimal"
+export XDG_CONFIG_DIRS="$prefix/etc/xdg:${XDG_CONFIG_DIRS:-/etc/xdg}"
+export XDG_DATA_DIRS="$prefix/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export PATH="$prefix/bin:$PATH" LD_LIBRARY_PATH="$prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+# Activate a separate xfconfd with this profile rather than reusing the stock service.
+exec dbus-run-session -- /usr/bin/xfce4-session

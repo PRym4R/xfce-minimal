@@ -1,0 +1,1466 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Xfce
+# This file is distributed under the same license as the xfdesktop.master package.
+# 
+# Translators:
+# Jasper Huijsmans <jasper@xfce.org>, 2004
+# Pjotr <pjotrvertaalt@gmail.com>, 2013-2026
+# Pjotr pjotrvertaalt@gmail.com , 2011,2013
+msgid ""
+msgstr ""
+"Project-Id-Version: Xfdesktop\n"
+"Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
+"POT-Creation-Date: 2026-12-07 13:07+0100\n"
+"PO-Revision-Date: 2013-07-02 20:50+0000\n"
+"Last-Translator: Pjotr <pjotrvertaalt@gmail.com>, 2013-2026\n"
+"Language-Team: Dutch (http://app.transifex.com/xfce/xfdesktop/language/nl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: common/xfdesktop-keyboard-shortcuts.c:71
+msgid "_Reload"
+msgstr "_Verversen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:74
+msgid "Activate _Primary Menu"
+msgstr "Primair menu activeren"
+
+#: common/xfdesktop-keyboard-shortcuts.c:76
+msgid "Activate _Secondary Menu"
+msgstr "Secundair menu activeren"
+
+#: common/xfdesktop-keyboard-shortcuts.c:78
+msgid "Cycle Next Background"
+msgstr "Cyclisch schuiven naar volgende achtergrond"
+
+#: common/xfdesktop-keyboard-shortcuts.c:84
+msgid "_Activate Icon"
+msgstr "Pictogram _activeren"
+
+#: common/xfdesktop-keyboard-shortcuts.c:89
+msgid "_Toggle Cursor Icon"
+msgstr "Aanwijzerpictogram omschakelen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:91
+msgid "Select _All"
+msgstr "_Alles kiezen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:92
+msgid "U_nselect All"
+msgstr "Alles _deselecteren"
+
+#: common/xfdesktop-keyboard-shortcuts.c:93
+msgid "A_rrange Icons"
+msgstr "Pictogrammen schikken"
+
+#: common/xfdesktop-keyboard-shortcuts.c:97
+msgid "Un_minimize Window"
+msgstr "Venster ontminimaliseren"
+
+#: common/xfdesktop-keyboard-shortcuts.c:98
+msgid "_Close Window"
+msgstr "Venster _sluiten"
+
+#: common/xfdesktop-keyboard-shortcuts.c:103
+msgid "Create _Folder"
+msgstr "_Map maken"
+
+#: common/xfdesktop-keyboard-shortcuts.c:104
+#: src/xfdesktop-file-icon-manager.c:2002
+msgid "Create _Document"
+msgstr "_Document maken"
+
+#: common/xfdesktop-keyboard-shortcuts.c:105
+#: src/xfdesktop-file-icon-manager.c:2060
+#: src/xfdesktop-special-file-icon.c:372 src/xfdesktop-volume-icon.c:746
+msgid "_Open"
+msgstr "_Openen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:106
+msgid "Ope_n With Other Application"
+msgstr "Openen met andere toepassing"
+
+#: common/xfdesktop-keyboard-shortcuts.c:107
+msgid "Open _Filesystem"
+msgstr "Bestandssysteem openen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:108
+msgid "Open _Home"
+msgstr "_Thuismap openen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:109
+msgid "Open _Trash"
+msgstr "_Prullenbak openen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:110
+msgid "_Rename"
+msgstr "He_rnoemen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:111
+#: src/xfdesktop-file-icon-manager.c:2206
+msgid "Cu_t"
+msgstr "Knippen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:113
+#: src/xfdesktop-file-icon-manager.c:2214
+msgid "_Copy"
+msgstr "Kopiëren"
+
+#: common/xfdesktop-keyboard-shortcuts.c:115
+#: src/xfdesktop-file-icon-manager.c:2193
+msgid "_Paste"
+msgstr "_Plakken"
+
+#: common/xfdesktop-keyboard-shortcuts.c:117
+msgid "Paste _Into Folder"
+msgstr "In map plakken"
+
+#: common/xfdesktop-keyboard-shortcuts.c:118
+#: src/xfdesktop-file-icon-manager.c:2237
+msgid "Mo_ve to Trash"
+msgstr "Verplaatsen naar prullen_bak"
+
+#: common/xfdesktop-keyboard-shortcuts.c:121
+#: src/xfdesktop-special-file-icon.c:388
+msgid "_Empty Trash"
+msgstr "Prullenbak l_edigen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:122
+#: src/xfdesktop-file-icon-manager.c:2246
+msgid "_Delete"
+msgstr "_Wissen"
+
+#: common/xfdesktop-keyboard-shortcuts.c:125
+msgid "Show _Hidden Files"
+msgstr "_Verborgen bestanden weergeven"
+
+#: common/xfdesktop-keyboard-shortcuts.c:126
+msgid "_Properties"
+msgstr "Eigenscha_ppen"
+
+#: settings/main.c:95
+msgid "Settings manager socket"
+msgstr "Contactpunt voor instellingenbeheerder"
+
+#: settings/main.c:95
+msgid "SOCKET ID"
+msgstr "SOCKET ID"
+
+#: settings/main.c:97
+msgid "Version information"
+msgstr "Versie-informatie"
+
+#: settings/main.c:98 src/xfdesktop-application.c:286
+msgid "Enable debug messages"
+msgstr "Foutopsporingsberichten inschakelen"
+
+#: settings/main.c:110
+#, c-format
+msgid "Type '%s --help' for usage."
+msgstr "Tik '%s --help' voor gebruiksinformatie."
+
+#: settings/main.c:122 src/xfdesktop-application.c:1270
+msgid "The Xfce development team. All rights reserved."
+msgstr "De Xfce-ontwikkelploeg. Alle rechten voorbehouden."
+
+#: settings/main.c:123 src/xfdesktop-application.c:1271
+#, c-format
+msgid "Please report bugs to <%s>."
+msgstr "Gelieve fouten te melden aan <%s>"
+
+#: settings/main.c:129
+msgid "Desktop Settings"
+msgstr "Bureaubladinstellingen"
+
+#: settings/main.c:131
+msgid "Unable to contact settings server"
+msgstr "Kan geen contact maken met de instellingendienst"
+
+#: settings/main.c:133
+msgid "Quit"
+msgstr "Afsluiten"
+
+#: settings/xfdesktop-background-settings.c:246
+msgid "Choose the folder to select wallpapers from."
+msgstr "Kies de map waaruit bureaubladachtergronden gekozen moeten worden."
+
+#: settings/xfdesktop-background-settings.c:463
+#, c-format
+msgid ""
+"<b>%s</b>\n"
+"Type: %s\n"
+"Size: %s"
+msgstr "<b>%s</b>\nType: %s\nGrootte: %s"
+
+#: settings/xfdesktop-background-settings.c:547
+#: settings/xfdesktop-background-settings.c:627
+#, c-format
+msgid "Unable to load images from folder \"%s\""
+msgstr "Kan geen afbeeldingen laden uit map '%s'"
+
+#. Multi-monitor single workspace
+#. Single monitor and per workspace wallpaper
+#: settings/xfdesktop-background-settings.c:729
+#: settings/xfdesktop-background-settings.c:760
+#, c-format
+msgid "Wallpaper for %s"
+msgstr "Bureaubladachtergrond voor %s"
+
+#: settings/xfdesktop-background-settings.c:734
+msgid "Move this dialog to the display you want to edit the settings for."
+msgstr "Verplaats dit dialoogvenster naar het scherm waarvan u de instellingen wilt bewerken."
+
+#. Multi-monitor per workspace wallpaper
+#: settings/xfdesktop-background-settings.c:738
+#, c-format
+msgid "Wallpaper for %s on %s"
+msgstr "Bureaubladachtergrond voor %s op %s"
+
+#: settings/xfdesktop-background-settings.c:745
+msgid ""
+"Move this dialog to the display and workspace you want to edit the settings "
+"for."
+msgstr "Verplaats dit dialoogvenster naar het scherm en het werkblad waarvan u de instellingen wil bewerken."
+
+#. Single monitor and single workspace
+#: settings/xfdesktop-background-settings.c:754
+msgid "Wallpaper for my desktop"
+msgstr "Achtergrond voor mijn bureaublad"
+
+#: settings/xfdesktop-background-settings.c:765
+msgid "Move this dialog to the workspace you want to edit the settings for."
+msgstr "Verplaats dit dialoogvenster naar het werkblad waarvan u de instellingen wil bewerken."
+
+#: settings/xfdesktop-background-settings.c:1069
+msgid "Image selection is unavailable while the image style is set to None."
+msgstr "Afbeeldingkeuze is niet beschikbaar wanneer de afbeeldingstijl op Geen is ingesteld."
+
+#: settings/xfdesktop-background-settings.c:1514
+#, c-format
+msgid "Monitor %d"
+msgstr "Beeldscherm %d"
+
+#: settings/xfdesktop-background-settings.c:2005
+msgid "Image files"
+msgstr "Afbeeldingbestanden"
+
+#. Change the title of the file chooser dialog
+#: settings/xfdesktop-background-settings.c:2013
+msgid "Select a Directory"
+msgstr "Kies een map"
+
+#: settings/xfdesktop-file-icon-settings.c:90
+#: src/xfdesktop-special-file-icon.c:269 src/xfdesktop-special-file-icon.c:307
+msgid "Home"
+msgstr "Persoonlijke map"
+
+#: settings/xfdesktop-file-icon-settings.c:92
+#: src/xfdesktop-special-file-icon.c:271 src/xfdesktop-special-file-icon.c:305
+msgid "File System"
+msgstr "Bestandssysteem"
+
+#: settings/xfdesktop-file-icon-settings.c:94
+#: src/xfdesktop-special-file-icon.c:273
+msgid "Trash"
+msgstr "Prullenbak"
+
+#: settings/xfdesktop-file-icon-settings.c:96
+msgid "Devices"
+msgstr "Apparaten"
+
+#: settings/xfdesktop-file-icon-settings.c:98
+msgid "Network Shares"
+msgstr "Netwerk-Delen"
+
+#: settings/xfdesktop-file-icon-settings.c:100
+msgid "Removable Disks and Drives"
+msgstr "Verwijderbare schijven en stations"
+
+#: settings/xfdesktop-file-icon-settings.c:102
+msgid "Fixed Disks and Drives"
+msgstr "Vaste schijven en stations"
+
+#: settings/xfdesktop-file-icon-settings.c:104
+msgid "Other Devices"
+msgstr "Andere apparaten"
+
+#. TRANSLATORS: Please split the message in half with '\n' so the dialog will
+#. not be too wide.
+#: settings/xfdesktop-icon-settings.c:84
+msgid ""
+"Would you like to arrange all existing\n"
+"icons according to the selected orientation?"
+msgstr "Wilt u alle bestaande pictogrammen schikken\novereenkomstig de gekozen oriëntatie?"
+
+#: settings/xfdesktop-icon-settings.c:88
+msgid "Arrange icons"
+msgstr "Pictogrammen schikken"
+
+#. printf is to be translator-friendly
+#: settings/xfdesktop-icon-settings.c:92 src/xfdesktop-file-icon-manager.c:823
+#: src/xfdesktop-file-icon-manager.c:1383
+#, c-format
+msgid "Unable to launch \"%s\":"
+msgstr "Kan '%s' niet starten:"
+
+#: settings/xfdesktop-icon-settings.c:93 src/xfdesktop-file-icon-manager.c:825
+#: src/xfdesktop-file-icon-manager.c:1068
+#: src/xfdesktop-file-icon-manager.c:1116
+#: src/xfdesktop-file-icon-manager.c:1385 src/xfdesktop-file-utils.c:578
+#: src/xfdesktop-file-utils.c:1461 src/xfdesktop-file-utils.c:1486
+#: src/xfdesktop-file-utils.c:1596 src/xfdesktop-file-utils.c:1660
+msgid "Launch Error"
+msgstr "Startfout"
+
+#: settings/xfdesktop-icon-settings.c:95
+#: settings/xfdesktop-settings-ui.glade:198
+#: src/xfdesktop-file-icon-manager.c:761 src/xfdesktop-file-icon-manager.c:827
+#: src/xfdesktop-file-icon-manager.c:1072
+#: src/xfdesktop-file-icon-manager.c:1120
+#: src/xfdesktop-file-icon-manager.c:1387
+#: src/xfdesktop-file-icon-manager.c:4008 src/xfdesktop-file-utils.c:581
+#: src/xfdesktop-file-utils.c:698 src/xfdesktop-file-utils.c:753
+#: src/xfdesktop-file-utils.c:817 src/xfdesktop-file-utils.c:878
+#: src/xfdesktop-file-utils.c:939 src/xfdesktop-file-utils.c:987
+#: src/xfdesktop-file-utils.c:1006 src/xfdesktop-file-utils.c:1120
+#: src/xfdesktop-file-utils.c:1216 src/xfdesktop-file-utils.c:1404
+#: src/xfdesktop-file-utils.c:1465 src/xfdesktop-file-utils.c:1488
+#: src/xfdesktop-file-utils.c:1600 src/xfdesktop-file-utils.c:1664
+#: src/xfdesktop-file-utils.c:1735 src/xfdesktop-file-utils.c:1805
+#: src/xfdesktop-volume-icon.c:385 src/xfdesktop-volume-icon.c:433
+#: src/xfdesktop-volume-icon.c:515
+msgid "_Close"
+msgstr "_Sluiten"
+
+#: settings/xfdesktop-keyboard-shortcuts-settings.c:38
+#: settings/xfdesktop-settings-ui.glade:162
+#: settings/xfdesktop-settings.desktop.in:4 src/xfce-desktop.c:640
+msgid "Desktop"
+msgstr "Bureaublad"
+
+#: settings/xfdesktop-keyboard-shortcuts-settings.c:48
+msgid "Icons"
+msgstr "Pictogrammen"
+
+#: settings/xfdesktop-keyboard-shortcuts-settings.c:57
+msgid "Window Icons"
+msgstr "Vensterpictogrammen"
+
+#: settings/xfdesktop-keyboard-shortcuts-settings.c:67
+msgid "File Icons"
+msgstr "Bestandspictogrammen"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:19
+msgid "Solid color"
+msgstr "Effen kleur"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:22
+msgid "Horizontal gradient"
+msgstr "Horizontale gradiënt"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:25
+msgid "Vertical gradient"
+msgstr "Verticale gradiënt"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:28
+msgid "Transparent"
+msgstr "Doorzichtig"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:41
+#: settings/xfdesktop-settings-ui.glade:60
+#: settings/xfdesktop-settings-ui.glade:97
+#: settings/xfdesktop-settings-ui.glade:117
+msgid "None"
+msgstr "Geen"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:45
+msgid "Centered"
+msgstr "Gecentreerd"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:49
+msgid "Tiled"
+msgstr "Getegeld"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:53
+msgid "Stretched"
+msgstr "Uitgerekt"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:57
+msgid "Scaled"
+msgstr "Geschaald"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:61
+msgid "Zoomed"
+msgstr "Passend vergroot"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:65
+msgid "Spanning Screens"
+msgstr "Schermen overbruggen"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:172
+#: src/xfdesktop-monitor-chooser-ui.glade:34
+msgid "Apply"
+msgstr "Toepassen"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:187
+msgid "St_yle:"
+msgstr "St_ijl:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:202
+msgid "Specify how the image will be resized to fit the screen."
+msgstr "Geef aan hoe het formaat van de afbeelding zal worden aangepast om te passen op het scherm."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:223
+msgid "Specify the style of the color drawn behind the backdrop image."
+msgstr "Geef de stijl op van de kleur die getekend zal worden achter de achtergrondafbeelding."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:245
+msgid "Specifies the solid color, or the \"left\" or \"top\" color of the gradient."
+msgstr "Geeft de effen kleur, of de 'linker'- of 'bovenste' kleur van het kleurverloop aan."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:246
+msgid "Select First Color"
+msgstr "Kies eerste kleur:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:259
+msgid "Specifies the \"right\" or \"bottom\" color of the gradient."
+msgstr "Geeft de 'rechter'- of 'onderste' kleur van het kleurverloop aan."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:260
+msgid "Select Second Color"
+msgstr "Kies tweede kleur:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:269
+msgid "Apply to all _workspaces"
+msgstr "Toepassen op alle werkbladen"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:287
+msgid "_Folder:"
+msgstr "Map:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:301
+msgid "C_olor:"
+msgstr "Kleur:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:370
+msgid "Change the _background "
+msgstr "De achtergrond veranderen"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:375
+msgid ""
+"Automatically select a different background from the current directory."
+msgstr "Kies automatisch een andere achtergrond vanuit de huidige map."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:391
+msgid "Specify how often the background will change."
+msgstr "Geef aan hoe vaak de achtergrond zal veranderen."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:393
+msgid "in seconds:"
+msgstr "in seconden:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:394
+msgid "in minutes:"
+msgstr "in minuten:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:395
+msgid "in hours:"
+msgstr "in uren:"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:396
+msgid "at start up"
+msgstr "bij het opstarten"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:397
+msgid "every hour"
+msgstr "elk uur"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:398
+msgid "every day"
+msgstr "elke dag"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:399
+msgid "chronologically"
+msgstr "chronologisch"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:414
+msgid "Amount of time before a different background is selected."
+msgstr "Hoeveelheid tijd voordat een andere achtergrond wordt gekozen."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:425
+msgid "_Random Order"
+msgstr "Willekeurige volgorde"
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:431
+msgid ""
+"Randomly selects another image from the same directory when the wallpaper is"
+" to cycle."
+msgstr "Kiest een willekeurige andere afbeelding vanuit dezelfde map wanneer de bureaubladachtergrond moet wisselen."
+
+#: settings/xfdesktop-settings-appearance-frame-ui.glade:450
+msgid "_Pause video if window overlaps desktop"
+msgstr "_Pauzeer video indien venster bureaublad overlapt"
+
+#: settings/xfdesktop-settings-ui.glade:43
+#: settings/xfdesktop-settings-ui.glade:80
+msgid "Left"
+msgstr "Links"
+
+#: settings/xfdesktop-settings-ui.glade:46
+#: settings/xfdesktop-settings-ui.glade:83
+msgid "Middle"
+msgstr "Midden"
+
+#: settings/xfdesktop-settings-ui.glade:49
+#: settings/xfdesktop-settings-ui.glade:86
+msgid "Right"
+msgstr "Rechts"
+
+#: settings/xfdesktop-settings-ui.glade:63
+#: settings/xfdesktop-settings-ui.glade:100
+msgid "Shift"
+msgstr "Shift"
+
+#: settings/xfdesktop-settings-ui.glade:66
+#: settings/xfdesktop-settings-ui.glade:103
+msgid "Alt"
+msgstr "Alt"
+
+#: settings/xfdesktop-settings-ui.glade:69
+#: settings/xfdesktop-settings-ui.glade:106
+msgid "Control"
+msgstr "Control"
+
+#: settings/xfdesktop-settings-ui.glade:120
+msgid "Minimized application icons"
+msgstr "Geminimaliseerde toepassingspictogrammen"
+
+#: settings/xfdesktop-settings-ui.glade:123
+msgid "File/launcher icons"
+msgstr "Bestand/starterpictogrammen"
+
+#: settings/xfdesktop-settings-ui.glade:134
+msgid "Top Left Vertical"
+msgstr "Linksboven verticaal"
+
+#: settings/xfdesktop-settings-ui.glade:137
+msgid "Top Left Horizontal"
+msgstr "Linksboven horizontaal"
+
+#: settings/xfdesktop-settings-ui.glade:140
+msgid "Top Right Vertical"
+msgstr "Rechtsboven verticaal"
+
+#: settings/xfdesktop-settings-ui.glade:143
+msgid "Top Right Horizontal"
+msgstr "Rechtsboven horizontaal"
+
+#: settings/xfdesktop-settings-ui.glade:146
+msgid "Bottom Left Vertical"
+msgstr "Linksonder verticaal"
+
+#: settings/xfdesktop-settings-ui.glade:149
+msgid "Bottom Left Horizontal"
+msgstr "Linksonder horizontaal"
+
+#: settings/xfdesktop-settings-ui.glade:152
+msgid "Bottom Right Vertical"
+msgstr "Rechtsonder verticaal"
+
+#: settings/xfdesktop-settings-ui.glade:155
+msgid "Bottom Right Horizontal"
+msgstr "Rechtsonder horizontaal"
+
+#: settings/xfdesktop-settings-ui.glade:182
+msgid "_Help"
+msgstr "_Hulp"
+
+#: settings/xfdesktop-settings-ui.glade:238
+msgid "_Background"
+msgstr "_Achtergrond"
+
+#: settings/xfdesktop-settings-ui.glade:271
+msgid "Include applications menu on _desktop right click"
+msgstr "Ook toepassingenmenu tonen bij rechtsklik op bureaublad"
+
+#: settings/xfdesktop-settings-ui.glade:304
+msgid "_Button:"
+msgstr "_Knop"
+
+#: settings/xfdesktop-settings-ui.glade:338
+msgid "Mo_difier:"
+msgstr "Aa_npasser:"
+
+#: settings/xfdesktop-settings-ui.glade:376
+msgid "Show _application icons in menu"
+msgstr "Toon toe_passingspictogrammen in menu"
+
+#: settings/xfdesktop-settings-ui.glade:398
+msgid "_Edit desktop menu"
+msgstr "Bureaubladmenu be_werken"
+
+#: settings/xfdesktop-settings-ui.glade:432
+msgid "<b>Desktop Menu</b>"
+msgstr "<b>Bureaubladmenu</b>"
+
+#: settings/xfdesktop-settings-ui.glade:461
+msgid "Show _window list menu on desktop middle click"
+msgstr "Toon vensterlijstmenu bij middelklik op bureaublad"
+
+#: settings/xfdesktop-settings-ui.glade:494
+msgid "B_utton:"
+msgstr "K_nop:"
+
+#: settings/xfdesktop-settings-ui.glade:528
+msgid "Modi_fier:"
+msgstr "Aanpa_sser:"
+
+#: settings/xfdesktop-settings-ui.glade:566
+msgid "Sh_ow application icons in menu"
+msgstr "Toon toepassingspict_ogrammen in menu"
+
+#: settings/xfdesktop-settings-ui.glade:583
+msgid "List windows on a_ll workspaces"
+msgstr "Geef op alle werkbladen een lijst weer met vensters"
+
+#: settings/xfdesktop-settings-ui.glade:600
+msgid "Show workspace _names in list"
+msgstr "Toon werkbladnamen in lijst"
+
+#: settings/xfdesktop-settings-ui.glade:623
+msgid "Use _submenus for the windows in each workspace"
+msgstr "Gebruik submenu's voor de vensters in elk werkblad"
+
+#: settings/xfdesktop-settings-ui.glade:646
+msgid "Show s_ticky windows only in active workspace"
+msgstr "Toon vastgezette vensters alleen in actieve werkblad"
+
+#: settings/xfdesktop-settings-ui.glade:662
+msgid "Show a section listing all _urgent windows on other workspaces"
+msgstr "Toon een sectie met een lijst van alle urgente geopende vensters op andere werkbladen"
+
+#: settings/xfdesktop-settings-ui.glade:678
+msgid "Show a_dd and remove workspace options in list"
+msgstr "Toon opties voor 'werkbladen toevoegen en verwijderen' in lijst"
+
+#: settings/xfdesktop-settings-ui.glade:707
+msgid "<b>Window List Menu</b>"
+msgstr "<b>Vensterlijstmenu</b>"
+
+#: settings/xfdesktop-settings-ui.glade:728
+msgid "_Menus"
+msgstr "_Menu's"
+
+#: settings/xfdesktop-settings-ui.glade:753
+msgid "Icon _type:"
+msgstr "Pictogram_type:"
+
+#: settings/xfdesktop-settings-ui.glade:813
+msgid "Icon _size:"
+msgstr "Pictogram_grootte:"
+
+#: settings/xfdesktop-settings-ui.glade:829
+msgid "48"
+msgstr "48"
+
+#: settings/xfdesktop-settings-ui.glade:840
+msgid "Fo_nt size:"
+msgstr "Lettertype_grootte:"
+
+#: settings/xfdesktop-settings-ui.glade:860
+msgid "12"
+msgstr "12"
+
+#: settings/xfdesktop-settings-ui.glade:871
+msgid "Show icon toolt_ips. Size:"
+msgstr "Zweeftips tonen bij pictogrammen. Grootte:"
+
+#: settings/xfdesktop-settings-ui.glade:890
+msgid "Size of the tooltip preview image."
+msgstr "Grootte van de afbeelding-voorbeeldweergave in de zweeftip."
+
+#: settings/xfdesktop-settings-ui.glade:892
+msgid "64"
+msgstr "64"
+
+#: settings/xfdesktop-settings-ui.glade:903
+msgid "Font co_lor:"
+msgstr "Lettertypekleur:"
+
+#: settings/xfdesktop-settings-ui.glade:941
+msgid "Label bac_kground color:"
+msgstr "Achtergrondkleur van etiketten:"
+
+#: settings/xfdesktop-settings-ui.glade:984
+msgid "<b>Appearance</b>"
+msgstr "<b>Uiterlijk</b>"
+
+#: settings/xfdesktop-settings-ui.glade:1019
+msgid "Placement _direction:"
+msgstr "Plaatsingsrichting:"
+
+#: settings/xfdesktop-settings-ui.glade:1059
+msgid "Show icons only on _primary display"
+msgstr "Toon pictogrammen alleen op _primaire beeldscherm"
+
+#: settings/xfdesktop-settings-ui.glade:1074
+msgid "Single click to _activate items"
+msgstr "Enkele klik voor het _activeren van elementen"
+
+#: settings/xfdesktop-settings-ui.glade:1090
+msgid "_Underline text on hover"
+msgstr "Tekst onderstrepen bij zweven"
+
+#: settings/xfdesktop-settings-ui.glade:1106
+msgid "Show confirmation dialog before arran_ging icons"
+msgstr "Bevestigingsdialoog tonen alvorens pictogrammen te herschikken"
+
+#: settings/xfdesktop-settings-ui.glade:1127
+msgid "Behavior"
+msgstr "Gedrag"
+
+#: settings/xfdesktop-settings-ui.glade:1150
+msgid "Desktop _Icons"
+msgstr "Bureaubladpictogrammen"
+
+#: settings/xfdesktop-settings-ui.glade:1204
+msgid ""
+"File/Launcher icons are not enabled. You can enable them from the \"Desktop "
+"Icons\" tab."
+msgstr "Bestand-/starterpictogrammen zijn niet ingeschakeld. U kunt hen inschakelen op het tabblad 'Bureaubladpictogrammen'."
+
+#: settings/xfdesktop-settings-ui.glade:1250
+msgid "Show hidden files on the desktop"
+msgstr "Toon verborgen bestanden op het bureaublad"
+
+#: settings/xfdesktop-settings-ui.glade:1266
+msgid "Show t_humbnails"
+msgstr "Toon miniaturen"
+
+#: settings/xfdesktop-settings-ui.glade:1271
+msgid ""
+"Select this option to display preview-able files on the desktop as "
+"automatically generated thumbnail icons."
+msgstr "Kies deze optie om bestanden waarvoor voorbeeldweergave mogelijk is, te tonen op het bureaublad als automatisch gegenereerde miniaturen."
+
+#: settings/xfdesktop-settings-ui.glade:1283
+msgid "Show \"Delete\" option in file context menu"
+msgstr "Toon optie voor 'Verwijderen' in het contextmenu voor bestanden"
+
+#: settings/xfdesktop-settings-ui.glade:1300
+msgid "_Arrange folders before files"
+msgstr "Mappen schikken voor bestanden"
+
+#: settings/xfdesktop-settings-ui.glade:1317
+msgid "Always auto-assign icon _layouts to new monitors"
+msgstr "Pictogram-vormgevingen altijd automatisch toewijzen aan nieuwe beeldschermen"
+
+#: settings/xfdesktop-settings-ui.glade:1338
+msgid "General"
+msgstr "Algemeen"
+
+#: settings/xfdesktop-settings-ui.glade:1367
+msgid "Show _emblems on file icons"
+msgstr "_Emblemen tonen bij bestandspictogrammen"
+
+#: settings/xfdesktop-settings-ui.glade:1372
+msgid ""
+"Unchecking this hides all of the emblems below, without changing their "
+"individual settings."
+msgstr "Dit uitvinken verbergt alle onderstaande emblemen, zonder hun individuele instellingen te veranderen."
+
+#: settings/xfdesktop-settings-ui.glade:1385
+msgid "Show user-assi_gned emblems"
+msgstr "Emblemen tonen die door _gebruiker zijn toegewezen"
+
+#: settings/xfdesktop-settings-ui.glade:1390
+msgid ""
+"Select this option to show emblems that were manually assigned to a file, "
+"e.g. via Thunar's Properties dialog."
+msgstr "Kies deze optie om emblemen te tonen die handmatig werden toegewezen aan een bestand, bijvoorbeeld via de Eigenschappendialoog van Thunar."
+
+#: settings/xfdesktop-settings-ui.glade:1404
+msgid "Show _symlink emblem"
+msgstr "Embleem tonen voor _symbolische koppeling"
+
+#: settings/xfdesktop-settings-ui.glade:1409
+msgid ""
+"Select this option to overlay an emblem on desktop icons that are symbolic "
+"links."
+msgstr "Kies deze optie om een embleem te gebruiken voor bureaubladpictogrammen die symbolische koppelingen zijn."
+
+#: settings/xfdesktop-settings-ui.glade:1423
+msgid "Show _read-only emblem"
+msgstr "Embleem tonen voor alleen-le_zen"
+
+#: settings/xfdesktop-settings-ui.glade:1428
+msgid ""
+"Select this option to overlay an emblem on desktop icons for files you don't"
+" have permission to write to."
+msgstr "Kies deze optie om een embleem te gebruiken voor bureaubladpictogrammen voor bestanden waar u geen schrijfrecht op hebt."
+
+#: settings/xfdesktop-settings-ui.glade:1442
+msgid "Show _unreadable emblem"
+msgstr "Embleem tonen voor _onleesbaar"
+
+#: settings/xfdesktop-settings-ui.glade:1447
+msgid ""
+"Select this option to overlay an emblem on desktop icons for files you don't"
+" have permission to read."
+msgstr "Kies deze optie om een embleem te gebruiken voor bureaubladpictogrammen voor bestanden waar u geen leesrecht op heeft."
+
+#: settings/xfdesktop-settings-ui.glade:1465
+msgid "Emblems"
+msgstr "Emblemen"
+
+#: settings/xfdesktop-settings-ui.glade:1509
+msgid "Default Icons"
+msgstr "Standaardpictogrammen"
+
+#: settings/xfdesktop-settings-ui.glade:1539
+msgid "_File/Launcher Icons"
+msgstr "Bestand-/starterpictogrammen"
+
+#: settings/xfdesktop-settings-ui.glade:1565
+msgid "_Keyboard Shortcuts"
+msgstr "Snel_toetsen"
+
+#: settings/xfdesktop-settings.desktop.in:5
+msgid "Set desktop background and menu and icon behavior"
+msgstr "Stel het gedrag in van de bureaubladachtergrond, het menu en de pictogrammen"
+
+#: settings/xfdesktop-settings.desktop.in:17
+msgid "desktop;background;wallpaper;settings;xfce;"
+msgstr "bureaublad;achtergrond;bureaubladachtergrond;instellingen;xfce;"
+
+#: src/menu.c:82
+msgid "_Applications"
+msgstr "_Toepassingen"
+
+#: src/windowlist.c:78
+msgid "Window List"
+msgstr "Vensterlijst"
+
+#: src/xfce-desktop.c:1276
+msgid "The \"gtk\" plugin for gstreamer required for video playback was not found"
+msgstr "Het 'gtk'-invoegsel voor gstreamer dat vereist is voor het afspelen van video's, werd niet aangetroffen"
+
+#: src/xfce-desktop.c:1340
+msgid "Unable to create gstreamer video player"
+msgstr "Kon videospeler voor gstreamer niet aanmaken"
+
+#: src/xfdesktop-application.c:278
+msgid "Display version information"
+msgstr "Toon versie-informatie"
+
+#: src/xfdesktop-application.c:279
+msgid "Reload all settings"
+msgstr "Herlaad alle instellingen"
+
+#: src/xfdesktop-application.c:280
+msgid "Advance to the next wallpaper on the current workspace"
+msgstr "Ga door naar de volgende bureaubladachtergrond op het huidige werkblad"
+
+#: src/xfdesktop-application.c:281
+msgid "Pop up the menu (at the current mouse position)"
+msgstr "Laat het menu opduiken (op de huidige muispositie)"
+
+#: src/xfdesktop-application.c:282
+msgid "Pop up the window list (at the current mouse position)"
+msgstr "Laat de vensterlijst opduiken (op de huidige muispositie)"
+
+#: src/xfdesktop-application.c:284
+msgid "Automatically arrange all the icons on the desktop"
+msgstr "Alle pictogrammen op het bureaublad automatisch schikken"
+
+#: src/xfdesktop-application.c:287
+msgid "Disable debug messages"
+msgstr "Foutopsporingsberichten uitschakelen"
+
+#: src/xfdesktop-application.c:289
+msgid "Do not wait for a window manager on startup"
+msgstr "Wacht niet op een vensterbeheerder bij opstart"
+
+#: src/xfdesktop-application.c:291
+msgid "Cause xfdesktop to quit"
+msgstr "Zorg dat xfdesktop zich volledig afsluit"
+
+#: src/xfdesktop-application.c:1263
+#, c-format
+msgid "This is %s version %s, running on Xfce %s.\n"
+msgstr "Dit is %s versie %s, draaiend op Xfce %s.\n"
+
+#: src/xfdesktop-application.c:1265
+#, c-format
+msgid "Built with GTK+ %d.%d.%d, linked with GTK+ %d.%d.%d."
+msgstr "Gemaakt met GTK+ %d.%d.%d, gekoppeld aan GTK+ %d.%d.%d."
+
+#: src/xfdesktop-application.c:1273
+msgid "Build options:\n"
+msgstr "Bouw-opties:\n"
+
+#: src/xfdesktop-application.c:1274
+#, c-format
+msgid "    Desktop Menu:        %s\n"
+msgstr "Bureaubladmenu: %s\n"
+
+#: src/xfdesktop-application.c:1276 src/xfdesktop-application.c:1283
+#: src/xfdesktop-application.c:1290
+msgid "enabled"
+msgstr "ingeschakeld"
+
+#: src/xfdesktop-application.c:1278 src/xfdesktop-application.c:1285
+#: src/xfdesktop-application.c:1292
+msgid "disabled"
+msgstr "uitgeschakeld"
+
+#: src/xfdesktop-application.c:1281
+#, c-format
+msgid "    Desktop Icons:       %s\n"
+msgstr "Bureaubladpictogrammen: %s\n"
+
+#: src/xfdesktop-application.c:1288
+#, c-format
+msgid "    Desktop File Icons:  %s\n"
+msgstr "Pictogrammen van bureaubladbestanden: %s\n"
+
+#: src/xfdesktop-application.c:1355
+#, c-format
+msgid "%s is already running"
+msgstr "%s draait reeds"
+
+#: src/xfdesktop-file-icon-manager.c:758 src/xfdesktop-file-utils.c:749
+#: src/xfdesktop-file-utils.c:813
+msgid "Rename Error"
+msgstr "Hernoemingsfout"
+
+#: src/xfdesktop-file-icon-manager.c:759 src/xfdesktop-file-utils.c:814
+msgid "The files could not be renamed"
+msgstr "De bestanden konden niet worden hernoemd"
+
+#: src/xfdesktop-file-icon-manager.c:760
+msgid "None of the icons selected support being renamed."
+msgstr "Geen der gekozen pictogrammen ondersteunen hernoeming."
+
+#: src/xfdesktop-file-icon-manager.c:1018
+#, c-format
+msgid "_Open With \"%s\""
+msgstr "_Openen met '%s'"
+
+#: src/xfdesktop-file-icon-manager.c:1021
+#, c-format
+msgid "Open With \"%s\""
+msgstr "Openen met '%s'"
+
+#: src/xfdesktop-file-icon-manager.c:1070
+#: src/xfdesktop-file-icon-manager.c:1118
+msgid ""
+"Unable to launch \"xfce-desktop-item-edit\", which is required to create and"
+" edit launchers and links on the desktop."
+msgstr "Kon 'xfce-desktop-item-edit' niet opstarten, hetgeen vereist is om starters en koppelingen op het bureaublad te maken en te bewerken."
+
+#: src/xfdesktop-file-icon-manager.c:1672
+msgid "Choose Monitor Configuration"
+msgstr "Beeldscherminstellingen kiezen"
+
+#: src/xfdesktop-file-icon-manager.c:1674
+#, c-format
+msgid ""
+"Would you like to assign an existing desktop icon layout to monitor "
+"<b>%s</b>?"
+msgstr "Wilt u een bestaande vormgeving voor bureaubladpictogrammen toewijzen aan beeldscherm <b>%s</b>?"
+
+#: src/xfdesktop-file-icon-manager.c:1682
+msgid "Monitors"
+msgstr "Beeldschermen"
+
+#: src/xfdesktop-file-icon-manager.c:1962
+msgid "_Open all"
+msgstr "Alles _openen"
+
+#: src/xfdesktop-file-icon-manager.c:1974
+msgid "Create _Launcher..."
+msgstr "_Starter maken..."
+
+#: src/xfdesktop-file-icon-manager.c:1984
+msgid "Create _URL Link..."
+msgstr "_Webkoppeling maken..."
+
+#: src/xfdesktop-file-icon-manager.c:1994
+msgid "Create _Folder..."
+msgstr "_Map maken..."
+
+#: src/xfdesktop-file-icon-manager.c:2033
+msgid "No templates installed"
+msgstr "Geen sjablonen geïnstalleerd"
+
+#: src/xfdesktop-file-icon-manager.c:2051
+msgid "_Empty File"
+msgstr "_Leeg bestand"
+
+#: src/xfdesktop-file-icon-manager.c:2060
+msgid "_Open All"
+msgstr "Alle _openen"
+
+#: src/xfdesktop-file-icon-manager.c:2073
+msgid "_Execute"
+msgstr "_Uitvoeren"
+
+#: src/xfdesktop-file-icon-manager.c:2086
+msgid "Edit _Launcher"
+msgstr "Starter bewerken"
+
+#: src/xfdesktop-file-icon-manager.c:2134
+msgid "Ope_n With"
+msgstr "Openen met"
+
+#: src/xfdesktop-file-icon-manager.c:2162
+#: src/xfdesktop-file-icon-manager.c:2179
+msgid "Ope_n With Other Application..."
+msgstr "Openen met andere toepassing..."
+
+#: src/xfdesktop-file-icon-manager.c:2170
+msgid "Set Defa_ult Application..."
+msgstr "Standaardtoepassing instellen..."
+
+#: src/xfdesktop-file-icon-manager.c:2226
+msgid "Paste Into Folder"
+msgstr "In map plakken"
+
+#: src/xfdesktop-file-icon-manager.c:2257
+msgid "_Rename..."
+msgstr "He_rnoemen..."
+
+#: src/xfdesktop-file-icon-manager.c:2308
+msgid "_Open in New Window"
+msgstr "_Openen in nieuw venster"
+
+#: src/xfdesktop-file-icon-manager.c:2315
+#: src/xfdesktop-window-icon-manager.c:305
+msgid "Arrange Desktop _Icons"
+msgstr "Bureaubladpictogrammen schikken"
+
+#: src/xfdesktop-file-icon-manager.c:2330
+#: src/xfdesktop-window-icon-manager.c:319
+msgid "_Next Background"
+msgstr "Volgende achtergrond"
+
+#: src/xfdesktop-file-icon-manager.c:2340
+#: src/xfdesktop-window-icon-manager.c:332
+msgid "Desktop _Settings..."
+msgstr "Bureaubladin_stellingen..."
+
+#: src/xfdesktop-file-icon-manager.c:2347 src/xfdesktop-volume-icon.c:808
+msgid "_Properties..."
+msgstr "_Eigenschappen"
+
+#: src/xfdesktop-file-icon-manager.c:3409
+#, c-format
+msgid "Failed to save dropped file to '%s'"
+msgstr "Kon versleept bestand niet opslaan op '%s'"
+
+#: src/xfdesktop-file-icon-manager.c:3411
+msgid "Drop Failure"
+msgstr "Sleepfout"
+
+#: src/xfdesktop-file-icon-manager.c:3415
+#: src/xfdesktop-icon-view-manager.c:489
+msgid "_OK"
+msgstr "_Oké"
+
+#: src/xfdesktop-file-icon-manager.c:3857
+msgid "Copy _Here"
+msgstr "Hierheen kopiëren"
+
+#: src/xfdesktop-file-icon-manager.c:3858
+msgid "_Move Here"
+msgstr "Hierheen verplaatsen"
+
+#: src/xfdesktop-file-icon-manager.c:3859
+msgid "_Link Here"
+msgstr "Hier koppelen"
+
+#: src/xfdesktop-file-icon-manager.c:3884 src/xfdesktop-file-utils.c:1148
+#: src/xfdesktop-icon-view-manager.c:488
+msgid "_Cancel"
+msgstr "_Afbreken"
+
+#: src/xfdesktop-file-icon-manager.c:3981
+#, c-format
+msgid "Could not create the desktop folder \"%s\""
+msgstr "Kon de bureaubladmap '%s' niet maken"
+
+#: src/xfdesktop-file-icon-manager.c:3989
+msgid "Failed to load the desktop folder"
+msgstr "Kon de bureaubladmap niet laden"
+
+#: src/xfdesktop-file-icon-manager.c:3998
+msgid "A desktop file icon error occurred"
+msgstr "Er is een fout opgetreden inzake een bureaubladpictogrambestand"
+
+#: src/xfdesktop-file-icon-manager.c:4002
+msgid "Desktop Folder Error"
+msgstr "Fout van bureaubladmap"
+
+#: src/xfdesktop-file-icon-model.c:605
+msgid ""
+"A normal file with the same name already exists. Please delete or rename it."
+msgstr "Een normaal bestand met dezelfde naam bestaat al. Gelieve dit te verwijderen of te hernoemen."
+
+#. TRANSLATORS: file was modified less than one day ago
+#: src/xfdesktop-file-utils.c:178
+#, c-format
+msgid "Today at %X"
+msgstr "Vandaag om %X"
+
+#. TRANSLATORS: file was modified less than two days ago
+#: src/xfdesktop-file-utils.c:182
+#, c-format
+msgid "Yesterday at %X"
+msgstr "Gisteren om %X"
+
+#. Days from last week
+#: src/xfdesktop-file-utils.c:187
+#, c-format
+msgid "%A at %X"
+msgstr "%A om %X"
+
+#. Any other date
+#: src/xfdesktop-file-utils.c:190
+#, c-format
+msgid "%x at %X"
+msgstr "%x om %X"
+
+#. the file_time is invalid
+#: src/xfdesktop-file-utils.c:200 src/xfdesktop-file-utils.c:1730
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: src/xfdesktop-file-utils.c:329
+#, c-format
+msgid "%.*s %u%s"
+msgstr "%.*s %u%s"
+
+#: src/xfdesktop-file-utils.c:579
+msgid "The folder could not be opened"
+msgstr "De map kon niet worden geopend"
+
+#: src/xfdesktop-file-utils.c:695
+msgid "Error"
+msgstr "Fout"
+
+#: src/xfdesktop-file-utils.c:696
+msgid "The requested operation could not be completed"
+msgstr "De aangevraagde bewerking kon niet worden voltooid"
+
+#: src/xfdesktop-file-utils.c:750
+msgid "The file could not be renamed"
+msgstr "Het bestand kon niet worden hernoemd"
+
+#: src/xfdesktop-file-utils.c:751 src/xfdesktop-file-utils.c:815
+#: src/xfdesktop-file-utils.c:876 src/xfdesktop-file-utils.c:1402
+#: src/xfdesktop-file-utils.c:1463 src/xfdesktop-file-utils.c:1598
+#: src/xfdesktop-file-utils.c:1662 src/xfdesktop-file-utils.c:1803
+msgid ""
+"This feature requires a file manager service to be present (such as the one "
+"supplied by Thunar)."
+msgstr "Voor deze functie moet er een bestandbeheerdienst actief zijn (zoals die van Thunar)."
+
+#: src/xfdesktop-file-utils.c:874
+msgid "Delete Error"
+msgstr "Fout bij verwijderen"
+
+#: src/xfdesktop-file-utils.c:875
+msgid "The selected files could not be deleted"
+msgstr "De gekozen bestanden konden niet worden verwijderd"
+
+#: src/xfdesktop-file-utils.c:935 src/xfdesktop-file-utils.c:983
+msgid "Trash Error"
+msgstr "Prullenbakfout"
+
+#: src/xfdesktop-file-utils.c:936
+msgid "The selected files could not be moved to the trash"
+msgstr "De gekozen bestanden konden niet worden verplaatst naar de prullenbak"
+
+#: src/xfdesktop-file-utils.c:937 src/xfdesktop-file-utils.c:985
+msgid ""
+"This feature requires a trash service to be present (such as the one "
+"supplied by Thunar)."
+msgstr "Voor deze mogelijkheid moet er een prullenbakdienst actief zijn (zoals die van Thunar)."
+
+#: src/xfdesktop-file-utils.c:984
+msgid "Could not empty the trash"
+msgstr "Kon de prullenbak niet ledigen"
+
+#: src/xfdesktop-file-utils.c:994
+#, c-format
+msgid "Unable to create new file \"%1$s\" from template file \"%2$s\": %3$s"
+msgstr "Kon nieuw bestand '%1$s' niet aanmaken vanuit sjabloonbestand '%2$s': %3$s"
+
+#: src/xfdesktop-file-utils.c:1000 src/xfdesktop-file-utils.c:1114
+#: src/xfdesktop-file-utils.c:1210
+msgid "Create File Error"
+msgstr "Maakfout (bestand)"
+
+#: src/xfdesktop-file-utils.c:1002 src/xfdesktop-file-utils.c:1276
+msgid "Could not create a new file"
+msgstr "Kon geen nieuw bestand maken"
+
+#: src/xfdesktop-file-utils.c:1015
+msgid "New Empty File"
+msgstr "Nieuw leeg bestand"
+
+#: src/xfdesktop-file-utils.c:1110
+#, c-format
+msgid "Unable to create new folder \"%1$s\": %2$s"
+msgstr "Kon nieuwe map '%1$s' niet maken: %2$s"
+
+#: src/xfdesktop-file-utils.c:1116 src/xfdesktop-file-utils.c:1309
+msgid "Could not create a new folder"
+msgstr "Kon geen nieuwe map maken"
+
+#: src/xfdesktop-file-utils.c:1150
+msgid "C_reate"
+msgstr "M_aken"
+
+#: src/xfdesktop-file-utils.c:1208
+#, c-format
+msgid "Cannot convert filename \"%s\" to the local encoding"
+msgstr "Kan bestandnaam '%s' niet naar locale codering omzetten"
+
+#: src/xfdesktop-file-utils.c:1270
+#, c-format
+msgid "Create Document from template \"%s\""
+msgstr "Document maken volgens sjabloon '%s'"
+
+#: src/xfdesktop-file-utils.c:1273 src/xfdesktop-file-utils.c:1306
+msgid "Enter the name:"
+msgstr "Voer de naam in:"
+
+#: src/xfdesktop-file-utils.c:1298
+msgid "New Folder"
+msgstr "Nieuwe map"
+
+#: src/xfdesktop-file-utils.c:1304
+msgid "Create New Folder"
+msgstr "Nieuwe map maken"
+
+#: src/xfdesktop-file-utils.c:1400
+msgid "File Properties Error"
+msgstr "Fout in bestandeigenschappen"
+
+#: src/xfdesktop-file-utils.c:1401
+msgid "The file properties dialog could not be opened"
+msgstr "De dialoog voor de bestandeigenschappen kon niet worden geopend"
+
+#: src/xfdesktop-file-utils.c:1462
+msgid "The file could not be opened"
+msgstr "Het bestand kon niet worden geopend"
+
+#: src/xfdesktop-file-utils.c:1483 src/xfdesktop-file-utils.c:1593
+#, c-format
+msgid "Failed to run \"%s\""
+msgstr "Kon '%s' niet uitvoeren"
+
+#: src/xfdesktop-file-utils.c:1661
+msgid "The application chooser could not be opened"
+msgstr "De toepassingskiezer kon niet worden geopend"
+
+#: src/xfdesktop-file-utils.c:1732 src/xfdesktop-file-utils.c:1801
+msgid "Transfer Error"
+msgstr "Overbrengingsfout"
+
+#: src/xfdesktop-file-utils.c:1733 src/xfdesktop-file-utils.c:1802
+msgid "The file transfer could not be performed"
+msgstr "Het overbrengen van het bestand kon niet worden uitgevoerd"
+
+#: src/xfdesktop-icon-view-manager.c:485
+msgid "Arrange Icons"
+msgstr "Pictogrammen schikken"
+
+#: src/xfdesktop-icon-view-manager.c:506
+msgid ""
+"This will reorder all desktop items and place them on different screen positions.\n"
+"Are you sure?"
+msgstr "Dit zal alle elementen op het bureaublad herschikken en hen op andere schermposities plaatsen. Weet u het zeker?"
+
+#: src/xfdesktop-icon-view-manager.c:510
+msgid "Do _not ask me again"
+msgstr "Vraag me dit _niet opnieuw"
+
+#: src/xfdesktop-monitor-chooser-ui.glade:78
+msgid "Allow Xfce to auto-assign the best match"
+msgstr "Sta Xfce toe om automatisch de beste overeenkomst toe te wijzen"
+
+#: src/xfdesktop-monitor-chooser-ui.glade:93
+msgid "Select from existing monitor configurations:"
+msgstr "Kies uit bestaande beeldscherminstellingen:"
+
+#: src/xfdesktop-monitor-chooser-ui.glade:127
+msgid "Always auto-assign"
+msgstr "Altijd automatisch toewijzen"
+
+#. TRANSLATORS: Please use the same translation here as in Thunar
+#: src/xfdesktop-notify.c:125
+msgid "Unmounting device"
+msgstr "Apparaat aan het ontkoppelen"
+
+#. TRANSLATORS: Please use the same translation here as in Thunar
+#: src/xfdesktop-notify.c:128
+#, c-format
+msgid ""
+"The device \"%s\" is being unmounted by the system. Please do not remove the"
+" media or disconnect the drive"
+msgstr "Het apparaat '%s' wordt door het systeem ontkoppeld. Gelieve het opslagmedium nog niet te verwijderen."
+
+#. TRANSLATORS: Please use the same translation here as in Thunar
+#: src/xfdesktop-notify.c:132 src/xfdesktop-notify.c:229
+msgid "Writing data to device"
+msgstr "Gegevens aan het schrijven naar apparaat"
+
+#. TRANSLATORS: Please use the same translation here as in Thunar
+#: src/xfdesktop-notify.c:135 src/xfdesktop-notify.c:232
+#, c-format
+msgid ""
+"There is data that needs to be written to the device \"%s\" before it can be"
+" removed. Please do not remove the media or disconnect the drive"
+msgstr "Er zijn gegevens die naar het apparaat '%s' geschreven moeten worden, voordat het kan worden verwijderd. Gelieve het opslagmedium dus nog niet te verwijderen."
+
+#: src/xfdesktop-notify.c:199
+msgid "Unmount Finished"
+msgstr "Ontkoppelen voltooid"
+
+#: src/xfdesktop-notify.c:200 src/xfdesktop-notify.c:386
+#, c-format
+msgid "The device \"%s\" has been safely removed from the system. "
+msgstr "Het apparaat '%s' is veilig verwijderd uit het systeem."
+
+#. TRANSLATORS: Please use the same translation here as in Thunar
+#: src/xfdesktop-notify.c:222
+msgid "Ejecting device"
+msgstr "Apparaat aan het uitwerpen"
+
+#. TRANSLATORS: Please use the same translation here as in Thunar
+#: src/xfdesktop-notify.c:225
+#, c-format
+msgid "The device \"%s\" is being ejected. This may take some time"
+msgstr "Het apparaat '%s' wordt uitgeworpen. Dit kan even duren"
+
+#: src/xfdesktop-notify.c:385
+msgid "Eject Finished"
+msgstr "Uitwerpen voltooid"
+
+#: src/xfdesktop-regular-file-icon.c:880
+#, c-format
+msgid ""
+"Name: %s\n"
+"Type: %s\n"
+"Size: %s\n"
+"Last modified: %s"
+msgstr "Naam: %s\nType: %s\nGrootte: %s\nLaatst gewijzigd: %s"
+
+#: src/xfdesktop-special-file-icon.c:291
+msgid "Trash is empty"
+msgstr "Prullenbak is leeg"
+
+#: src/xfdesktop-special-file-icon.c:294
+#, c-format
+msgid "Trash contains %d item"
+msgid_plural "Trash contains %d items"
+msgstr[0] "Prullenbak bevat %d element"
+msgstr[1] "Prullenbak bevat %d elementen"
+
+#: src/xfdesktop-special-file-icon.c:323
+#, c-format
+msgid ""
+"%s\n"
+"Size: %s\n"
+"Last modified: %s"
+msgstr "%s\nGrootte: %s\nLaatst gewijzigd: %s"
+
+#: src/xfdesktop-volume-icon.c:324
+msgid "(not mounted)"
+msgstr "(niet aangekoppeld)"
+
+#: src/xfdesktop-volume-icon.c:325 src/xfdesktop-volume-icon.c:326
+msgid "(unknown)"
+msgstr "(onbekend)"
+
+#: src/xfdesktop-volume-icon.c:330
+#, c-format
+msgid ""
+"Name: %s\n"
+"Type: %s\n"
+"Mounted at: %s\n"
+"Size: %s\n"
+"Free Space: %s"
+msgstr "Naam: %s\nType: %s\nAangekoppeld als: %s\nGrootte: %s\nVrije ruimte: %s"
+
+#: src/xfdesktop-volume-icon.c:332
+msgid "Removable Volume"
+msgstr "Verwijderbaar opslagmedium"
+
+#: src/xfdesktop-volume-icon.c:379 src/xfdesktop-volume-icon.c:426
+#, c-format
+msgid "Failed to eject \"%s\""
+msgstr "Kon '%s' niet uitwerpen"
+
+#: src/xfdesktop-volume-icon.c:383 src/xfdesktop-volume-icon.c:431
+msgid "Eject Failed"
+msgstr "Uitwerpen is mislukt"
+
+#: src/xfdesktop-volume-icon.c:510
+#, c-format
+msgid "Failed to mount \"%s\""
+msgstr "Kon '%s' niet aankoppelen"
+
+#: src/xfdesktop-volume-icon.c:513
+msgid "Mount Failed"
+msgstr "Aankoppelen is mislukt"
+
+#: src/xfdesktop-volume-icon.c:770
+msgid "Safely _Remove Volume"
+msgstr "Opslagmedium _veilig verwijderen"
+
+#: src/xfdesktop-volume-icon.c:773
+msgid "_Disconnect Volume"
+msgstr "Opslagmedium _ontkoppelen"
+
+#: src/xfdesktop-volume-icon.c:776
+msgid "Stop the _Multi-Disk Drive"
+msgstr "Multischijfstation stilzetten"
+
+#: src/xfdesktop-volume-icon.c:779
+msgid "_Lock Volume"
+msgstr "Opslagmedium ver_grendelen"
+
+#: src/xfdesktop-volume-icon.c:782
+msgid "_Eject Volume"
+msgstr "Opslagmedium _uitwerpen"
+
+#: src/xfdesktop-volume-icon.c:791
+msgid "_Unmount Volume"
+msgstr "Opslagmedium _ontkoppelen"
+
+#: src/xfdesktop-volume-icon.c:798
+msgid "_Mount Volume"
+msgstr "Opslagmedium aan_koppelen"
+
+#: src/xfdesktop-window-icon-manager.c:293
+msgid "_Run Program..."
+msgstr "Programma _draaien..."
+
+#: src/xfdesktop.desktop.in:4
+msgid "Xfce Desktop Manager"
+msgstr "Xfce bureaubladbeheerder"
+
+#: src/xfdesktop.desktop.in:5
+msgid "Displays desktop background, menu, and icons"
+msgstr "Toont bureaubladachtergrond, menu en pictogrammen"
+
+#: src/xfdesktop.desktop.in:12
+msgid "desktop;background;wallpaper;xfce;"
+msgstr "bureaublad;achtergrond;bureaubladachtergrond;xfce;"

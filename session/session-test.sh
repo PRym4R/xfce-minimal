@@ -1,0 +1,30 @@
+#!/bin/bash
+set -eu
+cd "$HOME"
+export XDG_RUNTIME_DIR=$(mktemp -d) XDG_CONFIG_HOME=$(mktemp -d) XDG_CACHE_HOME=$(mktemp -d)
+export GSETTINGS_BACKEND=memory
+xvfb-run -a -s "-screen 0 1366x768x24" bash -ec '
+entry=/usr/share/xsessions/xfce-minimal.desktop
+desktop-file-validate "$entry"
+start=$(sed -n "s/^Exec=//p" "$entry")
+test "$start" = /opt/xfce-minimal/start-session
+"$start" >minimal-session.log 2>&1 &
+child=$!
+for i in $(seq 1 45); do
+  if pgrep -u "$UID" -x xfdesktop >/dev/null; then break; fi
+  kill -0 "$child"
+  sleep 1
+done
+sleep 15
+for exe in xfwm4 xfce4-panel xfdesktop xfsettingsd xfce4-session; do
+  pid=$(pgrep -u "$UID" -nx "$exe")
+  path=$(readlink "/proc/$pid/exe")
+  echo "$exe $path"
+  case "$exe" in xfwm4|xfce4-panel|xfdesktop) test "$path" = "/opt/xfce-minimal/bin/$exe";; esac
+done
+export DBUS_SESSION_BUS_ADDRESS=$(tr "\0" "\n" < /proc/$pid/environ | sed -n "s/^DBUS_SESSION_BUS_ADDRESS=//p")
+test -n "$DBUS_SESSION_BUS_ADDRESS"
+xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids
+gdbus call --session --dest org.xfce.SessionManager --object-path /org/xfce/SessionManager --method org.xfce.Session.Manager.Logout false false
+wait "$child"
+echo "Session ended"'

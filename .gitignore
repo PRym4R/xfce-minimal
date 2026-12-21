@@ -1,0 +1,17 @@
+/build*/
+/*/build*/
+*.deb
+*.tar.bz2
+*.tar.gz
+*.so
+*.o
+*.log
+*.qcow2
+*.pem
+*.key
+.env
+.env.*
+known_hosts
+vmkey*
+.DS_Store
+Thumbs.db

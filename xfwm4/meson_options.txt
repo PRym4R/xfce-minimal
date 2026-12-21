@@ -1,0 +1,83 @@
+option(
+  'x11',
+  type: 'feature',
+  value: 'enabled',
+  description: 'Support for the X11 windowing system (if disabled, only the settings dialogs, themes, and icons will be built and installed)',
+)
+
+option(
+  'xi2',
+  type: 'feature',
+  value: 'disabled',
+  description: 'Support for the X Input 2 extension',
+)
+
+option(
+  'xres',
+  type: 'feature',
+  value: 'auto',
+  description: 'Support for the XRes library',
+)
+
+option(
+  'xsync',
+  type: 'feature',
+  value: 'auto',
+  description: 'Support for the XSync extension',
+)
+
+option(
+  'epoxy',
+  type: 'feature',
+  value: 'disabled',
+  description: 'Removed in lean build (compositor removed)',
+)
+
+option(
+  'startup-notification',
+  type: 'feature',
+  value: 'auto',
+  description: 'Support for the Startup Notification protocol',
+)
+
+option(
+  'render',
+  type: 'feature',
+  value: 'auto',
+  description: 'Support for the X Render extension',
+)
+
+option(
+  'randr',
+  type: 'feature',
+  value: 'auto',
+  description: 'Support for the XRandR extension',
+)
+
+option(
+  'xpresent',
+  type: 'feature',
+  value: 'disabled',
+  description: 'Removed in lean build (compositor removed)',
+)
+
+option(
+  'compositor',
+  type: 'feature',
+  value: 'disabled',
+  description: 'Removed in lean build (compositor removed)',
+)
+
+option(
+  'poswin',
+  type: 'boolean',
+  value: false,
+  description: 'Position window on move/resize',
+)
+
+option(
+  'helper-path-prefix',
+  type: 'string',
+  value: '',
+  description: 'Path prefix under which helper executables will be installed (default: $libdir)',
+)
