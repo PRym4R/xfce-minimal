@@ -40,9 +40,6 @@
 #include <gdk/gdkx.h>
 #endif  /* ENABLE_X11 */
 
-#ifdef ENABLE_WAYLAND
-#include <gtk-layer-shell.h>
-#endif  /* ENABLE_WAYLAND */
 
 #include <xfconf/xfconf.h>
 #include <libxfce4ui/libxfce4ui.h>
@@ -1136,16 +1133,9 @@ xfdesktop_application_start(XfdesktopApplication *app)
 
     TRACE("entering");
 
-    if (xfw_windowing_get() == XFW_WINDOWING_WAYLAND) {
-#ifdef ENABLE_WAYLAND
-        if (!gtk_layer_is_supported()) {
-            g_critical("Your compositor must support the zwlr_layer_shell_v1 protocol");
-            exit(1);
-        }
-#else
-        g_critical("xfdesktop was not built with Wayland support");
+    if (xfw_windowing_get() != XFW_WINDOWING_X11) {
+        g_critical("xfdesktop requires X11");
         exit(1);
-#endif
     }
 
     app->screen = xfw_screen_get_default();

@@ -46,7 +46,6 @@
 #include "settings.h"
 #include "mywindow.h"
 #include "frame.h"
-#include "compositor.h"
 #include "client.h"
 #include "moveresize.h"
 #include "cycle.h"
@@ -1742,7 +1741,6 @@ handlePropertyNotify (DisplayInfo *display_info, XPropertyEvent * ev)
             {
                 c->opacity =  NET_WM_OPAQUE;
             }
-            clientSetOpacity (c, c->opacity, 0, 0);
         }
         else if (ev->atom == display_info->atoms[NET_WM_WINDOW_OPACITY_LOCKED])
         {
@@ -2730,7 +2728,6 @@ size_changed_cb(GdkScreen *gscreen, gpointer data)
 
         placeSidewalks (screen_info, screen_info->params->wrap_workspaces);
 
-        compositorUpdateScreenSize (screen_info);
     }
 
     clientScreenResize (screen_info, FALSE, TRUE);
@@ -2788,7 +2785,6 @@ monitors_changed_cb(GdkScreen *gscreen, gpointer data)
 
     if (size_changed)
     {
-        compositorUpdateScreenSize (screen_info);
     }
 
     clientScreenResize (screen_info, (screen_info->num_monitors < previous_num_monitors), TRUE);

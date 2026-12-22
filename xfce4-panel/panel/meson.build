@@ -68,8 +68,6 @@ executable(
     libxfce4session_client,
     xfconf,
     x11_deps,
-    wayland_deps,
-    gtk_layer_shell,
     libm,
   ],
   link_with: [

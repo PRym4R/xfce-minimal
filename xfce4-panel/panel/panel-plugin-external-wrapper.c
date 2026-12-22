@@ -27,11 +27,6 @@
 #include "panel-plugin-external-wrapper-x11.h"
 #endif
 
-#ifdef HAVE_GTK_LAYER_SHELL
-#include "panel-plugin-external-wrapper-wayland.h"
-
-#include <gtk-layer-shell.h>
-#endif
 
 #include "common/panel-dbus.h"
 #include "common/panel-debug.h"
@@ -507,13 +502,6 @@ panel_plugin_external_wrapper_new (PanelModule *module,
 #ifdef ENABLE_X11
   if (WINDOWING_IS_X11 ())
     return g_object_new (PANEL_TYPE_PLUGIN_EXTERNAL_WRAPPER_X11,
-                         "module", module,
-                         "unique-id", unique_id,
-                         "arguments", arguments, NULL);
-#endif
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    return g_object_new (PANEL_TYPE_PLUGIN_EXTERNAL_WRAPPER_WAYLAND,
                          "module", module,
                          "unique-id", unique_id,
                          "arguments", arguments, NULL);

@@ -27,13 +27,6 @@ option(
 )
 
 option(
-  'epoxy',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Removed in lean build (compositor removed)',
-)
-
-option(
   'startup-notification',
   type: 'feature',
   value: 'auto',
@@ -52,20 +45,6 @@ option(
   type: 'feature',
   value: 'auto',
   description: 'Support for the XRandR extension',
-)
-
-option(
-  'xpresent',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Removed in lean build (compositor removed)',
-)
-
-option(
-  'compositor',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Removed in lean build (compositor removed)',
 )
 
 option(

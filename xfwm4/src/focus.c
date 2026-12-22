@@ -500,7 +500,6 @@ clientUpdateFocus (ScreenInfo *screen_info, Client * c, unsigned short flags)
         clientSetNetState (c2);
         clientAdjustFullscreenLayer (c2, FALSE);
         frameQueueDraw (c2, FALSE);
-        clientUpdateOpacity (c2);
     }
     if (c)
     {
@@ -531,7 +530,6 @@ clientUpdateFocus (ScreenInfo *screen_info, Client * c, unsigned short flags)
             }
         }
         frameQueueDraw (c, FALSE);
-        clientUpdateOpacity (c);
     }
     clientSetNetActiveWindow (screen_info, c, 0);
     pending_focus = NULL;

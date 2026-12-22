@@ -38,7 +38,6 @@
 #include <X11/extensions/XRes.h>
 #endif
 #include "spinning_cursor.h"
-#include "compositor.h"
 #include "display.h"
 #include "screen.h"
 #include "client.h"

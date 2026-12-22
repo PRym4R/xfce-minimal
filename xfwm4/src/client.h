@@ -39,7 +39,6 @@
 #include <sys/time.h>
 #include <time.h>
 
-#include "compositor.h"
 #include "screen.h"
 #include "misc.h"
 #include "hints.h"
@@ -476,14 +475,6 @@ void                     clientUntile                           (Client *);
 gboolean                 clientToggleTile                       (Client *,
                                                                  tilePositionType);
 void                     clientUpdateTileSize                   (Client *);
-void                     clientUpdateOpacity                    (Client *);
-void                     clientUpdateAllOpacity                 (ScreenInfo *);
-void                     clientSetOpacity                       (Client *,
-                                                                 guint32,
-                                                                 guint32,
-                                                                 guint32);
-void                     clientIncOpacity                       (Client *);
-void                     clientDecOpacity                       (Client *);
 void                     clientUpdateCursor                     (Client *);
 void                     clientUpdateAllCursor                  (ScreenInfo *);
 void                     clientScreenResize                     (ScreenInfo *,

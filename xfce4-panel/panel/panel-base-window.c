@@ -25,11 +25,7 @@
 #include "libxfce4panel/libxfce4panel.h"
 #include "libxfce4panel/xfce-panel-plugin-provider.h"
 
-#ifdef HAVE_GTK_LAYER_SHELL
-#include <gtk-layer-shell.h>
-#else
 #define gtk_layer_is_supported() FALSE
-#endif
 
 #ifdef HAVE_MATH_H
 #include <math.h>

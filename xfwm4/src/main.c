@@ -47,7 +47,6 @@
 #include <signal.h>
 #include <string.h>
 
-#include "compositor.h"
 #include "display.h"
 #include "screen.h"
 #include "events.h"

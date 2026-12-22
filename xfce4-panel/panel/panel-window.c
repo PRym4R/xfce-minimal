@@ -36,11 +36,7 @@
 #include <libxfce4windowing/xfw-x11.h>
 #endif
 
-#ifdef HAVE_GTK_LAYER_SHELL
-#include <gtk-layer-shell.h>
-#else
 #define gtk_layer_is_supported() FALSE
-#endif
 
 #include <libxfce4ui/libxfce4ui.h>
 #include <libxfce4windowing/libxfce4windowing.h>
@@ -159,14 +155,6 @@ static void
 panel_window_style_updated (GtkWidget *widget);
 static void
 panel_window_realize (GtkWidget *widget);
-#ifdef HAVE_GTK_LAYER_SHELL
-static void
-panel_window_hide (GtkWidget *widget);
-static void
-_panel_window_show (GtkWidget *widget);
-static void
-panel_window_unmap (GtkWidget *widget);
-#endif
 static StrutsEdge
 panel_window_screen_struts_edge (PanelWindow *window);
 static void
@@ -393,14 +381,6 @@ struct _PanelWindow
   gboolean floating;
   guint span_monitors : 1;
   gchar *output_name;
-#ifdef HAVE_GTK_LAYER_SHELL
-  guint show_id;
-  guint screen_layout_changed_id;
-  guint set_anchor_default_id;
-  gboolean in_screen_layout_changed;
-  gulong set_anchor_id;
-  gboolean do_not_restart_on_unmap;
-#endif
 
   /* allocated position of the panel */
   GdkRectangle alloc;
@@ -487,14 +467,6 @@ panel_window_class_init (PanelWindowClass *klass)
   gtkwidget_class->screen_changed = panel_window_screen_changed;
   gtkwidget_class->style_updated = panel_window_style_updated;
   gtkwidget_class->realize = panel_window_realize;
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      gtkwidget_class->hide = panel_window_hide;
-      gtkwidget_class->show = _panel_window_show;
-      gtkwidget_class->unmap = panel_window_unmap;
-    }
-#endif
 
   g_object_class_install_property (gobject_class,
                                    PROP_ID,
@@ -670,16 +642,6 @@ panel_window_keep_below (PanelWindow *window)
   if (!gtk_layer_is_supported () || xfconf_channel_get_bool (channel, "/force-all-external", FALSE))
     return;
 
-#ifdef HAVE_GTK_LAYER_SHELL
-  gboolean should_keep_below = window->keep_below && window->autohide_behavior == AUTOHIDE_BEHAVIOR_NEVER;
-  if (gtk_layer_is_supported ())
-    {
-      if (should_keep_below)
-        gtk_layer_set_layer (GTK_WINDOW (window), GTK_LAYER_SHELL_LAYER_BOTTOM);
-      else
-        gtk_layer_set_layer (GTK_WINDOW (window), GTK_LAYER_SHELL_LAYER_TOP);
-    }
-#endif
 
   panel_utils_widget_remap (GTK_WIDGET (window));
 }
@@ -737,16 +699,6 @@ panel_window_init (PanelWindow *window)
   /* create a 'fake' drop zone for autohide drag motion */
   gtk_drag_dest_set (GTK_WIDGET (window), 0, NULL, 0, 0);
 
-#ifdef HAVE_GTK_LAYER_SHELL
-  /* initialize layer-shell if supported (includes Wayland display check) */
-  if (gtk_layer_is_supported ())
-    {
-      gtk_layer_init_for_window (GTK_WINDOW (window));
-      gtk_layer_set_keyboard_mode (GTK_WINDOW (window), GTK_LAYER_SHELL_KEYBOARD_MODE_ON_DEMAND);
-      gtk_layer_set_exclusive_zone (GTK_WINDOW (window), -1);
-      gtk_layer_set_namespace (GTK_WINDOW (window), "xfce4-panel");
-    }
-#endif
 
   /* set the screen */
   panel_window_screen_changed (GTK_WIDGET (window), NULL);
@@ -1083,14 +1035,6 @@ panel_window_finalize (GObject *object)
   if (G_UNLIKELY (window->opacity_timeout_id != 0))
     g_source_remove (window->opacity_timeout_id);
 
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (G_UNLIKELY (window->show_id != 0))
-    g_source_remove (window->show_id);
-  if (G_UNLIKELY (window->screen_layout_changed_id != 0))
-    g_source_remove (window->screen_layout_changed_id);
-  if (window->set_anchor_default_id != 0)
-    g_source_remove (window->set_anchor_default_id);
-#endif
 
   /* destroy the autohide window */
   if (window->autohide_window != NULL)
@@ -1474,44 +1418,6 @@ panel_window_button_release_event (GtkWidget *widget,
 
 
 
-#ifdef HAVE_GTK_LAYER_SHELL
-static void
-set_anchor (PanelWindow *window)
-{
-  g_signal_handler_disconnect (G_OBJECT (window), window->set_anchor_id);
-  window->set_anchor_id = 0;
-  panel_window_layer_set_anchor (window);
-}
-
-
-
-static void
-set_anchor_default (gpointer data)
-{
-  PanelWindow *window = data;
-
-  /*
-   * Disable left/right or top/bottom anchor pairs during allocation, so that the panel
-   * is not stretched between the two anchors, preventing it from shrinking. Quite an
-   * ugly hack but it works until it gets better. This must be done around a full allocation,
-   * however, not in the middle, otherwise protocol errors may occur (allocation limits are
-   * not the same depending on whether the layer-shell surface has three anchors or only two).
-   * It may also be necessary to disable it if a _screen_layout_change() occurs in the
-   * meantime and the panel needs to be remapped, in order to avoid a protocol error or an
-   * infinite loop in gtk-layer-shell.
-   */
-  if (window->set_anchor_id == 0)
-    {
-      gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-      gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      gtk_layer_set_anchor (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-      window->set_anchor_id = g_signal_connect (window, "size-allocate", G_CALLBACK (set_anchor), NULL);
-    }
-
-  window->set_anchor_default_id = 0;
-}
-#endif
 
 
 
@@ -1560,16 +1466,6 @@ panel_window_get_preferred_width (GtkWidget *widget,
       m_width = CLAMP (m_width, length, window->area.width);
       n_width = CLAMP (n_width, length, window->area.width);
 
-#ifdef HAVE_GTK_LAYER_SHELL
-      if (gtk_layer_is_supported ()
-          && window->snap_position != SNAP_POSITION_NONE
-          && n_width != window->alloc.width)
-        {
-          if (window->set_anchor_default_id != 0)
-            g_source_remove (window->set_anchor_default_id);
-          window->set_anchor_default_id = g_idle_add_once (set_anchor_default, window);
-        }
-#endif
     }
 
   if (minimum_width != NULL)
@@ -1626,16 +1522,6 @@ panel_window_get_preferred_height (GtkWidget *widget,
       m_height = CLAMP (m_height, length, window->area.height);
       n_height = CLAMP (n_height, length, window->area.height);
 
-#ifdef HAVE_GTK_LAYER_SHELL
-      if (gtk_layer_is_supported ()
-          && window->snap_position != SNAP_POSITION_NONE
-          && n_height != window->alloc.height)
-        {
-          if (window->set_anchor_default_id != 0)
-            g_source_remove (window->set_anchor_default_id);
-          window->set_anchor_default_id = g_idle_add_once (set_anchor_default, window);
-        }
-#endif
     }
 
   if (minimum_height != NULL)
@@ -1924,15 +1810,6 @@ panel_window_size_allocate_set_xy (PanelWindow *window,
 
 
 
-#ifdef HAVE_GTK_LAYER_SHELL
-static void
-panel_window_move_plugin (GtkWidget *widget,
-                          gpointer data)
-{
-  if (PANEL_IS_PLUGIN_EXTERNAL (widget))
-    panel_plugin_external_set_geometry (PANEL_PLUGIN_EXTERNAL (widget), data);
-}
-#endif
 
 
 
@@ -1942,43 +1819,6 @@ panel_window_move (PanelWindow *window,
                    gint x,
                    gint y)
 {
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      gint margin_left = x - window->area.x;
-      gint margin_top = y - window->area.y;
-
-      if (moved == GTK_WINDOW (window))
-        {
-          gint margin_right = window->area.x + window->area.width - x - window->alloc.width;
-          gint margin_bottom = window->area.y + window->area.height - y - window->alloc.height;
-
-          if (margin_left <= -window->alloc.width || margin_right <= -window->alloc.width
-              || margin_top <= -window->alloc.height || margin_bottom <= -window->alloc.height)
-            {
-              gtk_widget_hide (GTK_WIDGET (moved));
-            }
-          else
-            {
-              gtk_layer_set_margin (moved, GTK_LAYER_SHELL_EDGE_LEFT, margin_left);
-              gtk_layer_set_margin (moved, GTK_LAYER_SHELL_EDGE_RIGHT, margin_right);
-              gtk_layer_set_margin (moved, GTK_LAYER_SHELL_EDGE_TOP, margin_top);
-              gtk_layer_set_margin (moved, GTK_LAYER_SHELL_EDGE_BOTTOM, margin_bottom);
-              gtk_widget_show (GTK_WIDGET (moved));
-            }
-
-          /* move external plugins */
-          gtk_container_foreach (GTK_CONTAINER (gtk_bin_get_child (GTK_BIN (window))),
-                                 panel_window_move_plugin, window);
-        }
-      else
-        {
-          gtk_layer_set_margin (moved, GTK_LAYER_SHELL_EDGE_LEFT, margin_left);
-          gtk_layer_set_margin (moved, GTK_LAYER_SHELL_EDGE_TOP, margin_top);
-        }
-    }
-  else
-#endif
     gtk_window_move (moved, x, y);
 }
 
@@ -1989,16 +1829,6 @@ panel_window_get_position (PanelWindow *window,
                            gint *x,
                            gint *y)
 {
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      if (x != NULL)
-        *x = window->area.x + gtk_layer_get_margin (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_LEFT);
-      if (y != NULL)
-        *y = window->area.y + gtk_layer_get_margin (GTK_WINDOW (window), GTK_LAYER_SHELL_EDGE_TOP);
-    }
-  else
-#endif
     gtk_window_get_position (GTK_WINDOW (window), x, y);
 }
 
@@ -2161,47 +1991,6 @@ panel_window_realize (GtkWidget *widget)
 
 
 
-#ifdef HAVE_GTK_LAYER_SHELL
-static void
-panel_window_hide (GtkWidget *widget)
-{
-  PanelWindow *window = PANEL_WINDOW (widget);
-  window->do_not_restart_on_unmap = TRUE;
-
-  GTK_WIDGET_CLASS (panel_window_parent_class)->hide (widget);
-}
-
-
-
-static void
-_panel_window_show (GtkWidget *widget)
-{
-  PanelWindow *window = PANEL_WINDOW (widget);
-  window->do_not_restart_on_unmap = FALSE;
-
-  GTK_WIDGET_CLASS (panel_window_parent_class)->show (widget);
-}
-
-
-
-static void
-panel_window_unmap (GtkWidget *widget)
-{
-  PanelWindow *window = PANEL_WINDOW (widget);
-
-  /*
-   * This means that the unmap signal was emitted on its own, i.e. gtk_widget_unmap() was called
-   * outside of GTK, i.e. gtk-layer-shell did so because it is in an unrecoverable state. There
-   * is nothing else to do but restart to avoid a protocol error.
-   */
-  if (!window->do_not_restart_on_unmap)
-    {
-      panel_dbus_service_exit_panel (TRUE);
-    }
-
-  GTK_WIDGET_CLASS (panel_window_parent_class)->unmap (widget);
-}
-#endif
 
 
 
@@ -2275,29 +2064,6 @@ panel_window_screen_struts_set (PanelWindow *window)
   if (!gtk_widget_get_realized (GTK_WIDGET (window)))
     return;
 
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      switch (window->struts_edge)
-        {
-        case STRUTS_EDGE_TOP:
-        case STRUTS_EDGE_BOTTOM:
-          gtk_layer_set_exclusive_zone (GTK_WINDOW (window), window->alloc.height);
-          break;
-
-        case STRUTS_EDGE_LEFT:
-        case STRUTS_EDGE_RIGHT:
-          gtk_layer_set_exclusive_zone (GTK_WINDOW (window), window->alloc.width);
-          break;
-
-        default:
-          gtk_layer_set_exclusive_zone (GTK_WINDOW (window), -1);
-          break;
-        }
-
-      return;
-    }
-#endif
 
   if (!WINDOWING_IS_X11 ())
     return;
@@ -2546,131 +2312,6 @@ panel_window_snap_position (PanelWindow *window)
 static void
 panel_window_layer_set_anchor (PanelWindow *window)
 {
-#ifdef HAVE_GTK_LAYER_SHELL
-  GtkWindow *gtkwindow = GTK_WINDOW (window);
-
-  panel_return_if_fail (PANEL_IS_WINDOW (window));
-
-  /* only two anchors are needed to set the panel position, but three to set
-   * the exclusive zone */
-  switch (window->snap_position)
-    {
-    case SNAP_POSITION_NONE:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-      break;
-
-    case SNAP_POSITION_N:
-    case SNAP_POSITION_NC:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      if (IS_HORIZONTAL (window))
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-      else
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-      break;
-
-    case SNAP_POSITION_NW:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      if (IS_HORIZONTAL (window))
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-        }
-      else
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-        }
-      break;
-
-    case SNAP_POSITION_NE:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-      if (IS_HORIZONTAL (window))
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-        }
-      else
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, FALSE);
-        }
-      break;
-
-    case SNAP_POSITION_S:
-    case SNAP_POSITION_SC:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, FALSE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      if (IS_HORIZONTAL (window))
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-      else
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-      break;
-
-    case SNAP_POSITION_SW:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      if (IS_HORIZONTAL (window))
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, FALSE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-        }
-      else
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-        }
-      break;
-
-    case SNAP_POSITION_SE:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-      if (IS_HORIZONTAL (window))
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, FALSE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-        }
-      else
-        {
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-          gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, FALSE);
-        }
-      break;
-
-    case SNAP_POSITION_W:
-    case SNAP_POSITION_WC:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-      if (IS_HORIZONTAL (window))
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-      else
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-      break;
-
-    case SNAP_POSITION_E:
-    case SNAP_POSITION_EC:
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_LEFT, FALSE);
-      gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_RIGHT, TRUE);
-      if (IS_HORIZONTAL (window))
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-      else
-        gtk_layer_set_anchor (gtkwindow, GTK_LAYER_SHELL_EDGE_BOTTOM, TRUE);
-      break;
-
-    default:
-      panel_assert_not_reached ();
-      break;
-    }
-#endif
 }
 
 
@@ -2731,47 +2372,6 @@ panel_window_display_layout_debug (PanelWindow *window)
 
 
 
-#ifdef HAVE_GTK_LAYER_SHELL
-static void
-panel_window_screen_layout_changed_idle (gpointer data)
-{
-  PanelWindow *window = data;
-  window->screen_layout_changed_id = 0;
-  panel_window_screen_layout_changed (window->xfw_screen, window);
-}
-
-
-
-static void
-panel_window_show (gpointer data)
-{
-  PanelWindow *window = data;
-
-  /* mapping can dispatch updated output geometry; defer layout updates until it finishes */
-  window->in_screen_layout_changed = TRUE;
-
-  /*
-   * The panel window may be hidden if the output to which it is assigned is disconnected,
-   * and must be shown when that output is reconnected. This is always true on X11, but on
-   * Wayland it should only be done if the window has not been autohidden, or if it's shown
-   * for the first time.
-   */
-  if (!gtk_widget_get_visible (GTK_WIDGET (window))
-      && (window->autohide_behavior == AUTOHIDE_BEHAVIOR_NEVER
-          || window->autohide_state == AUTOHIDE_VISIBLE
-          || !gtk_widget_get_realized (GTK_WIDGET (window))))
-    {
-      /* see comment in set_anchor_default() */
-      if (window->set_anchor_id != 0)
-        set_anchor (window);
-
-      gtk_widget_show (GTK_WIDGET (window));
-    }
-
-  window->in_screen_layout_changed = FALSE;
-  window->show_id = 0;
-}
-#endif
 
 
 
@@ -2790,24 +2390,6 @@ panel_window_screen_layout_changed (XfwScreen *screen,
   if (window->base_x == -1 && window->base_y == -1)
     return;
 
-#ifdef HAVE_GTK_LAYER_SHELL
-  /* avoid any recursion when remapping the panel, here or in gtk-layer-shell */
-  if (gtk_layer_is_supported ())
-    {
-      if (window->in_screen_layout_changed)
-        {
-          /* mapping can dispatch updated output geometry; apply it after the remap */
-          if (window->screen_layout_changed_id == 0)
-            window->screen_layout_changed_id =
-              g_idle_add_once (panel_window_screen_layout_changed_idle, window);
-          return;
-        }
-      window->in_screen_layout_changed = TRUE;
-
-      g_clear_handle_id (&window->screen_layout_changed_id, g_source_remove);
-      g_clear_handle_id (&window->show_id, g_source_remove);
-    }
-#endif
 
   /* monitors == NULL should be a temporary state, it can happen on Wayland */
   GList *monitors = xfw_screen_get_monitors (window->xfw_screen);
@@ -2818,13 +2400,6 @@ panel_window_screen_layout_changed (XfwScreen *screen,
       /* hide the panel first, so it is not remapped by gtk-layer-shell */
       gtk_widget_hide (GTK_WIDGET (window));
 
-#ifdef HAVE_GTK_LAYER_SHELL
-      if (gtk_layer_is_supported ())
-        {
-          gtk_layer_set_monitor (GTK_WINDOW (window), NULL);
-          window->in_screen_layout_changed = FALSE;
-        }
-#endif
       return;
     }
 
@@ -2946,13 +2521,6 @@ panel_window_screen_layout_changed (XfwScreen *screen,
       /* hide the panel first, so it is not remapped by gtk-layer-shell */
       gtk_widget_hide (GTK_WIDGET (window));
 
-#ifdef HAVE_GTK_LAYER_SHELL
-      if (gtk_layer_is_supported ())
-        {
-          gtk_layer_set_monitor (GTK_WINDOW (window), NULL);
-          window->in_screen_layout_changed = FALSE;
-        }
-#endif
       return;
     }
 
@@ -2974,40 +2542,12 @@ panel_window_screen_layout_changed (XfwScreen *screen,
   if (force_struts_update)
     panel_window_screen_struts_set (window);
 
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      GdkMonitor *gdk_monitor = xfw_monitor_get_gdk_monitor (monitor);
-
-      /* we need to set this properly so it is consistent with e.g. "length-max" */
-      if (gdk_monitor != gtk_layer_get_monitor (GTK_WINDOW (window)))
-        {
-          /* hide the panel first, so it is not remapped by gtk-layer-shell */
-          gtk_widget_hide (GTK_WIDGET (window));
-
-          gtk_layer_set_monitor (GTK_WINDOW (window), gdk_monitor);
-          if (window->autohide_behavior != AUTOHIDE_BEHAVIOR_NEVER)
-            gtk_layer_set_monitor (GTK_WINDOW (window->autohide_window), gdk_monitor);
-        }
-
-      /*
-       * We have to delay this to avoid gtk-layer-shell infinite loop and/or protocol errors
-       * https://gitlab.xfce.org/xfce/xfce4-panel/-/issues/940
-       * https://gitlab.xfce.org/xfce/xfce4-panel/-/issues/962
-       * https://github.com/wmww/gtk-layer-shell/issues/217
-       */
-      window->show_id = g_idle_add_once (panel_window_show, window);
-
-      window->in_screen_layout_changed = FALSE;
-    }
-  else
-#endif
-    /*
-     * The panel window may be hidden if the output to which it is assigned is disconnected,
-     * and must be shown when that output is reconnected. This is always true on X11.
-     */
-    if (!gtk_widget_get_visible (GTK_WIDGET (window)))
-      gtk_widget_show (GTK_WIDGET (window));
+  /*
+   * The panel window may be hidden if the output to which it is assigned is disconnected,
+   * and must be shown when that output is reconnected. This is always true on X11.
+   */
+  if (!gtk_widget_get_visible (GTK_WIDGET (window)))
+    gtk_widget_show (GTK_WIDGET (window));
 }
 
 
@@ -3166,18 +2706,7 @@ panel_window_active_window_geometry_changed (XfwWindow *active_window,
   if (window->autohide_behavior == AUTOHIDE_BEHAVIOR_INTELLIGENTLY
       && window->autohide_block == 0)
     {
-      /* intellihide on Wayland: reduced to maximized active window */
-      if (gtk_layer_is_supported ())
-        {
-          if (window->wl_active_is_maximized
-              && panel_window_pointer_is_outside (window))
-            panel_window_autohide_queue (window, AUTOHIDE_POPDOWN);
-          else
-            panel_window_autohide_queue (window, AUTOHIDE_VISIBLE);
-
-          return;
-        }
-      else if (active_window == NULL || WINDOWING_IS_WAYLAND ())
+      if (active_window == NULL)
         return;
 
       if (xfw_window_get_window_type (active_window) != XFW_WINDOW_TYPE_DESKTOP)
@@ -3326,10 +2855,6 @@ panel_window_xfw_window_on_panel_monitor (PanelWindow *window,
             }
         }
     }
-#ifdef HAVE_GTK_LAYER_SHELL
-  else if (g_list_find_custom (monitors, gtk_layer_get_monitor (GTK_WINDOW (window)), panel_utils_compare_xfw_gdk_monitors))
-    return TRUE;
-#endif
 
   return FALSE;
 }
@@ -3779,22 +3304,6 @@ panel_window_set_autohide_behavior (PanelWindow *window,
 
           g_free (style_class);
 
-#ifdef HAVE_GTK_LAYER_SHELL
-          if (gtk_layer_is_supported ())
-            {
-              gtk_layer_init_for_window (GTK_WINDOW (popup));
-              gtk_layer_set_anchor (GTK_WINDOW (popup), GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-              gtk_layer_set_anchor (GTK_WINDOW (popup), GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-              gtk_layer_set_exclusive_zone (GTK_WINDOW (popup), -1);
-              gtk_layer_set_namespace (GTK_WINDOW (popup), "xfce4-panel");
-              if (gtk_widget_get_realized (GTK_WIDGET (window)))
-                {
-                  GdkWindow *gdkwindow = gtk_widget_get_window (GTK_WIDGET (window));
-                  GdkMonitor *monitor = gdk_display_get_monitor_at_window (window->display, gdkwindow);
-                  gtk_layer_set_monitor (GTK_WINDOW (popup), monitor);
-                }
-            }
-#endif
 
           /* bind some properties to sync the two windows */
           for (i = 0; i < G_N_ELEMENTS (properties); i++)

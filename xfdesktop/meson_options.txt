@@ -41,13 +41,6 @@ option(
 )
 
 option(
-  'wayland',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Support for the Wayland windowing system',
-)
-
-option(
   'file-manager-fallback',
   type: 'string',
   value: 'Thunar',

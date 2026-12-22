@@ -40,7 +40,6 @@
 
 #include <common/xfwm-common.h>
 
-#include "compositor.h"
 #include "client.h"
 #include "focus.h"
 #include "frame.h"
@@ -1668,7 +1667,6 @@ clientFrame (DisplayInfo *display_info, Window w, gboolean recapture)
     if (w == screen_info->xfwm4_win)
     {
         TRACE ("not managing our own event window");
-        compositorAddWindow (display_info, w, NULL);
         goto out;
     }
 
@@ -2006,8 +2004,6 @@ clientFrame (DisplayInfo *display_info, Window w, gboolean recapture)
     TRACE ("now calling configure for the new window \"%s\" (0x%lx)", c->name, c->window);
     clientReconfigure (c, CFG_NOTIFY | CFG_FORCE_REDRAW);
 
-    /* Notify the compositor about this new window */
-    compositorAddWindow (display_info, c->frame, c);
 
     if (!FLAG_TEST (c->flags, CLIENT_FLAG_ICONIFIED))
     {
@@ -2038,7 +2034,6 @@ clientFrame (DisplayInfo *display_info, Window w, gboolean recapture)
         setWMState (display_info, c->window, IconicState);
         clientSetNetActions (c);
     }
-    clientUpdateOpacity (c);
     clientGrabMouseButton (c);
     setNetFrameExtents (display_info, c->window, frameTop (c), frameLeft (c),
                                                  frameRight (c), frameBottom (c));
@@ -2090,7 +2085,6 @@ clientUnframe (Client *c, gboolean remap)
     display_info = screen_info->display_info;
 
     clientRemoveFromList (c);
-    compositorSetClient (display_info, c->frame, NULL);
 
     myDisplayGrabServer (display_info);
     myDisplayErrorTrapPush (display_info);
@@ -2110,7 +2104,6 @@ clientUnframe (Client *c, gboolean remap)
         XSetWindowBorderWidth (display_info->dpy, c->window, c->border_width);
         if (remap)
         {
-            compositorAddWindow (display_info, c->window, NULL);
             XMapWindow (display_info->dpy, c->window);
         }
         else
@@ -2195,10 +2188,6 @@ clientFrameAll (ScreenInfo *screen_info)
             {
                 clientGrabMouseButton (c);
             }
-        }
-        else
-        {
-             compositorAddWindow (display_info, wins[i], NULL);
         }
     }
     if (wins)
@@ -3872,150 +3861,6 @@ clientUpdateTileSize (Client *c)
     {
         clientRecomputeTileSize (c);
         clientReconfigure (c, CFG_NOTIFY);
-    }
-}
-
-void
-clientUpdateOpacity (Client *c)
-{
-    ScreenInfo *screen_info;
-    DisplayInfo *display_info;
-    Client *focused;
-    gboolean opaque;
-
-    g_return_if_fail (c != NULL);
-
-    screen_info = c->screen_info;
-    display_info = screen_info->display_info;
-    if (!compositorIsUsable (display_info))
-    {
-        return;
-    }
-
-    focused = clientGetFocus ();
-    opaque = (FLAG_TEST(c->type, WINDOW_TYPE_DONT_PLACE | WINDOW_TYPE_DONT_FOCUS)
-              || (focused == c));
-
-    clientSetOpacity (c, c->opacity, OPACITY_INACTIVE, opaque ? 0 : OPACITY_INACTIVE);
-}
-
-void
-clientUpdateAllOpacity (ScreenInfo *screen_info)
-{
-    DisplayInfo *display_info;
-    Client *c;
-    guint i;
-
-    g_return_if_fail (screen_info != NULL);
-
-    display_info = screen_info->display_info;
-    if (!compositorIsUsable (display_info))
-    {
-        return;
-    }
-
-    for (c = screen_info->clients, i = 0; i < screen_info->client_count; c = c->next, ++i)
-    {
-        clientUpdateOpacity (c);
-    }
-}
-
-void
-clientSetOpacity (Client *c, guint32 opacity, guint32 clear, guint32 xor)
-{
-    ScreenInfo *screen_info;
-    DisplayInfo *display_info;
-    guint32 applied;
-
-    screen_info = c->screen_info;
-    display_info = screen_info->display_info;
-
-    if (!compositorIsUsable (display_info))
-    {
-        return;
-    }
-
-    c->opacity_flags = (c->opacity_flags & ~clear) ^ xor;
-
-    if (FLAG_TEST (c->xfwm_flags, XFWM_FLAG_OPACITY_LOCKED))
-    {
-        applied = c->opacity;
-    }
-    else
-    {
-        long long multiplier = 1, divisor = 1;
-
-        c->opacity = applied = opacity;
-
-        if (FLAG_TEST (c->opacity_flags, OPACITY_MOVE))
-        {
-            multiplier *= c->screen_info->params->move_opacity;
-            divisor *= 100;
-        }
-        if (FLAG_TEST (c->opacity_flags, OPACITY_RESIZE))
-        {
-            multiplier *= c->screen_info->params->resize_opacity;
-            divisor *= 100;
-        }
-        if (FLAG_TEST (c->opacity_flags, OPACITY_INACTIVE))
-        {
-            multiplier *= c->screen_info->params->inactive_opacity;
-            divisor *= 100;
-        }
-
-        applied = (guint32) (((long long) applied * multiplier / divisor) & G_MAXUINT32);
-    }
-
-    if (applied != c->opacity_applied)
-    {
-        c->opacity_applied = applied;
-        compositorWindowSetOpacity (display_info, c->frame, applied);
-    }
-}
-
-void
-clientDecOpacity (Client *c)
-{
-    ScreenInfo *screen_info;
-    DisplayInfo *display_info;
-
-    screen_info = c->screen_info;
-    display_info = screen_info->display_info;
-
-    if (!compositorIsUsable (display_info))
-    {
-        return;
-    }
-
-    if ((c->opacity > OPACITY_SET_MIN) && !(FLAG_TEST (c->xfwm_flags, XFWM_FLAG_OPACITY_LOCKED)))
-    {
-         clientSetOpacity (c, c->opacity - OPACITY_SET_STEP, 0, 0);
-    }
-}
-
-void
-clientIncOpacity (Client *c)
-{
-    ScreenInfo *screen_info;
-    DisplayInfo *display_info;
-
-    screen_info = c->screen_info;
-    display_info = screen_info->display_info;
-
-    if (!compositorIsUsable (display_info))
-    {
-        return;
-    }
-
-    if ((c->opacity < NET_WM_OPAQUE) && !(FLAG_TEST (c->xfwm_flags, XFWM_FLAG_OPACITY_LOCKED)))
-    {
-         guint opacity = c->opacity + OPACITY_SET_STEP;
-
-         if (opacity < OPACITY_SET_MIN)
-         {
-             opacity = NET_WM_OPAQUE;
-         }
-         clientSetOpacity (c, opacity, 0, 0);
     }
 }
 

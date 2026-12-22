@@ -65,9 +65,6 @@
 #include <cairo-xlib.h>
 #endif  /* ENABLE_X11 */
 
-#ifdef ENABLE_WAYLAND
-#include <gtk-layer-shell.h>
-#endif
 
 #include "xfdesktop-backdrop-manager.h"
 #include "xfdesktop-backdrop-media.h"
@@ -640,11 +637,6 @@ xfce_desktop_constructed(GObject *obj)
     gtk_window_set_title(GTK_WINDOW(desktop), _("Desktop"));
     gtk_window_set_decorated(GTK_WINDOW(desktop), FALSE);
 
-#ifdef ENABLE_WAYLAND
-    if (xfw_windowing_get() == XFW_WINDOWING_WAYLAND) {
-        gtk_layer_init_for_window(GTK_WINDOW(desktop));
-    }
-#endif
 
     if (desktop->channel != NULL) {
         for (gsize i = 0; i < G_N_ELEMENTS(setting_bindings); ++i) {
@@ -844,21 +836,6 @@ xfce_desktop_realize(GtkWidget *widget)
 
     TRACE("entering");
 
-#ifdef ENABLE_WAYLAND
-    if (xfw_windowing_get() == XFW_WINDOWING_WAYLAND) {
-        GtkWindow *window = GTK_WINDOW(desktop);
-        gtk_layer_set_layer(window, GTK_LAYER_SHELL_LAYER_BACKGROUND);
-        gtk_layer_set_monitor(window, xfw_monitor_get_gdk_monitor(desktop->monitor));
-        gtk_layer_set_anchor(window, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-        gtk_layer_set_anchor(window, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-        gtk_layer_set_margin(window, GTK_LAYER_SHELL_EDGE_TOP, 0);
-        gtk_layer_set_margin(window, GTK_LAYER_SHELL_EDGE_LEFT, 0);
-        gtk_layer_set_margin(window, GTK_LAYER_SHELL_EDGE_BOTTOM, 0);
-        gtk_layer_set_margin(window, GTK_LAYER_SHELL_EDGE_RIGHT, 0);
-        gtk_layer_set_exclusive_zone(window, -1);
-        gtk_layer_set_namespace(window, "desktop");
-    }
-#endif
 
     /* chain up */
     GTK_WIDGET_CLASS(xfce_desktop_parent_class)->realize(widget);

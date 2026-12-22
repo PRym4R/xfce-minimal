@@ -107,7 +107,6 @@ libpanel_deps = [
   libxfce4ui,
   libxfce4util,
   libm,
-  gtk_layer_shell,
 ]
 
 libpanel_so_version = '4'

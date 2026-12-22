@@ -43,11 +43,7 @@ typedef void XfceSessionClient; /* stub for lean build without session-client */
 #include <libxfce4util/libxfce4util.h>
 #include <xfconf/xfconf.h>
 
-#ifdef HAVE_GTK_LAYER_SHELL
-#include <gtk-layer-shell.h>
-#else
 #define gtk_layer_is_supported() FALSE
-#endif
 
 #ifdef ENABLE_X11
 #include <X11/Xatom.h>
@@ -226,23 +222,6 @@ panel_application_init (PanelApplication *application)
   /* get a factory reference so it never unloads */
   application->factory = panel_module_factory_get ();
 
-#ifdef ENABLE_WAYLAND
-  /* warn the user about restricted features on Wayland */
-  if (WINDOWING_IS_WAYLAND ())
-    {
-      if (!gtk_layer_is_supported ())
-        g_warning ("Wayland detected without layer-shell support (either because of your"
-                   " compositor or because Xfce4-panel was built without this support):"
-                   " Xfce4-panel might not look like a panel and many of its features will"
-                   " not be available");
-      if (!gdk_wayland_display_query_registry (gdk_display_get_default (),
-                                               "zwlr_foreign_toplevel_manager_v1"))
-        g_warning ("Wayland detected without foreign-toplevel-management support (your"
-                   " compositor does not seem to support it): Some Xfce4-panel features will"
-                   " not work (e.g. intellihide), as well as some plugins (e.g. ShowDesktop,"
-                   " Tasklist, WindowMenu)");
-    }
-#endif
 }
 
 
@@ -706,20 +685,7 @@ panel_application_plugin_provider_signal (XfcePanelPluginProvider *provider,
        * the users might have worked around that and both should be identical */
       if (!panel_window_get_locked (window))
         {
-          /* widget dnd doesn't seem to work on Wayland without holding down a mouse button,
-           * which leads to an unsolvable problem in GTK 3 because the plugin can't catch
-           * the event before its child widgets (no "capture" phase as in GTK 4) */
-          if (WINDOWING_IS_WAYLAND ())
-            {
-              gint item;
-              itembar = gtk_bin_get_child (GTK_BIN (window));
-              item = panel_itembar_get_child_index (PANEL_ITEMBAR (itembar), GTK_WIDGET (provider));
-              g_object_set_data_full (G_OBJECT (window), "prefs-dialog-item",
-                                      g_strdup_printf ("%d", item), g_free);
-              panel_preferences_dialog_show (window);
-            }
-          else
-            panel_application_plugin_move (GTK_WIDGET (provider), application);
+          panel_application_plugin_move (GTK_WIDGET (provider), application);
         }
       break;
 

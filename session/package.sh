@@ -20,7 +20,7 @@ done
 mkdir -p "$root/DEBIAN"
 cat > "$root/DEBIAN/control" <<EOF
 Package: xfce-minimal
-Version: 0.1.0~alpha4
+Version: 0.1.0~alpha5
 Architecture: $(dpkg --print-architecture)
 Maintainer: Xfce Minimal local build <builder@localhost.invalid>
 Section: x11

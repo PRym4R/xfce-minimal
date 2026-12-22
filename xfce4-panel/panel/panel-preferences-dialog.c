@@ -61,11 +61,7 @@ xfce_item_list_model_get_item_value (GtkTreeModel *model, gint index, gint colum
 #include <libxfce4ui/libxfce4ui.h>
 #include <libxfce4util/libxfce4util.h>
 
-#ifdef HAVE_GTK_LAYER_SHELL
-#include <gtk-layer-shell.h>
-#else
 #define gtk_layer_is_supported() FALSE
-#endif
 
 #ifdef HAVE_MATH_H
 #include <math.h>
@@ -1828,23 +1824,6 @@ panel_preferences_dialog_show_internal (PanelWindow *active,
   panel_id = panel_window_get_id (active);
   if (!panel_preferences_dialog_panel_combobox_rebuild (dialog_singleton, panel_id))
     gtk_combo_box_set_active (GTK_COMBO_BOX (widget), 0);
-
-  /* select item in the dialog if needed */
-  if (WINDOWING_IS_WAYLAND ())
-    {
-      const gchar *item = g_object_get_data (G_OBJECT (active), "prefs-dialog-item");
-      if (item != NULL)
-        {
-          GtkTreePath *path = gtk_tree_path_new_from_string (item);
-          widget = gtk_builder_get_object (GTK_BUILDER (dialog_singleton), "notebook");
-          panel_return_if_fail (GTK_IS_WIDGET (widget));
-          gtk_notebook_set_current_page (GTK_NOTEBOOK (widget), 2);
-          panel_return_if_fail (GTK_IS_WIDGET (dialog_singleton->tree_view));
-          gtk_tree_view_set_cursor (dialog_singleton->tree_view, path, NULL, FALSE);
-          gtk_tree_path_free (path);
-          g_object_set_data (G_OBJECT (active), "prefs-dialog-item", NULL);
-        }
-    }
 
   window = gtk_builder_get_object (GTK_BUILDER (dialog_singleton), "dialog");
   panel_return_if_fail (GTK_IS_WIDGET (window));

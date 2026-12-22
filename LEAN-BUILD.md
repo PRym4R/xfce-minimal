@@ -10,8 +10,8 @@ Target: X11-only, Pentium N3710 / weak iGPU, lower RAM+CPU wakeups, keep core Wi
 ## What changed
 
 ### xfwm4 (`xfwm4`, branch `lean-n3710`)
-- **Removed embedded compositor** (`src/compositor.c` deleted, ~5.4k LOC) and replaced with a tiny stub header for call-site compatibility.
-- Dropped compositor/xpresent/epoxy build wiring and disabled those meson options by default.
+- **Removed embedded compositor** (`src/compositor.c` deleted, ~5.4k LOC) and removed the compatibility stubs.
+- Dropped compositor/xpresent/epoxy build wiring and the associated Meson options.
 - Removed compositor CLI flags (`--compositor`, `--vblank`) and compositor init paths.
 - Removed compositor-only zoom/opacity wheel-frame behavior in event handling.
 - Kept: floating/move/resize/snap, decorations, focus/stacking, workspaces, Alt-Tab/cycle, keyboard shortcuts, session, xfconf settings.
@@ -38,21 +38,21 @@ Prereqs: normal XFCE build deps for X11 GTK3 libs (glib/gtk/libxfce4ui/libxfce4u
 # xfwm4
 cd "$repo"/xfwm4
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Dcompositor=disabled -Dxpresent=disabled -Depoxy=disabled \
+  -Dx11=enabled \
   -Dxsync=disabled -Dstartup-notification=disabled -Dxres=disabled -Dposwin=false -Dxi2=disabled
 ninja -C build
 
 # xfce4-panel
 cd "$repo"/xfce4-panel
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Dwayland=disabled -Dgtk-layer-shell=disabled \
+  -Dx11=enabled \
   -Dintrospection=false -Dvala=disabled -Dgtk-doc=false -Ddbusmenu=auto
 ninja -C build
 
 # xfdesktop (backdrop-only)
 cd "$repo"/xfdesktop
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Dwayland=disabled -Ddesktop-icons=false -Dfile-icons=false \
+  -Dx11=enabled -Ddesktop-icons=false -Dfile-icons=false \
   -Dthunarx=disabled -Dnotifications=disabled -Dvideo-backdrop=false -Dtests=false
 ninja -C build
 ```
@@ -79,7 +79,7 @@ All three repositories were rebuilt from fresh shallow clones of their committed
 ### xfwm4
 ```sh
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Dcompositor=disabled -Dxpresent=disabled -Depoxy=disabled \
+  -Dx11=enabled \
   -Dxsync=disabled -Dstartup-notification=disabled -Dxres=disabled -Dposwin=false -Dxi2=disabled
 ninja -C build
 ```
@@ -88,7 +88,7 @@ Result: **PASS**. One warning in untouched `src/moveresize.c`: `display_info` is
 ### xfce4-panel
 ```sh
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Dwayland=disabled -Dgtk-layer-shell=disabled \
+  -Dx11=enabled \
   -Dintrospection=false -Dvala=disabled -Dgtk-doc=false -Ddbusmenu=auto
 ninja -C build
 ```
@@ -97,7 +97,7 @@ Result: **PASS**, no compiler warnings. `libxfce4session-client` was not found a
 ### xfdesktop
 ```sh
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Dwayland=disabled -Ddesktop-icons=false -Dfile-icons=false \
+  -Dx11=enabled -Ddesktop-icons=false -Dfile-icons=false \
   -Dthunarx=disabled -Dnotifications=disabled -Dvideo-backdrop=false -Dtests=false
 ninja -C build
 ```

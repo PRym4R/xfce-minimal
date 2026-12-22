@@ -40,7 +40,6 @@
 #include <stdlib.h>
 #include <libxfce4util/libxfce4util.h>
 
-#include "compositor.h"
 #include "display.h"
 #include "screen.h"
 #include "hints.h"

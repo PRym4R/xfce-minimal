@@ -63,7 +63,6 @@ executable(
     desktop_menu_deps,
     desktop_icons_deps,
     x11_deps,
-    wayland_deps,
     libm,
     video_backdrop_deps,
   ],

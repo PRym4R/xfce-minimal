@@ -26,7 +26,6 @@ dependency_versions = {
   'xfce4': '>= 4.20.0',
   'libxfce4ui': '>= 4.20.2',
   'libxfce4session-client': '>= 4.21.2',
-  'gtk-layer-shell': '>= 0.8.2',
   'gstreamer': '>= 1.24.2',
 }
 
@@ -61,9 +60,6 @@ libx11 = dependency('x11', version: dependency_versions['libx11'], required: get
 gdk_x11 = dependency('gdk-x11-3.0', version: dependency_versions['gtk'], required: get_option('x11'))
 libxfce4windowing_x11 = dependency('libxfce4windowing-x11-0', version: dependency_versions['libxfce4windowing'], required: get_option('x11'))
 
-# Feature wayland
-gdk_wayland = dependency('gdk-wayland-3.0', version: dependency_versions['gtk'], required: get_option('wayland'))
-gtk_layer_shell = dependency('gtk-layer-shell-0', version: dependency_versions['gtk-layer-shell'], required: get_option('wayland'))
 
 # Feature file-icons
 libyaml = dependency('yaml-0.1', version: dependency_versions['libyaml'], required: get_option('desktop-icons') and get_option('file-icons'))
@@ -109,11 +105,8 @@ if enable_x11
   x11_deps += [libx11, gdk_x11]
 endif
 
-enable_wayland = gdk_wayland.found() and gtk_layer_shell.found()
-wayland_deps = []
-if enable_wayland
-  feature_cflags += '-DENABLE_WAYLAND=1'
-  wayland_deps += [gdk_wayland, gtk_layer_shell]
+if not enable_x11
+  error('X11 is required')
 endif
 
 enable_video_backdrop = get_option('video-backdrop')

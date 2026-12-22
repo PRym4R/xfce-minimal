@@ -46,7 +46,6 @@
 #include <glib.h>
 #include <libxfce4ui/libxfce4ui.h>
 
-#include "compositor.h"
 #include "event_filter.h"
 
 /*

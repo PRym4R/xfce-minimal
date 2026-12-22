@@ -31,7 +31,6 @@
 #include <libxfce4util/libxfce4util.h>
 
 #include "icons.h"
-#include "compositor.h"
 #include "display.h"
 #include "screen.h"
 #include "client.h"
@@ -553,25 +552,15 @@ getClientIcon (Client *c, guint width, guint height)
     GdkPixbuf *icon_pixbuf_stated;
     guint small_icon_size;
     guint app_icon_width, app_icon_height;
-    Pixmap pixmap;
 
     g_return_val_if_fail (c != NULL, NULL);
 
     screen_info = c->screen_info;
     icon_pixbuf = NULL;
-    app_icon_width = width; /* Set to 0 to use gdk pixbuf scaling */
-    app_icon_height = height; /* Set to 0 to use gdk pixbuf scaling */
 
     icon_pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, width, height);
     gdk_pixbuf_fill (icon_pixbuf, 0x00);
 
-    pixmap = compositorGetWindowPixmapAtSize (screen_info, c->frame, &app_icon_width, &app_icon_height);
-    if (pixmap != None)
-    {
-        app_content = try_pixmap_and_mask (screen_info, pixmap, None, width, height);
-        XFreePixmap (myScreenGetXDisplay (screen_info), pixmap);
-    }
-    else
     {
         app_content = default_icon_at_size (screen_info->gscr, width, height);
     }

@@ -31,8 +31,6 @@ dependency_versions = {
   'libx11': '>= 1.8.7',
   'libxext': '>= 1.3.4',
 
-  'gtk-layer-shell': '>= 0.8.2',
-  'wayland': '>= 1.22',
 
   'gir': '>= 1.80.1',
   'dbusmenu': '>= 16.04.0',
@@ -67,11 +65,6 @@ x11_deps += dependency('x11', version: dependency_versions['libx11'], required: 
 x11_deps += dependency('xext', version: dependency_versions['libxext'], required: get_option('x11'))
 x11_deps += dependency('libxfce4windowing-x11-0', version: dependency_versions['libxfce4windowing'], required: get_option('x11'))
 
-# Feature: 'wayland'
-wayland_deps = []
-wayland_deps += dependency('gdk-wayland-3.0', version: dependency_versions['gtk'], required: get_option('wayland'))
-wayland_deps += dependency('wayland-client', version: dependency_versions['wayland'], required: get_option('wayland'))
-
 feature_cflags = []
 
 enable_x11 = not get_option('x11').disabled()
@@ -82,22 +75,8 @@ if enable_x11
   feature_cflags += '-DENABLE_X11=1'
 endif
 
-enable_wayland = not get_option('wayland').disabled()
-foreach dep : wayland_deps
-  enable_wayland = enable_wayland and dep.found()
-endforeach
-if enable_wayland
-  feature_cflags += '-DENABLE_WAYLAND=1'
-  gtk_layer_shell = dependency('gtk-layer-shell-0', version: dependency_versions['gtk-layer-shell'], required: get_option('gtk-layer-shell'))
-  if gtk_layer_shell.found()
-    feature_cflags += '-DHAVE_GTK_LAYER_SHELL=1'
-  endif
-else
-  gtk_layer_shell = dependency('', required: false)
-endif
-
-if not enable_x11 and not enable_wayland
-  error('At least one of the X11 and Wayland backends must be enabled')
+if not enable_x11
+  error('X11 is required')
 endif
 
 dbusmenu = dependency('dbusmenu-gtk3-0.4', version: dependency_versions['dbusmenu'], required: get_option('dbusmenu'))

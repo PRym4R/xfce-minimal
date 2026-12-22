@@ -37,15 +37,8 @@
 #define tasklist_window_get_wid(window) ((gulong) window)
 #endif
 
-#ifdef HAVE_GTK_LAYER_SHELL
-#include <gtk-layer-shell.h>
-#define tasklist_get_monitor(tasklist) \
-  (gtk_layer_is_supported () ? gtk_layer_get_monitor (GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (tasklist)))) \
-                             : gdk_display_get_monitor_at_window (tasklist->display, gtk_widget_get_window (GTK_WIDGET (tasklist))))
-#else
 #define tasklist_get_monitor(tasklist) \
   gdk_display_get_monitor_at_window (tasklist->display, gtk_widget_get_window (GTK_WIDGET (tasklist)))
-#endif
 
 #ifdef HAVE_MATH_H
 #include <math.h>
@@ -705,14 +698,6 @@ xfce_tasklist_init (XfceTasklist *tasklist)
   tasklist->mode = XFCE_PANEL_PLUGIN_MODE_HORIZONTAL;
   tasklist->nrows = 1;
   tasklist->window_workspace_available = TRUE;
-#ifdef ENABLE_WAYLAND
-  if (WINDOWING_IS_WAYLAND ())
-    {
-      tasklist->window_workspace_available = gdk_wayland_display_query_registry (
-        gdk_display_get_default (),
-        "xfce_foreign_toplevel_manager_private_v1");
-    }
-#endif
   tasklist->all_workspaces = !tasklist->window_workspace_available;
   tasklist->button_relief = GTK_RELIEF_NORMAL;
   tasklist->switch_workspace = tasklist->window_workspace_available;

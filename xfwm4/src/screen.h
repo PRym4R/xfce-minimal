@@ -41,7 +41,6 @@
 #ifndef INC_SCREEN_H
 #define INC_SCREEN_H
 
-#include "compositor.h"
 #include "display.h"
 #include "settings.h"
 #include "mywindow.h"

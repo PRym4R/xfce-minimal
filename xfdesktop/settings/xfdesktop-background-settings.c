@@ -1652,23 +1652,6 @@ is_our_window(XfdesktopBackgroundSettings *background_settings, XfwWindow *windo
         matches = cur_win == window_xid;
     } else
 #endif  /* ENABLE_X11 */
-#ifdef ENABLE_WAYLAND
-    if (xfw_windowing_get() == XFW_WINDOWING_WAYLAND) {
-        GtkWindow *toplevel_win = GTK_WINDOW(toplevel);
-        const gchar *window_name = xfw_window_get_name(window);
-        const gchar *toplevel_name = gtk_window_get_title(toplevel_win);
-
-        g_message("No good way to match a GdkWindow and XfwWindow for Wayland; guessing");
-
-        if (window_name != NULL && g_strcmp0(window_name, toplevel_name) == 0
-            && gtk_window_is_maximized(toplevel_win) == xfw_window_is_maximized(window)
-            && ((gdk_window_get_state(gtk_widget_get_window(toplevel)) & GDK_WINDOW_STATE_FULLSCREEN) != 0) == xfw_window_is_fullscreen(window))
-        {
-            matches = TRUE;
-        }
-        // TODO: check window geometry?
-    } else
-#endif  /* ENABLE_WAYLAND */
     {
         g_assert_not_reached();
     }

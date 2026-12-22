@@ -33,7 +33,6 @@
 #include <gdk/gdkx.h>
 #include <gtk/gtk.h>
 
-#include "compositor.h"
 #include "client.h"
 #include "focus.h"
 #include "frame.h"
@@ -60,8 +59,8 @@
 
 #define TILE_DISTANCE 10
 #define BORDER_TILE_LENGTH_RELATIVE 5
-#define use_xor_move(screen_info) (screen_info->params->box_move && !compositorIsActive (screen_info))
-#define use_xor_resize(screen_info) (screen_info->params->box_resize && !compositorIsActive (screen_info))
+#define use_xor_move(screen_info) (screen_info->params->box_move)
+#define use_xor_resize(screen_info) (screen_info->params->box_resize)
 
 typedef struct _MoveResizeData MoveResizeData;
 struct _MoveResizeData
@@ -1212,25 +1211,12 @@ clientMove (Client * c, XfwmEventButton *event)
         return;
     }
 
-    if (screen_info->params->box_move && compositorIsActive (screen_info))
-    {
-        passdata.wireframe = wireframeCreate (c);
-    }
-
     passdata.poswin = NULL;
 #ifdef SHOW_POSITION
     passdata.poswin = poswinCreate(screen_info->gscr);
     poswinSetPosition (passdata.poswin, c);
     poswinShow (passdata.poswin);
 #endif /* SHOW_POSITION */
-
-    /* Set window translucent while moving */
-    if ((screen_info->params->move_opacity < 100) &&
-        !(screen_info->params->box_move) &&
-        !FLAG_TEST (c->xfwm_flags, XFWM_FLAG_OPACITY_LOCKED))
-    {
-        clientSetOpacity (c, c->opacity, OPACITY_MOVE, OPACITY_MOVE);
-    }
 
     /*
      * Need to remove the sidewalk windows while moving otherwise
@@ -1259,7 +1245,6 @@ clientMove (Client * c, XfwmEventButton *event)
     }
 
     /* Set window opacity to its original value */
-    clientSetOpacity (c, c->opacity, OPACITY_MOVE, 0);
 
     clientSetNetState (c);
 
@@ -1767,11 +1752,6 @@ clientResize (Client * c, int handle, XfwmEventButton *event)
         return;
     }
 
-    if (screen_info->params->box_resize && compositorIsActive (screen_info))
-    {
-        passdata.wireframe = wireframeCreate (c);
-    }
-
     passdata.poswin = NULL;
 #ifndef SHOW_POSITION
     scale = gdk_window_get_scale_factor (myScreenGetGdkWindow (screen_info));
@@ -1781,14 +1761,6 @@ clientResize (Client * c, int handle, XfwmEventButton *event)
         passdata.poswin = poswinCreate(screen_info->gscr);
         poswinSetPosition (passdata.poswin, c);
         poswinShow (passdata.poswin);
-    }
-
-    /* Set window translucent while resizing */
-    if ((screen_info->params->resize_opacity < 100) &&
-        !(screen_info->params->box_resize) &&
-        !FLAG_TEST (c->xfwm_flags, XFWM_FLAG_OPACITY_LOCKED))
-    {
-        clientSetOpacity (c, c->opacity, OPACITY_RESIZE, OPACITY_RESIZE);
     }
 
     /* Clear any previously saved pos flag from screen resize */
@@ -1812,7 +1784,6 @@ clientResize (Client * c, int handle, XfwmEventButton *event)
     }
 
     /* Set window opacity to its original value */
-    clientSetOpacity (c, c->opacity, OPACITY_RESIZE, 0);
 
     if ((w_orig != c->width) || (h_orig != c->height))
     {

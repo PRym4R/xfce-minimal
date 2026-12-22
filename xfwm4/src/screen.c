@@ -42,7 +42,6 @@
 
 #include <common/xfwm-common.h>
 
-#include "compositor.h"
 #include "display.h"
 #include "screen.h"
 #include "misc.h"
@@ -344,7 +343,6 @@ myScreenClose (ScreenInfo *screen_info)
     display_info = screen_info->display_info;
 
     clientUnframeAll (screen_info);
-    compositorUnmanageScreen (screen_info);
     closeSettings (screen_info);
 
     if (screen_info->workspace_names)

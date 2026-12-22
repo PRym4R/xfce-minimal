@@ -252,14 +252,6 @@ window_menu_plugin_init (WindowMenuPlugin *plugin)
   plugin->button_style = BUTTON_STYLE_ICON;
   plugin->workspace_actions = FALSE;
   plugin->window_workspace_available = TRUE;
-#ifdef ENABLE_WAYLAND
-  if (WINDOWING_IS_WAYLAND ())
-    {
-      plugin->window_workspace_available = gdk_wayland_display_query_registry (
-        gdk_display_get_default (),
-        "xfce_foreign_toplevel_manager_private_v1");
-    }
-#endif
   plugin->workspace_names = plugin->window_workspace_available;
   plugin->urgentcy_notification = TRUE;
   plugin->all_workspaces = plugin->window_workspace_available;

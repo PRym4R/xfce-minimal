@@ -31,7 +31,6 @@
 #include <xfconf/xfconf.h>
 #include <libxfce4kbd-private/xfce-shortcuts-provider.h>
 
-#include "compositor.h"
 #include "screen.h"
 #include "hints.h"
 #include "parserc.h"
@@ -923,12 +922,6 @@ loadSettings (ScreenInfo *screen_info)
         workspaceSetCount (screen_info, (guint) MAX (getIntValue ("workspace_count", rc), 1));
     }
 
-    value = getStringValue ("vblank_mode", rc);
-    if (value)
-    {
-        compositorSetVblankMode (screen_info, compositorParseVblankMode (value));
-    }
-
     freeRc (rc);
     return TRUE;
 }
@@ -1028,10 +1021,6 @@ reloadScreenSettings (ScreenInfo *screen_info, int mask)
     if (mask)
     {
         clientUpdateAllFrames (screen_info, mask);
-        if (mask & UPDATE_FRAME)
-        {
-            compositorRebuildScreen (screen_info);
-        }
     }
 
     return TRUE;
@@ -1231,7 +1220,6 @@ cb_xfwm4_channel_property_changed(XfconfChannel *channel, const gchar *property_
                 {
                     screen_info->params->inactive_opacity = CLAMP (g_value_get_int(value), 0, 100);
                     reloadScreenSettings (screen_info, UPDATE_FRAME);
-                    clientUpdateAllOpacity (screen_info);
                 }
                 else if (!strcmp (name, "move_opacity"))
                 {
@@ -1437,8 +1425,6 @@ cb_xfwm4_channel_property_changed(XfconfChannel *channel, const gchar *property_
                 else if (!strcmp (name, "use_compositing"))
                 {
                     screen_info->params->use_compositing = g_value_get_boolean (value);
-                    compositorActivateScreen (screen_info,
-                                              screen_info->params->use_compositing);
                 }
                 else if (!strcmp (name, "wrap_layout"))
                 {

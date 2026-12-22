@@ -28,11 +28,7 @@
 #include <gtk/gtkx.h>
 #endif
 
-#ifdef HAVE_GTK_LAYER_SHELL
-#include <gtk-layer-shell.h>
-#else
 #define gtk_layer_is_supported() FALSE
-#endif
 
 #include <libxfce4ui/libxfce4ui.h>
 #include <libxfce4util/libxfce4util.h>
@@ -2566,15 +2562,6 @@ xfce_panel_plugin_arrow_type (XfcePanelPlugin *plugin)
       gdk_monitor_get_geometry (monitor, &geometry);
 
       /* get the plugin root origin */
-#ifdef HAVE_GTK_LAYER_SHELL
-      if (gtk_layer_is_supported ())
-        {
-          GtkWindow *toplevel = GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (plugin)));
-          x = geometry.x + gtk_layer_get_margin (toplevel, GTK_LAYER_SHELL_EDGE_LEFT);
-          y = geometry.y + gtk_layer_get_margin (toplevel, GTK_LAYER_SHELL_EDGE_TOP);
-        }
-      else
-#endif
         gdk_window_get_root_origin (window, &x, &y);
 
       /* detect arrow type */
@@ -2650,17 +2637,6 @@ xfce_panel_plugin_position_widget (XfcePanelPlugin *plugin,
 
   /* get the root position of the attach widget */
   toplevel = GTK_WINDOW (gtk_widget_get_toplevel (attach_widget));
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      monitor = gdk_display_get_monitor_at_window (gdk_display_get_default (),
-                                                   gtk_widget_get_window (GTK_WIDGET (toplevel)));
-      gdk_monitor_get_geometry (monitor, &geometry);
-      *x = geometry.x + gtk_layer_get_margin (toplevel, GTK_LAYER_SHELL_EDGE_LEFT);
-      *y = geometry.y + gtk_layer_get_margin (toplevel, GTK_LAYER_SHELL_EDGE_TOP);
-    }
-  else
-#endif
     gtk_window_get_position (toplevel, x, y);
 
 #ifdef ENABLE_X11
@@ -2799,20 +2775,6 @@ xfce_panel_plugin_popup_menu_reposition (gpointer data)
 
 
 
-#ifdef HAVE_GTK_LAYER_SHELL
-static void
-popup_menu_when_panel_is_visible (GtkWidget *toplevel,
-                                  GtkMenu *menu)
-{
-  GtkWidget *widget = g_object_get_data (G_OBJECT (menu), "menu-widget");
-  GdkGravity widget_anchor = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (menu), "widget-anchor"));
-  GdkGravity menu_anchor = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (menu), "menu-anchor"));
-  GdkEvent *event = g_object_get_data (G_OBJECT (menu), "menu-event");
-
-  g_signal_handlers_disconnect_by_func (toplevel, popup_menu_when_panel_is_visible, menu);
-  gtk_menu_popup_at_widget (menu, widget, widget_anchor, menu_anchor, event);
-}
-#endif
 
 
 
@@ -2890,19 +2852,6 @@ xfce_panel_plugin_popup_menu (XfcePanelPlugin *plugin,
   /* pop up the menu */
   if (popup_at_widget)
     {
-#ifdef HAVE_GTK_LAYER_SHELL
-      /* when the panel is autohidden on wayland, it may not be visible yet */
-      GtkWidget *toplevel = gtk_widget_get_toplevel (GTK_WIDGET (plugin));
-      if (gtk_layer_is_supported () && !gtk_widget_is_visible (toplevel))
-        {
-          g_object_set_data (G_OBJECT (menu), "menu-widget", widget);
-          g_object_set_data (G_OBJECT (menu), "widget-anchor", GINT_TO_POINTER (widget_anchor));
-          g_object_set_data (G_OBJECT (menu), "menu-anchor", GINT_TO_POINTER (menu_anchor));
-          g_object_set_data_full (G_OBJECT (menu), "menu-event", gdk_event_copy (trigger_event), (GDestroyNotify) gdk_event_free);
-          g_signal_connect (toplevel, "show", G_CALLBACK (popup_menu_when_panel_is_visible), menu);
-        }
-      else
-#endif
         {
           /* since we requested a panel lock, queue a menu repositioning in case the panel is hidden */
           guint id = GPOINTER_TO_UINT (g_object_get_data (G_OBJECT (menu), "menu-reposition-id"));
@@ -3023,19 +2972,6 @@ xfce_panel_plugin_popup_window_reposition (gpointer data)
   gint x, y;
 
   xfce_panel_plugin_position_widget (data, GTK_WIDGET (window), widget, &x, &y);
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      GdkRectangle geom;
-      GtkRequisition req;
-
-      gdk_monitor_get_geometry (gtk_layer_get_monitor (window), &geom);
-      gtk_widget_get_preferred_size (GTK_WIDGET (window), &req, NULL);
-      gtk_layer_set_margin (window, GTK_LAYER_SHELL_EDGE_LEFT, x - geom.x);
-      gtk_layer_set_margin (window, GTK_LAYER_SHELL_EDGE_TOP, y - geom.y);
-    }
-  else
-#endif
     gtk_window_move (window, x, y);
 
   g_object_set_data (data, "window-reposition-id", GUINT_TO_POINTER (0));
@@ -3093,33 +3029,6 @@ xfce_panel_plugin_popup_window (XfcePanelPlugin *plugin,
   gtk_window_set_keep_above (window, TRUE);
   gtk_window_stick (window);
 
-#ifdef HAVE_GTK_LAYER_SHELL
-  if (gtk_layer_is_supported ())
-    {
-      GdkMonitor *monitor;
-
-      if (!gtk_layer_is_layer_window (window))
-        gtk_layer_init_for_window (window);
-
-      monitor = gdk_display_get_monitor_at_window (gdk_display_get_default (),
-                                                   gtk_widget_get_window (GTK_WIDGET (plugin)));
-      gtk_layer_set_monitor (window, monitor);
-      gtk_layer_set_exclusive_zone (window, -1);
-      gtk_layer_set_namespace (window, "xfce4-panel");
-      gtk_layer_set_anchor (window, GTK_LAYER_SHELL_EDGE_TOP, TRUE);
-      gtk_layer_set_anchor (window, GTK_LAYER_SHELL_EDGE_BOTTOM, FALSE);
-      gtk_layer_set_anchor (window, GTK_LAYER_SHELL_EDGE_LEFT, TRUE);
-      gtk_layer_set_anchor (window, GTK_LAYER_SHELL_EDGE_RIGHT, FALSE);
-      gtk_layer_set_keyboard_mode (GTK_WINDOW (window), GTK_LAYER_SHELL_KEYBOARD_MODE_ON_DEMAND);
-
-      /* necessary to gain keyboard focus in general since external plugins are on overlay */
-      gtk_layer_set_layer (GTK_WINDOW (window), GTK_LAYER_SHELL_LAYER_OVERLAY);
-
-      /* still useful, even we were in exlusive mode above, for example during an Alt-TAB */
-      g_signal_connect (window, "notify::has-toplevel-focus",
-                        G_CALLBACK (xfce_panel_plugin_popup_window_has_toplevel_focus), plugin);
-    }
-#endif
 
   g_signal_connect (window, "hide",
                     G_CALLBACK (xfce_panel_plugin_popup_window_hide), plugin);

@@ -28,14 +28,12 @@ dependency_versions = {
   'libxi': '>= 1.8.1',
   'libxres': '>= 1.2.1',
   'libxext': '>= 1.3.4',
-  'libepoxy': '>= 1.5.10',
   'libstartup': '>= 0.12',
   'libxrender': '>= 0.9.10',
   'libxcomposite': '>= 0.4.5',
   'libxdamage': '>= 1.1.6',
   'libxfixes': '>= 6.0.0',
   'libxrandr': '>= 1.5.2',
-  'libxpresent': '>= 1.0.0',
   'presentproto': '>= 1.3',
 }
 
@@ -71,10 +69,6 @@ if enable_x11
   endif
   libxshape = dependency('xext', version: dependency_versions['libxext'], required: true)
 
-  # Lean build: compositor/xpresent/epoxy removed (N3710 target)
-  libepoxy = dependency('', required: false)
-  xpresent_deps = []
-  compositor_deps = []
 
   libstartup = dependency('libstartup-notification-1.0', version: dependency_versions['libstartup'], required: get_option('startup-notification'))
   if libstartup.found()

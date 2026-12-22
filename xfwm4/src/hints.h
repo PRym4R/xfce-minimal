@@ -33,7 +33,6 @@
 #include <glib.h>
 #include <gdk/gdk.h>
 
-#include "compositor.h"
 #include "display.h"
 
 #define MWM_HINTS_ELEMENTS                      3L

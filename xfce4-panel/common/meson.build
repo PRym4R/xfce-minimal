@@ -22,7 +22,6 @@ libpanel_common = static_library(
     libxfce4ui,
     libxfce4windowing,
     xfconf,
-    wayland_deps,
   ],
   install: false,
 )

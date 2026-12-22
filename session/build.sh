@@ -37,7 +37,7 @@ build() {
   refresh_pc
 }
 build libxfce4windowing-4.20.7 -Dwayland=disabled -Dintrospection=false -Dvala=disabled -Dgtk-doc=false
-build xfwm4 -Dcompositor=disabled -Dxpresent=disabled -Depoxy=disabled -Dxsync=disabled -Dstartup-notification=disabled -Dxres=disabled -Dposwin=false -Dxi2=disabled
-build xfce4-panel -Dwayland=disabled -Dgtk-layer-shell=disabled -Dintrospection=false -Dvala=disabled -Dgtk-doc=false -Ddbusmenu=auto
-build xfdesktop -Dwayland=disabled -Ddesktop-icons=false -Dfile-icons=false -Dthunarx=disabled -Dnotifications=disabled -Dvideo-backdrop=false -Dtests=false
+build xfwm4 -Dxsync=disabled -Dstartup-notification=disabled -Dxres=disabled -Dposwin=false -Dxi2=disabled
+build xfce4-panel -Dintrospection=false -Dvala=disabled -Dgtk-doc=false -Ddbusmenu=auto
+build xfdesktop -Ddesktop-icons=false -Dfile-icons=false -Dthunarx=disabled -Dnotifications=disabled -Dvideo-backdrop=false -Dtests=false
 bash "$src/session/package.sh" "$DESTDIR" "$out"

@@ -26,12 +26,6 @@
 #else
 #define WINDOWING_IS_X11() FALSE
 #endif
-#ifdef ENABLE_WAYLAND
-#include <gdk/gdkwayland.h>
-#define WINDOWING_IS_WAYLAND() GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ())
-#else
-#define WINDOWING_IS_WAYLAND() FALSE
-#endif
 
 /* support macros for debugging (improved macro for better position indication) */
 #define panel_assert(expr) g_assert (expr)

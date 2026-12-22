@@ -223,16 +223,6 @@ panel_utils_destroy_later (GtkWidget *widget)
 void
 panel_utils_wl_surface_commit (GtkWidget *widget)
 {
-#ifdef ENABLE_WAYLAND
-  GdkWindow *window = gtk_widget_get_window (widget);
-  if (window != NULL)
-    {
-      /* yes, it can be null when the window is not */
-      struct wl_surface *wl_surface = gdk_wayland_window_get_wl_surface (window);
-      if (wl_surface != NULL)
-        wl_surface_commit (wl_surface);
-    }
-#endif
 }
 
 

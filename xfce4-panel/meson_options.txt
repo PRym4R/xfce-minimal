@@ -34,20 +34,6 @@ option(
 )
 
 option(
-  'wayland',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Support for the Wayland windowing system',
-)
-
-option(
-  'gtk-layer-shell',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Gtk Layer Shell support (Wayland only)',
-)
-
-option(
   'dbusmenu',
   type: 'feature',
   value: 'auto',
