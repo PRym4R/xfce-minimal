@@ -33,8 +33,8 @@ while (( SECONDS < 60 )); do
   sleep 0.2
 done
 test "$ready" = 1
-sleep 15
-for exe in xfwm4 xfce4-panel xfdesktop xfsettingsd xfce4-session; do
+sleep 3
+for exe in xfwm4 xfce4-panel xfdesktop xfsettingsd mini-session; do
   pid=$(pgrep -u "$UID" -nx "$exe")
   path=$(readlink "/proc/$pid/exe")
   echo "$exe $path"

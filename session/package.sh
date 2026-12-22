@@ -8,7 +8,9 @@ test -x "$prefix/bin/xfdesktop"
 install -Dm755 "$here/start-session" "$prefix/start-session"
 desktop-file-validate "$here/xfce-minimal.desktop"
 install -Dm644 "$here/xfce-minimal.desktop" "$root/usr/share/xsessions/xfce-minimal.desktop"
-install -Dm644 "$here/xfce4-session.xml" "$prefix/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml"
+cc -Os -Wall -s "$here/mini-session.c" -o "$prefix/bin/mini-session" $(pkg-config --cflags --libs gtk+-3.0 gio-unix-2.0)
+desktop-file-validate "$here/mini-logout.desktop"
+install -Dm644 "$here/mini-logout.desktop" "$prefix/share/applications/mini-logout.desktop"
 for component in xfwm4 xfce4-panel xfdesktop; do
   install -Dm644 "$here/../$component/COPYING" "$root/usr/share/doc/xfce-minimal/$component.COPYING"
 done
@@ -18,12 +20,12 @@ done
 mkdir -p "$root/DEBIAN"
 cat > "$root/DEBIAN/control" <<EOF
 Package: xfce-minimal
-Version: 0.1.0~alpha2
+Version: 0.1.0~alpha3
 Architecture: $(dpkg --print-architecture)
 Maintainer: Xfce Minimal local build <builder@localhost.invalid>
 Section: x11
 Priority: optional
-Depends: xfce4-session, xfce4-settings, xfconf, dbus-daemon, libgtk-3-0t64, libxfce4util7, libwnck-3-0, libgarcon-1-0, libgarcon-gtk3-1-0, libdbusmenu-gtk3-4, libdisplay-info2, librsvg2-common, adwaita-icon-theme, libxrandr2, libxinerama1, libxrender1, libxext6, libx11-6, libyaml-0-2
+Depends: libglib2.0-bin, xfce4-settings, xfconf, dbus-daemon, libgtk-3-0t64, libxfce4util7, libwnck-3-0, libgarcon-1-0, libgarcon-gtk3-1-0, libdbusmenu-gtk3-4, libdisplay-info2, librsvg2-common, adwaita-icon-theme, libxrandr2, libxinerama1, libxrender1, libxext6, libx11-6, libyaml-0-2
 Recommends: xfce4-terminal, xfce4-screensaver
 Description: Independent minimal Xfce derivative for X11
  Separate login session with an in-process panel and backdrop-only desktop.

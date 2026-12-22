@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Log Out of Xfce Minimal
+Name[ru]=Выйти из Xfce Minimal
+Type=Application
+Icon=system-log-out
+Categories=System;
+Exec=gdbus call --session --dest org.xfce.SessionManager --object-path /org/xfce/SessionManager --method org.xfce.Session.Manager.Logout true false

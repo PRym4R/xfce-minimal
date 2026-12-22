@@ -1,6 +1,10 @@
 # Xfce Minimal for Debian 13 (amd64)
 
-This experimental X11 session uses the distribution's Xfce session manager and settings daemon. The window manager, panel, backdrop manager and two supporting libraries are installed in /opt/xfce-minimal. A login entry is installed in /usr/share/xsessions. The package does not replace the stock Xfce session or select a default session.
+This experimental X11 session uses mini-session and the distribution's xfsettingsd. The window manager, panel, backdrop manager and two supporting libraries are installed in /opt/xfce-minimal. A login entry is installed in /usr/share/xsessions. The package does not replace the stock Xfce session or select a default session.
+
+## Alpha 3 limitations
+
+mini-session starts the window manager, settings daemon, desktop and panel concurrently, plus xfce4-screensaver if installed. Verify locking before relying on it. There is no general XDG autostart, session restore, automatic crash recovery, or panel power management. Save work before logging out. Use the panel logout action or search for Log Out of Xfce Minimal in the applications menu. A window manager exit ends the session.
 
 ## Install and remove
 
