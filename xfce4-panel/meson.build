@@ -273,4 +273,3 @@ subdir('plugins' / 'systray')
 subdir('plugins' / 'tasklist')
 subdir('plugins' / 'windowmenu')
 subdir('po')
-# subdir('wrapper')  # lean build: no external wrapper process

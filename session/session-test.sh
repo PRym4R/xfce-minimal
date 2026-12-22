@@ -38,6 +38,7 @@ for exe in xfwm4 xfce4-panel xfdesktop xfsettingsd mini-session; do
   pid=$(pgrep -u "$UID" -nx "$exe")
   path=$(readlink "/proc/$pid/exe")
   echo "$exe $path"
+  if [[ $exe == xfce4-panel ]]; then grep ^Pss: /proc/$pid/smaps_rollup; fi
   case "$exe" in xfwm4|xfce4-panel|xfdesktop) test "$path" = "/opt/xfce-minimal/bin/$exe";; esac
 done
 export DBUS_SESSION_BUS_ADDRESS=$(tr "\0" "\n" < /proc/$pid/environ | sed -n "s/^DBUS_SESSION_BUS_ADDRESS=//p")

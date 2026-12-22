@@ -2,6 +2,17 @@
 
 This experimental X11 session uses mini-session and the distribution's xfsettingsd. The window manager, panel, backdrop manager and two supporting libraries are installed in /opt/xfce-minimal. A login entry is installed in /usr/share/xsessions. The package does not replace the stock Xfce session or select a default session.
 
+## Alpha 4 panel
+
+New profiles use one panel with six items. Existing layouts are preserved. To try the defaults, log out of Xfce Minimal and run this as your own user from a text console with the same base XDG config directory.
+
+    panel="${XDG_CONFIG_HOME:-$HOME/.config}/xfce-minimal/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+    mv -n -- "$panel" "$panel.before-alpha4"
+
+The command skips an existing backup. Log back in. To restore the old layout, log out again, repeat the variable assignment and run
+
+    mv -i -- "$panel.before-alpha4" "$panel"
+
 ## Alpha 3 limitations
 
 mini-session starts the window manager, settings daemon, desktop and panel concurrently, plus xfce4-screensaver if installed. Verify locking before relying on it. There is no general XDG autostart, session restore, automatic crash recovery, or panel power management. Save work before logging out. Use the panel logout action or search for Log Out of Xfce Minimal in the applications menu. A window manager exit ends the session.
