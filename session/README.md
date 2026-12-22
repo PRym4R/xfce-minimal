@@ -31,7 +31,11 @@ The script checks both source archives against the hashes used for this build. I
 
 ## Session test
 
-Use a dedicated test account with no other graphical session. Install xvfb and xauth and run `bash session/session-test.sh` after installing the package. This reads the installed desktop entry, opens a virtual X display and logs out of the test session. The startup check does not test a graphical greeter.
+Use a dedicated test account with no other graphical session. Install xvfb, xauth and x11-utils and run `bash session/session-test.sh` after installing the package. This reads the installed desktop entry, opens a virtual X display and logs out of the test session. The startup check does not test a graphical greeter.
+
+## Alpha 2 startup
+
+The panel and desktop share priority 25 so the session manager can launch both after xfsettingsd. In one Debian 13 QEMU/Xvfb run per version, the interval between detecting the panel and desktop processes fell from about 8 seconds to under 0.2 seconds. The test polls every 0.2 seconds. The backdrop timestamp records publication of the X11 root property, which can include a fallback background. It does not verify the image on a physical screen. Logout passed after the startup wait.
 
 ## Alpha 1 test results
 

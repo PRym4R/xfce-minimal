@@ -8,13 +8,31 @@ entry=/usr/share/xsessions/xfce-minimal.desktop
 desktop-file-validate "$entry"
 start=$(sed -n "s/^Exec=//p" "$entry")
 test "$start" = /opt/xfce-minimal/start-session
+begin=$EPOCHREALTIME
 "$start" >minimal-session.log 2>&1 &
 child=$!
-for i in $(seq 1 45); do
-  if pgrep -u "$UID" -x xfdesktop >/dev/null; then break; fi
+seen_panel=0
+seen_desktop=0
+ready=0
+SECONDS=0
+while (( SECONDS < 60 )); do
   kill -0 "$child"
-  sleep 1
+  if (( !seen_panel )) && pgrep -u "$UID" -x xfce4-panel >/dev/null; then
+    seen_panel=1
+    echo "panel $EPOCHREALTIME (start $begin)"
+  fi
+  if (( !seen_desktop )) && pgrep -u "$UID" -x xfdesktop >/dev/null; then
+    seen_desktop=1
+    echo "desktop $EPOCHREALTIME (start $begin)"
+  fi
+  if (( seen_desktop )) && xprop -root _XROOTPMAP_ID | grep -q "_XROOTPMAP_ID(PIXMAP)"; then
+    ready=1
+    echo "backdrop $EPOCHREALTIME (start $begin)"
+    break
+  fi
+  sleep 0.2
 done
+test "$ready" = 1
 sleep 15
 for exe in xfwm4 xfce4-panel xfdesktop xfsettingsd xfce4-session; do
   pid=$(pgrep -u "$UID" -nx "$exe")
