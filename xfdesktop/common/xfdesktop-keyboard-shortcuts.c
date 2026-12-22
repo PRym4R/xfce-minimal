@@ -78,58 +78,6 @@ static XfceGtkActionEntry desktop_entries[] = {
     ENTRY(XFCE_DESKTOP_ACTION_NEXT_BACKGROUND, "<Actions>/XfceDesktop/next-background", "", N_("Cycle Next Background")),
 };
 
-#ifdef ENABLE_DESKTOP_ICONS
-
-static XfceGtkActionEntry icon_view_entries[] = {
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_ACTIVATE, "<Actions>/XfdesktopIconView/activate", "space", N_("_Activate Icon")),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_ACTIVATE_ALT_1, "<Actions>/XfdesktopIconView/activate-2", "KP_Space", NULL),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_ACTIVATE_ALT_2, "<Actions>/XfdesktopIconView/activate-3", "Return", NULL),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_ACTIVATE_ALT_3, "<Actions>/XfdesktopIconView/activate-4", "ISO_Enter", NULL),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_ACTIVATE_ALT_4, "<Actions>/XfdesktopIconView/activate-5", "KP_Enter", NULL),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_TOGGLE_CURSOR, "<Actions>/XfdesktopIconView/toggle-cursor", "<Primary>space", N_("_Toggle Cursor Icon")),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_TOGGLE_CURSOR_ALT_1, "<Actions>/XfdesktopIconView/toggle-cursor-2", "<Primary>KP_Space", NULL),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_SELECT_ALL, "<Actions>/XfdesktopIconView/select-all", "<Primary>a", N_("Select _All")),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_UNSELECT_ALL, "<Actions>/XfdesktopIconView/unselect-all", "Escape", N_("U_nselect All")),
-    ENTRY(XFDESKTOP_ICON_VIEW_ACTION_ARRANGE_ICONS, "<Actions>/XfdesktopIconView/arrange-icons", "", N_("A_rrange Icons")),
-};
-
-static XfceGtkActionEntry window_icon_manager_entries[] = {
-    ENTRY(XFDESKTOP_WINDOW_ICON_MANAGER_ACTION_UNMINIMIZE, "<Actions>/XfdesktopWindowIconManager/unminimize", "<Primary>O", N_("Un_minimize Window")),
-    ENTRY(XFDESKTOP_WINDOW_ICON_MANAGER_ACTION_CLOSE, "<Actions>/XfdesktopWindowIconManager/close", "<Primary>C", N_("_Close Window")),
-};
-
-#ifdef ENABLE_FILE_ICONS
-static XfceGtkActionEntry file_icon_manager_entries[] = {
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_CREATE_FOLDER, "<Actions>/XfdesktopFileIconManager/create-folder", "<Primary><Shift>n", N_("Create _Folder")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_CREATE_DOCUMENT, "<Actions>/XfdesktopFileIconManager/create-document", "", N_("Create _Document")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_OPEN, "<Actions>/XfdesktopFileIconManager/open", "<Primary>o", N_("_Open")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_OPEN_WITH_OTHER, "<Actions>/XfdesktopFileIconManager/open-with-other", "", N_("Ope_n With Other Application")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_OPEN_FILESYSTEM, "<Actions>/XfdesktopFileIconManager/open-filesystem", "", N_("Open _Filesystem")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_OPEN_HOME, "<Actions>/XfdesktopFileIconManager/open-home", "<Alt>Home", N_("Open _Home")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_OPEN_TRASH, "<Actions>/XfdesktopFileIconManager/open-trash", "", N_("Open _Trash")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_RENAME, "<Actions>/XfdesktopFileIconManager/rename", "F2", N_("_Rename")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_CUT, "<Actions>/XfdesktopFileIconManager/cut", "<Primary>x", N_("Cu_t")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_CUT_ALT_1, "<Actions>/XfdesktopFileIconManager/cut-2", "", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_COPY, "<Actions>/XfdesktopFileIconManager/copy", "<Primary>c", N_("_Copy")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_COPY_ALT_1, "<Actions>/XfdesktopFileIconManager/copy-2", "<Primary>Insert", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_PASTE, "<Actions>/XfdesktopFileIconManager/paste", "<Primary>v", N_("_Paste")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_PASTE_ALT_1, "<Actions>/XfdesktopFileIconManager/paste-2", "<Shift>Insert", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_PASTE_INTO_FOLDER, "<Actions>/XfdesktopFileIconManager/paste-into-folder", "", N_("Paste _Into Folder")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_TRASH, "<Actions>/XfdesktopFileIconManager/trash", "Delete", N_("Mo_ve to Trash")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_TRASH_ALT_1, "<Actions>/XfdesktopFileIconManager/trash-2", "KP_Delete", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_TRASH_ALT_2, "<Actions>/XfdesktopFileIconManager/trash-3", "", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_EMPTY_TRASH, "<Actions>/XfdesktopFileIconManager/empty-trash", "", N_("_Empty Trash")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_DELETE, "<Actions>/XfdesktopFileIconManager/delete", "<Shift>Delete", N_("_Delete")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_DELETE_ALT_1, "<Actions>/XfdesktopFileIconManager/delete-2", "<Shift>KP_Delete", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_DELETE_ALT_2, "<Actions>/XfdesktopFileIconManager/delete-3", "", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_TOGGLE_SHOW_HIDDEN, "<Actions>/XfdesktopFileIconManager/toggle-show-hidden", "<Primary>h", N_("Show _Hidden Files")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_PROPERTIES, "<Actions>/XfdesktopFileIconManager/properties", "<Alt>Return", N_("_Properties")),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_PROPERTIES_ALT_1, "<Actions>/XfdesktopFileIconManager/properties-2", "<Alt>ISO_Enter", NULL),
-    ENTRY(XFDESKTOP_FILE_ICON_MANAGER_ACTION_PROPERTIES_ALT_2, "<Actions>/XfdesktopFileIconManager/properties-3", "<Alt>KP_Enter", NULL),
-};
-#endif /* ENABLE_FILE_ICONS */
-
-#endif /* ENABLE_DESKTOP_ICONS */
 
 G_GNUC_NORETURN static void
 dummy_callback(void) {
@@ -306,14 +254,3 @@ xfdesktop_keyboard_shortcuts_shutdown(void) {
 }
 
 DEFINE_ACTIONS_INIT_GETTER(desktop)
-
-#ifdef ENABLE_DESKTOP_ICONS
-
-DEFINE_ACTIONS_INIT_GETTER(icon_view)
-DEFINE_ACTIONS_INIT_GETTER(window_icon_manager)
-
-#ifdef ENABLE_FILE_ICONS
-DEFINE_ACTIONS_INIT_GETTER(file_icon_manager)
-#endif /* ENABLE_FILE_ICONS */
-
-#endif /* ENABLE_DESKTOP_ICONS */

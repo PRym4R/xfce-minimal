@@ -20,12 +20,12 @@ done
 mkdir -p "$root/DEBIAN"
 cat > "$root/DEBIAN/control" <<EOF
 Package: xfce-minimal
-Version: 0.1.0~alpha5
+Version: 0.1.0~alpha6
 Architecture: $(dpkg --print-architecture)
 Maintainer: Xfce Minimal local build <builder@localhost.invalid>
 Section: x11
 Priority: optional
-Depends: libglib2.0-bin, xfce4-settings, xfconf, dbus-daemon, libgtk-3-0t64, libxfce4util7, libwnck-3-0, libgarcon-1-0, libgarcon-gtk3-1-0, libdbusmenu-gtk3-4, libdisplay-info2, librsvg2-common, adwaita-icon-theme, libxrandr2, libxinerama1, libxrender1, libxext6, libx11-6, libyaml-0-2
+Depends: libglib2.0-bin, xfce4-settings, xfconf, dbus-daemon, libgtk-3-0t64, libxfce4util7, libwnck-3-0, libgarcon-1-0, libgarcon-gtk3-1-0, libdbusmenu-gtk3-4, libdisplay-info2, librsvg2-common, adwaita-icon-theme, libxrandr2, libxinerama1, libxrender1, libxext6, libx11-6
 Recommends: xfce4-terminal, xfce4-screensaver
 Description: Independent minimal Xfce derivative for X11
  Separate login session with an in-process panel and backdrop-only desktop.

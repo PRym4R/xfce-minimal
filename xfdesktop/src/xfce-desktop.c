@@ -111,9 +111,6 @@ struct _XfceDesktop {
     gboolean is_active;
     gboolean has_pointer;
 
-#ifdef ENABLE_DESKTOP_ICONS
-    gint style_refresh_timer;
-#endif
 
     XfdesktopBackdropMedia *bmedia;
 
@@ -680,9 +677,6 @@ static void
 xfce_desktop_dispose(GObject *object) {
     XfceDesktop *desktop = XFCE_DESKTOP(object);
 
-#ifdef ENABLE_DESKTOP_ICONS
-    g_clear_handle_id(&desktop->style_refresh_timer, g_source_remove);
-#endif
 
 #ifdef ENABLE_VIDEO_BACKDROP
     g_signal_handlers_disconnect_by_data(desktop->xfw_screen, desktop);
@@ -944,57 +938,10 @@ xfce_desktop_focus_in_out_event(GtkWidget *w, GdkEventFocus *event) {
     return ret;
 }
 
-#ifdef ENABLE_DESKTOP_ICONS
-static gboolean
-style_refresh_cb(gpointer user_data)
-{
-    XfceDesktop *desktop = user_data;
-    GList *children;
-
-    TRACE("entering");
-
-    desktop->style_refresh_timer = 0;
-
-    g_return_val_if_fail(XFCE_IS_DESKTOP(desktop), FALSE);
-
-    if(!gtk_widget_get_realized(GTK_WIDGET(desktop)))
-        return FALSE;
-
-    if (desktop->workspaces == NULL) {
-        return FALSE;
-    }
-
-    gtk_widget_queue_draw(GTK_WIDGET(desktop));
-
-    children = gtk_container_get_children(GTK_CONTAINER(desktop));
-    for (GList *l = children; l != NULL; l = l->next) {
-        if (GTK_IS_WIDGET(l->data)) {
-            gtk_widget_reset_style(GTK_WIDGET(l->data));
-        }
-    }
-    g_list_free(children);
-
-    return FALSE;
-}
-#endif
 
 static void
 xfce_desktop_style_updated(GtkWidget *w)
 {
-#ifdef ENABLE_DESKTOP_ICONS
-    XfceDesktop *desktop = XFCE_DESKTOP(w);
-
-    TRACE("entering");
-
-    if (desktop->style_refresh_timer != 0) {
-        g_source_remove(desktop->style_refresh_timer);
-    }
-
-    desktop->style_refresh_timer = g_idle_add_full(G_PRIORITY_LOW,
-                                                         style_refresh_cb,
-                                                         desktop,
-                                                         NULL);
-#endif
 
     GTK_WIDGET_CLASS(xfce_desktop_parent_class)->style_updated(w);
 }

@@ -1,22 +1,3 @@
-xfdesktop_generated_sources = []
-
-dbus_codegen = {
-  'xfdesktop-file-manager-fdo': 'org.freedesktop.',
-  'xfdesktop-file-manager': 'org.xfce.',
-  'xfdesktop-thunar': 'org.xfce.',
-  'xfdesktop-trash': 'org.xfce.',
-}
-
-foreach prefix, interface : dbus_codegen
-  xfdesktop_generated_sources += gnome.gdbus_codegen(
-    '@0@-proxy'.format(prefix),
-    sources: '@0@-dbus.xml'.format(prefix),
-    interface_prefix: interface,
-    namespace: 'Xfdesktop',
-    install_header: false,
-  )
-endforeach
-
 xfdesktop_sources = [
   'main.c',
   'menu.c',
@@ -29,7 +10,6 @@ xfdesktop_sources = [
   'xfdesktop-backdrop-media.c',
 ]
 
-xfdesktop_sources += xfdesktop_generated_sources
 
 if enable_x11
   xfdesktop_sources += 'xfdesktop-x11.c'
@@ -61,7 +41,6 @@ executable(
     libxfce4session_client,
     xfconf,
     desktop_menu_deps,
-    desktop_icons_deps,
     x11_deps,
     libm,
     video_backdrop_deps,

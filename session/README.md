@@ -38,7 +38,7 @@ Settings and caches remain under ~/.config/xfce-minimal and ~/.cache/xfce-minima
 From the repository root on Debian 13, install the prerequisites and run the build as a regular user. The package is written to the current directory.
 
 ```sh
-sudo apt install build-essential meson ninja-build pkgconf gettext git bzip2 curl desktop-file-utils xfce4-dev-tools libgtk-3-dev libglib2.0-dev libxfce4util-dev libxfconf-0-dev libwnck-3-dev libgarcon-1-dev libgarcon-gtk3-1-dev libdbusmenu-gtk3-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libxi-dev libyaml-dev libdisplay-info-dev librsvg2-common libstartup-notification0-dev libxres-dev libxtst-dev libxkbfile-dev libxklavier-dev libnotify-dev libepoxy-dev libxpresent-dev libgirepository1.0-dev
+sudo apt install build-essential meson ninja-build pkgconf gettext git bzip2 curl desktop-file-utils xfce4-dev-tools libgtk-3-dev libglib2.0-dev libxfce4util-dev libxfconf-0-dev libwnck-3-dev libgarcon-1-dev libgarcon-gtk3-1-dev libdbusmenu-gtk3-dev libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev libxi-dev libdisplay-info-dev librsvg2-common libstartup-notification0-dev libxres-dev libxtst-dev libxkbfile-dev libxklavier-dev libnotify-dev libepoxy-dev libxpresent-dev libgirepository1.0-dev
 bash session/build.sh
 ```
 

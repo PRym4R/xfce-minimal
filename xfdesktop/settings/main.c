@@ -196,8 +196,6 @@ main(int argc, char **argv) {
     g_assert(settings->background_settings != NULL);
 
     xfdesktop_menu_settings_init(settings);
-    xfdesktop_icon_settings_init(settings);
-    xfdesktop_file_icon_settings_init(settings);
     xfdesktop_keyboard_shortcut_settings_init(settings);
 
     gtk_main();

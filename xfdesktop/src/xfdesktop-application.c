@@ -56,21 +56,11 @@
 #include "xfdesktop-common.h"
 #include "xfdesktop-backdrop-manager.h"
 
-#ifdef ENABLE_DESKTOP_ICONS
-#include "xfdesktop-icon-view-manager.h"
-#include "xfdesktop-window-icon-manager.h"
-#ifdef ENABLE_FILE_ICONS
-#include "xfdesktop-file-icon-manager.h"
-#endif
-#endif
 
 #ifdef ENABLE_X11
 #include "xfdesktop-x11.h"
 #endif
 
-#ifdef HAVE_LIBNOTIFY
-#include "xfdesktop-notify.h"
-#endif
 
 #include "xfdesktop-application.h"
 
@@ -204,9 +194,6 @@ struct _XfdesktopApplication
 #endif
 
     XfceDesktopIconStyle icon_style;
-#ifdef ENABLE_DESKTOP_ICONS
-    XfdesktopIconViewManager *icon_view_manager;
-#endif
 
     GtkMenu *active_root_menu;
 };
@@ -284,9 +271,6 @@ xfdesktop_application_init(XfdesktopApplication *app)
         { OPTION_NEXT, 'N', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, NULL, N_("Advance to the next wallpaper on the current workspace"), NULL },
         { OPTION_MENU, 'M', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, NULL, N_("Pop up the menu (at the current mouse position)"), NULL },
         { OPTION_WINDOWLIST, 'W', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, NULL, N_("Pop up the window list (at the current mouse position)"), NULL },
-#ifdef ENABLE_FILE_ICONS
-        { OPTION_ARRANGE, 'A', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, NULL, N_("Automatically arrange all the icons on the desktop"), NULL },
-#endif
         { OPTION_ENABLE_DEBUG, 'e', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, NULL, N_("Enable debug messages"), NULL },
         { OPTION_DISABLE_DEBUG, 'd', G_OPTION_FLAG_IN_MAIN, G_OPTION_ARG_NONE, NULL, N_("Disable debug messages"), NULL },
 #ifdef ENABLE_X11
@@ -498,11 +482,6 @@ reload_idle_cb(gpointer data)
         xfce_desktop_refresh(desktop);
     }
 
-#ifdef ENABLE_DESKTOP_ICONS
-    if (app->icon_view_manager != NULL) {
-        xfdesktop_icon_view_manager_reload(app->icon_view_manager);
-    }
-#endif
 
     g_application_release(G_APPLICATION(app));
 }
@@ -541,11 +520,6 @@ find_active_desktop(XfdesktopApplication *app) {
     }
 #endif
 
-#ifdef ENABLE_DESKTOP_ICONS
-    if (desktop == NULL && app->icon_view_manager != NULL) {
-        desktop = xfdesktop_icon_view_manager_get_focused_desktop(app->icon_view_manager);
-    }
-#endif
 
     if (desktop == NULL) {
         for (GList *l = app->desktops; l != NULL; l = l->next) {
@@ -647,13 +621,6 @@ xfdesktop_application_action_activated(GAction *action, GVariant *parameter, gpo
             }
         }
     } else if (g_strcmp0(name, ACTION_ARRANGE) == 0) {
-#ifdef ENABLE_DESKTOP_ICONS
-        if (app->icon_view_manager != NULL) {
-            xfdesktop_icon_view_manager_sort_icons(app->icon_view_manager,
-                                                   GTK_SORT_ASCENDING,
-                                                   XFDESKTOP_ICON_VIEW_MANAGER_SORT_ALL_DESKTOPS);
-        }
-#endif
     } else if (g_strcmp0(name, ACTION_QUIT) == 0) {
 #ifdef HAVE_LIBXFCE4SESSION_CLIENT
         if (XFCE_IS_SESSION_CLIENT(app->session_client)) {
@@ -866,11 +833,6 @@ add_monitor_desktop(XfdesktopApplication *app, XfwMonitor *monitor) {
         app->desktops = g_list_append(app->desktops, desktop);
         g_hash_table_insert(app->monitors, monitor, desktop);
 
-#ifdef ENABLE_DESKTOP_ICONS
-        if (app->icon_view_manager != NULL) {
-            xfdesktop_icon_view_manager_desktop_added(app->icon_view_manager, XFCE_DESKTOP(desktop));
-        }
-#endif
     }
 }
 
@@ -880,11 +842,6 @@ remove_monitor_desktop(XfdesktopApplication *app, XfwMonitor *monitor) {
     if (desktop != NULL) {
         DBG("removing %s", xfw_monitor_get_description(monitor));
 
-#ifdef ENABLE_DESKTOP_ICONS
-        if (app->icon_view_manager != NULL) {
-            xfdesktop_icon_view_manager_desktop_removed(app->icon_view_manager, desktop);
-        }
-#endif
 
         gtk_widget_destroy(GTK_WIDGET(desktop));
 
@@ -1002,13 +959,6 @@ monitors_changed_idled(gpointer data) {
 
     app->monitors_changed_idle_id = 0;
 
-#ifdef ENABLE_DESKTOP_ICONS
-    XfdesktopIconViewManager *manager = app->icon_view_manager;
-
-    if (manager != NULL) {
-        xfdesktop_icon_view_manager_freeze(manager);
-    }
-#endif
 
     // Creating or destroying a desktop window can dispatch events that
     // replace the screen's monitor list and drop the library's last reference
@@ -1038,11 +988,6 @@ monitors_changed_idled(gpointer data) {
             XFCE_DESKTOP(g_list_nth_data(app->desktops, 0)), TRUE);
     }
 
-#ifdef ENABLE_DESKTOP_ICONS
-    if (manager != NULL) {
-        xfdesktop_icon_view_manager_thaw(manager);
-    }
-#endif
 }
 
 static void
@@ -1277,9 +1222,6 @@ xfdesktop_application_shutdown(GApplication *g_application)
     }
 #endif
 
-#ifdef HAVE_LIBNOTIFY
-    xfdesktop_notify_uninit();
-#endif
 
     G_APPLICATION_CLASS(xfdesktop_application_parent_class)->shutdown(g_application);
 }
@@ -1325,18 +1267,10 @@ xfdesktop_application_handle_local_options(GApplication *g_application, GVariant
 #endif
                 );
         g_print(_("    Desktop Icons:       %s\n"),
-#ifdef ENABLE_DESKTOP_ICONS
-                _("enabled")
-#else
                 _("disabled")
-#endif
                 );
         g_print(_("    Desktop File Icons:  %s\n"),
-#ifdef ENABLE_FILE_ICONS
-                _("enabled")
-#else
                 _("disabled")
-#endif
                 );
 
         return 0;
@@ -1441,11 +1375,6 @@ do_menu_popup(XfdesktopApplication *app,
         screen = gdk_display_get_default_screen(gdk_display_get_default());
     }
 
-#ifdef ENABLE_DESKTOP_ICONS
-    if (populate_from_icon_view && app->icon_view_manager != NULL) {
-        menu = xfdesktop_icon_view_manager_get_context_menu(app->icon_view_manager, desktop, x, y, &menu_parent);
-    }
-#endif
 
     menu = (*populate_func)(menu, gtk_widget_get_scale_factor(GTK_WIDGET(desktop)));
 
@@ -1490,11 +1419,7 @@ popup_secondary_root_menu(XfdesktopApplication *app,
 
 static gboolean
 icon_view_active(XfdesktopApplication *app) {
-#ifdef ENABLE_DESKTOP_ICONS
-    return app->icon_view_manager != NULL;
-#else
     return FALSE;
-#endif
 }
 
 static void
@@ -1596,55 +1521,4 @@ static void
 xfdesktop_application_set_icon_style(XfdesktopApplication *app, XfceDesktopIconStyle style) {
     g_return_if_fail(style <= XFCE_DESKTOP_ICON_STYLE_FILES);
 
-#ifdef ENABLE_DESKTOP_ICONS
-    if (style == app->icon_style) {
-        return;
-    }
-
-    app->icon_style = style;
-
-    // FIXME: probably should ensure manager actually got freed and any icon view
-    // instances are no longer present as children
-    g_clear_object(&app->icon_view_manager);
-
-    switch (app->icon_style) {
-        case XFCE_DESKTOP_ICON_STYLE_NONE:
-            /* nada */
-            break;
-
-        case XFCE_DESKTOP_ICON_STYLE_WINDOWS:
-            app->icon_view_manager = xfdesktop_window_icon_manager_new(app->screen,
-                                                                       app->channel,
-                                                                       app->accel_group,
-                                                                       app->backdrop_manager,
-                                                                       app->desktops);
-            break;
-
-#ifdef ENABLE_FILE_ICONS
-        case XFCE_DESKTOP_ICON_STYLE_FILES: {
-            const gchar *desktop_path = g_get_user_special_dir(G_USER_DIRECTORY_DESKTOP);
-            GFile *file = g_file_new_for_path(desktop_path);
-            app->icon_view_manager = xfdesktop_file_icon_manager_new(app->screen,
-                                                                     app->gdkscreen,
-                                                                     app->channel,
-                                                                     app->accel_group,
-                                                                     app->backdrop_manager,
-                                                                     app->desktops,
-                                                                     file);
-            g_object_unref(file);
-            break;
-        }
-#endif
-
-        default:
-            g_critical("Unusable XfceDesktopIconStyle: %d.  Unable to " \
-                       "display desktop icons.",
-                       app->icon_style);
-            break;
-    }
-
-    for (GList *l = app->desktops; l != NULL; l = l->next) {
-        gtk_widget_queue_draw(GTK_WIDGET(l->data));
-    }
-#endif
 }

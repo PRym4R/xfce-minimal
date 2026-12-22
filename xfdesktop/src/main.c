@@ -35,9 +35,6 @@
 
 #include "xfdesktop-application.h"
 
-#ifdef ENABLE_FILE_ICONS
-#include "xfdesktop-monitor-chooser-ui.h"
-#endif
 
 int
 main(int argc, char **argv)
@@ -50,9 +47,6 @@ main(int argc, char **argv)
 
     gtk_init(&argc, &argv);
 
-#ifdef ENABLE_FILE_ICONS
-    xfdesktop_monitor_chooser_ui_register_resource();
-#endif
 
     app = xfdesktop_application_get();
 #ifdef HAVE_LIBXFCE4SESSION_CLIENT

@@ -19,10 +19,8 @@ i18n = import('i18n')
 dependency_versions = {
   'glib': '>= 2.80.0',
   'gtk': '>= 3.24.41',
-  'libnotify': '>= 0.8.3',
   'libx11': '>= 1.8.7',
   'libxfce4windowing': '>= 4.20.6',
-  'libyaml': '>= 0.2.5',
   'xfce4': '>= 4.20.0',
   'libxfce4ui': '>= 4.20.2',
   'libxfce4session-client': '>= 4.21.2',
@@ -49,20 +47,11 @@ libm = cc.find_library('m', required: false)
 garcon = dependency('garcon-1', version: dependency_versions['xfce4'], required: get_option('desktop-menu'))
 garcon_gtk3 = dependency('garcon-gtk3-1', version: dependency_versions['xfce4'], required: get_option('desktop-menu'))
 
-# Feature thunarx
-thunarx = dependency('thunarx-3', version: dependency_versions['xfce4'], required: get_option('thunarx'))
-
-# Feature libnotify
-libnotify = dependency('libnotify', version: dependency_versions['libnotify'], required: get_option('notifications'))
-
 # Feature x11
 libx11 = dependency('x11', version: dependency_versions['libx11'], required: get_option('x11'))
 gdk_x11 = dependency('gdk-x11-3.0', version: dependency_versions['gtk'], required: get_option('x11'))
 libxfce4windowing_x11 = dependency('libxfce4windowing-x11-0', version: dependency_versions['libxfce4windowing'], required: get_option('x11'))
 
-
-# Feature file-icons
-libyaml = dependency('yaml-0.1', version: dependency_versions['libyaml'], required: get_option('desktop-icons') and get_option('file-icons'))
 
 # Feature video-backdrop
 gstreamer = dependency('gstreamer-1.0', version: dependency_versions['gstreamer'], required: get_option('video-backdrop'))
@@ -74,28 +63,6 @@ desktop_menu_deps = []
 if enable_desktop_menu
   feature_cflags += '-DENABLE_DESKTOP_MENU=1'
   desktop_menu_deps += [garcon, garcon_gtk3]
-endif
-
-# Lean N3710 profile: backdrop-only desktop, no file icons/thunar/notify
-enable_desktop_icons = false
-enable_file_icons = false
-enable_thunarx = false
-enable_libnotify = false
-desktop_icons_deps = []
-if enable_desktop_icons
-  feature_cflags += '-DENABLE_DESKTOP_ICONS=1'
-  if enable_file_icons
-    feature_cflags += '-DENABLE_FILE_ICONS=1'
-    desktop_icons_deps += libyaml
-    if enable_thunarx
-      feature_cflags += '-DHAVE_THUNARX=1'
-      desktop_icons_deps += [thunarx]
-    endif
-    if enable_libnotify
-      feature_cflags += '-DHAVE_LIBNOTIFY=1'
-      desktop_icons_deps += libnotify
-    endif
-  endif
 endif
 
 enable_x11 = libx11.found() and gdk_x11.found() and libxfce4windowing_x11.found()
@@ -137,8 +104,6 @@ if enable_video_backdrop
   endif
 endif
 
-file_manager_fallback = get_option('file-manager-fallback')
-feature_cflags += '-DFILE_MANAGER_FALLBACK="@0@"'.format(file_manager_fallback)
 
 default_backdrop_filename = get_option('default-backdrop-filename')
 if not default_backdrop_filename.startswith('/')

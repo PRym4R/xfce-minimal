@@ -41,36 +41,6 @@ xfdesktop_keyboard_shortcut_settings_init(XfdesktopSettings *settings) {
     };
     g_array_append_val(editor_sections, section);
 
-#ifdef ENABLE_DESKTOP_ICONS
-    gsize n_icon_view_entries;
-    XfceGtkActionEntry *icon_view_action_entries = xfdesktop_get_icon_view_actions(NULL, &n_icon_view_entries);
-    section = (XfceShortcutsEditorSection){
-        .section_name = _("Icons"),
-        .entries = icon_view_action_entries,
-        .size = n_icon_view_entries,
-    };
-    g_array_append_val(editor_sections, section);
-
-    gsize n_window_icon_manager_entries;
-    XfceGtkActionEntry *window_icon_manager_action_entries = xfdesktop_get_window_icon_manager_actions(NULL, &n_window_icon_manager_entries);
-    section = (XfceShortcutsEditorSection){
-        .section_name = _("Window Icons"),
-        .entries = window_icon_manager_action_entries,
-        .size = n_window_icon_manager_entries,
-    };
-    g_array_append_val(editor_sections, section);
-
-#ifdef ENABLE_FILE_ICONS
-    gsize n_file_icon_manager_entries;
-    XfceGtkActionEntry *file_icon_manager_entries = xfdesktop_get_file_icon_manager_actions(NULL, &n_file_icon_manager_entries);
-    section = (XfceShortcutsEditorSection){
-        .section_name = _("File Icons"),
-        .entries = file_icon_manager_entries,
-        .size = n_file_icon_manager_entries,
-    };
-    g_array_append_val(editor_sections, section);
-#endif /* ENABLE_FILE_ICONS */
-#endif /* ENABLE_DESKTOP_ICONS */
 
     gsize n_sections = editor_sections->len;
     XfceShortcutsEditorSection *sections = (XfceShortcutsEditorSection *)(gpointer)g_array_free(editor_sections, FALSE);

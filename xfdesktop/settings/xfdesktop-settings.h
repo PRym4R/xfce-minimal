@@ -43,8 +43,6 @@ typedef struct {
 
 XfdesktopBackgroundSettings *xfdesktop_background_settings_init(XfdesktopSettings *settings);
 void xfdesktop_menu_settings_init(XfdesktopSettings *settings);
-void xfdesktop_icon_settings_init(XfdesktopSettings *settings);
-void xfdesktop_file_icon_settings_init(XfdesktopSettings *settings);
 void xfdesktop_keyboard_shortcut_settings_init(XfdesktopSettings *settings);
 
 void xfdesktop_background_settings_destroy(XfdesktopBackgroundSettings *background_settings);

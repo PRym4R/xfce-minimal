@@ -27,7 +27,7 @@ Recommended minimal plugin set for this profile: `tasklist systray applicationsm
 
 ### xfdesktop (`xfdesktop`, branch `lean-n3710`)
 - Lean profile: **X11-only, backdrop-only desktop**.
-- Disabled by default/profile: file icons, desktop icon manager, thumbnailer, clipboard manager, icon-position migration, thunarx integration, mount notifications, video backdrop (gstreamer), Wayland.
+- Alpha 6 removes desktop icons, file operations, mount notifications and their settings pages. Video backgrounds are disabled in the package.
 - Kept: backdrop rendering, right-click menu, window list actions, xfconf-backed settings.
 
 ## Build (lean X11)
@@ -52,8 +52,8 @@ ninja -C build
 # xfdesktop (backdrop-only)
 cd "$repo"/xfdesktop
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Ddesktop-icons=false -Dfile-icons=false \
-  -Dthunarx=disabled -Dnotifications=disabled -Dvideo-backdrop=false -Dtests=false
+  -Dx11=enabled \
+  -Dvideo-backdrop=false -Dtests=false
 ninja -C build
 ```
 
@@ -97,8 +97,8 @@ Result: **PASS**, no compiler warnings. `libxfce4session-client` was not found a
 ### xfdesktop
 ```sh
 meson setup build --prefix=/usr \
-  -Dx11=enabled -Ddesktop-icons=false -Dfile-icons=false \
-  -Dthunarx=disabled -Dnotifications=disabled -Dvideo-backdrop=false -Dtests=false
+  -Dx11=enabled \
+  -Dvideo-backdrop=false -Dtests=false
 ninja -C build
 ```
 Result: **PASS**, no compiler warnings. `libxfce4session-client` was not found and was skipped; `libxfce4ui` 4.20.2 and `libxfce4windowing` 4.20.7 were found. Full rebuild in an existing `build/` directory with `ninja -C build -t clean && ninja -C build` also passed.

@@ -2,8 +2,6 @@ if get_option('tests')
 
   test_progs = [
     'test-gradient-benchmarking',
-    'test-icon-position-parsing',
-    'test-icon-position-saving',
   ]
 
   test_exes = {}
@@ -22,7 +20,6 @@ if get_option('tests')
       dependencies: [
         gtk,
         libm,
-        libyaml,
         libxfce4util,
         libxfce4windowing,
         xfconf,

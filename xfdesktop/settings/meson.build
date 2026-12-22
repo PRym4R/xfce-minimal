@@ -31,8 +31,6 @@ executable(
   [
     'main.c',
     'xfdesktop-background-settings.c',
-    'xfdesktop-file-icon-settings.c',
-    'xfdesktop-icon-settings.c',
     'xfdesktop-keyboard-shortcuts-settings.c',
     'xfdesktop-menu-settings.c',
     settings_generated_sources,

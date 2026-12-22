@@ -6,45 +6,10 @@ option(
 )
 
 option(
-  'desktop-icons',
-  type: 'boolean',
-  value: false,
-  description: 'Support for desktop icons',
-)
-
-option(
-  'file-icons',
-  type: 'boolean',
-  value: false,
-  description: 'Support for desktop file icons',
-)
-
-option(
-  'thunarx',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Support for Thunar file management extensions',
-)
-
-option(
-  'notifications',
-  type: 'feature',
-  value: 'disabled',
-  description: 'Support for mount notifications',
-)
-
-option(
   'x11',
   type: 'feature',
   value: 'enabled',
   description: 'Support for the X11 windowing system',
-)
-
-option(
-  'file-manager-fallback',
-  type: 'string',
-  value: 'Thunar',
-  description: 'Fallback file manager to use if the DBus interface is not available',
 )
 
 option(
