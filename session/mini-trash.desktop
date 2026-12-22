@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Trash
+Name[ru]=Корзина
+Comment=View or restore deleted files
+Comment[ru]=Просмотр и восстановление удалённых файлов
+Icon=user-trash
+TryExec=thunar
+Exec=thunar trash:///
+Terminal=false
+Categories=System;FileTools;
+OnlyShowIn=XFCE;

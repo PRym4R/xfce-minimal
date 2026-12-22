@@ -2,6 +2,10 @@
 
 This experimental X11 session uses mini-session and the distribution's xfsettingsd. The window manager, panel, backdrop manager and two supporting libraries are installed in /opt/xfce-minimal. A login entry is installed in /usr/share/xsessions. The package does not replace the stock Xfce session or select a default session.
 
+## Trash in Alpha 7
+
+Open Applications → System → Trash. Thunar can restore selected items or empty the trash. The launcher opens trash:/// on demand. It does not add an icon to the wallpaper. If you skip recommended packages, install thunar and gvfs to use this feature.
+
 ## Alpha 4 panel
 
 New profiles use one panel with six items. Existing layouts are preserved. To try the defaults, log out of Xfce Minimal and run this as your own user from a text console with the same base XDG config directory.
@@ -55,4 +59,3 @@ The panel and desktop share priority 25 so the session manager can launch both a
 ## Alpha 1 test results
 
 In a Debian 13 amd64 QEMU guest with development dependencies present, the package installed, registered a separate session, started the three private binaries with xfsettingsd and xfce4-session, and returned ten IDs for the first panel. Logout requested four seconds after xfdesktop appeared timed out. With a 15-second wait, separate tests of D-Bus logout and xfce4-session-logout --logout --fast both completed. The virtual display lacked DPMS and an accessibility bus. A shutdown warning reported a failed Num Lock state write. Uninstallation removed the private directory and the session entry. Verification of the three stock packages reported no changed files. Reinstallation passed. A clean minimal system and physical login screen have not been tested.
-
